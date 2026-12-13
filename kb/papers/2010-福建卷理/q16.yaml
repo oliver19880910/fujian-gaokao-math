@@ -1,0 +1,83 @@
+id: 2010-fjli-16
+year: 2010
+paper: 2010 福建卷理
+number: 16
+score: 13
+difficulty: 2
+knowledge: [一元二次不等式, 古典概型, 基本事件, 分布列, 数学期望]
+textbook:
+  - 人教A版 必修第一册 2.3 一元二次不等式
+  - 人教A版 选择性必修第三册 7.2、7.3 离散型随机变量的分布列与均值
+source: gaokao-math-latex 2010/2010_数学真题_福建理_试题.md（CC BY 4.0）；gaokaomath 2010福建理.pdf
+
+question: '设 $S$ 是不等式 $x^2-x-6\leq 0$ 的解集，整数 $m,n\in S$。'
+parts:
+  - label: (1)
+    ask: '记"使得 $m+n=0$ 成立的有序数组 $(m,n)$"为事件 $A$，试列举 $A$ 包含的基本事件；'
+    result: '$5$ 个基本事件'
+  - label: (2)
+    ask: '设 $\xi=m^2$，求 $\xi$ 的分布列及其数学期望 $E\xi$。'
+    result: '$E\xi=\dfrac{19}{6}$'
+
+figures:
+  line:
+    view: {xlim: [-3.5, 4.5], ylim: [-1.2, 1.4], aspect: auto}
+    elements:
+      - {type: seg, pts: [[-3.5, 0], [4.5, 0]], color: gray, lw: 2}
+      - {type: seg, pts: [[-2, 0], [3, 0]], color: blue, lw: 6}
+      - {type: point, xy: [-2, 0], label: '$-2$', off: [-0.2, -0.45], color: blue}
+      - {type: point, xy: [-1, 0], label: '$-1$', off: [-0.2, -0.45], color: blue}
+      - {type: point, xy: [0, 0], label: '$0$', off: [-0.08, -0.45], color: blue}
+      - {type: point, xy: [1, 0], label: '$1$', off: [-0.08, -0.45], color: blue}
+      - {type: point, xy: [2, 0], label: '$2$', off: [-0.08, -0.45], color: blue}
+      - {type: point, xy: [3, 0], label: '$3$', off: [-0.08, -0.45], color: blue}
+      - {type: text, xy: [-3.3, 0.9], s: '$S=[-2,3]$ 里的整数：$6$ 个', color: blue, size: 17}
+  dist:
+    name: table
+    tables:
+      - {title: '$\xi=m^2$ 的分布列', size: 20, rows: [['$m$', '$0$', '$\pm 1$', '$\pm 2$', '$3$'], ['$\xi$', '$0$', '$1$', '$4$', '$9$'], ['$P$', '$\dfrac{1}{6}$', '$\dfrac{1}{3}$', '$\dfrac{1}{3}$', '$\dfrac{1}{6}$']]}
+
+read:
+  - show: '先解不等式：$x^2-x-6=(x-3)(x+2)\leq 0$ ⟹ $S=[-2,3]$'
+    say: 先读题。先把不等式解出来，因式分解成 x 减三乘 x 加二，小于等于零，解集是负二到三。
+    figure: {use: line, stage: 0}
+  - show: '整数 $m,n\in\{-2,-1,0,1,2,3\}$'
+    say: 里面的整数有负二、负一、零、一、二、三，共六个。
+    color: accent
+
+steps:
+  (1):
+    - kind: 分步
+      show: '第1步：$m+n=0$ ⟺ $n=-m$，且 $n$ 也要在集合里'
+      say: 第一问。第一步，m 加 n 等于零，n 就是 m 的相反数，而且 n 也要在这六个数里。
+    - show: '第2步：$m=3$ 时 $n=-3\notin S$，排除；其余都可以'
+      say: 第二步，m 等于三时 n 是负三，不在集合里，排除。
+    - show: '$A=\{(-2,2),(-1,1),(0,0),(1,-1),(2,-2)\}$，共 $5$ 个基本事件'
+      say: 所以事件 A 包含五个基本事件。注意是有序数组，负二、二和二、负二是不同的。
+      color: answer
+  (2):
+    - kind: 分步
+      show: '第1步：$m$ 在 $6$ 个整数中等可能取，$\xi=m^2$ 可能是 $0,1,4,9$'
+      say: 第二问。第一步，m 在六个整数里等可能，平方以后可能是零、一、四、九。
+      figure: {use: dist, stage: 0}
+    - show: '第2步：$\xi=1$ 对应 $m=\pm 1$，$\xi=4$ 对应 $m=\pm 2$，概率都是 $\dfrac{2}{6}=\dfrac{1}{3}$'
+      say: 第二步，平方等于一，m 可以是正负一，两种，概率三分之一；平方等于四，m 是正负二，也是三分之一。零和九各只有一种，六分之一。
+    - kind: 课本
+      show: '均值：$E\xi=\sum x_ip_i$'
+      say: 用期望的定义计算。
+      note: 选择性必修第三册 7.3.1
+    - kind: 分步
+      show: '第3步：$E\xi=0+1\times\dfrac{1}{3}+4\times\dfrac{1}{3}+9\times\dfrac{1}{6}=\dfrac{19}{6}$'
+      say: 第三步，零加三分之一加三分之四加二分之三，等于六分之十九。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '"有序数组"：$(-1,1)$ 与 $(1,-1)$ 是两个不同的基本事件'
+    say: 易错点。第一，有序数组要考虑顺序，交换位置算不同的事件。
+  - show: '$m=\pm 1$ 平方后相同，概率要合并'
+    say: 第二，正负一平方后一样，概率要加在一起。
+  - kind: 总结
+    show: '集合题先"化简集合"，再一个一个列举，最后检查有没有漏、有没有超出范围'
+    say: 一句话总结：先把集合化简清楚，再逐个列举，最后检查有没有遗漏或超出范围的。
+    color: answer

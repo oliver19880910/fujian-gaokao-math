@@ -1,0 +1,108 @@
+id: 2010-fjli-20
+year: 2010
+paper: 2010 福建卷理
+number: 20
+score: 14
+difficulty: 5
+knowledge: [导数-单调性, 切线方程, 三次函数的因式分解, 定积分求面积（拓展）, 三次函数的对称中心]
+textbook:
+  - 人教A版 选择性必修第二册 5.3 导数在研究函数中的应用
+  - 定积分求面积：现行新教材已删去，本题作为拓展了解
+source: gaokao-math-latex 2010/2010_数学真题_福建理_试题.md（CC BY 4.0）；gaokaomath 2010福建理.pdf
+
+question: '(1) 已知函数 $f(x)=x^3-x$，其图象记为曲线 $C$。'
+parts:
+  - label: ①
+    ask: '求函数 $f(x)$ 的单调区间；'
+    result: '见单调区间'
+  - label: ②
+    ask: '证明：若对于任意非零实数 $x_1$，曲线 $C$ 与其在点 $P_1(x_1,f(x_1))$ 处的切线交于另一点 $P_2(x_2,f(x_2))$，曲线 $C$ 与其在点 $P_2$ 处的切线交于另一点 $P_3(x_3,f(x_3))$，线段 $P_1P_2$，$P_2P_3$ 与曲线 $C$ 所围成封闭图形的面积分别记为 $S_1,S_2$，则 $\dfrac{S_1}{S_2}$ 为定值；'
+    result: '$\dfrac{S_1}{S_2}=\dfrac{1}{16}$'
+  - label: (2)
+    ask: '对于一般的三次函数 $g(x)=ax^3+bx^2+cx+d\ (a\neq 0)$，请给出类似于 (1)② 的正确命题，并予以证明。'
+    result: '$x_1\neq-\dfrac{b}{3a}$ 时 $\dfrac{S_1}{S_2}=\dfrac{1}{16}$'
+
+figures:
+  f:
+    view: {xlim: [-1.8, 1.8], ylim: [-1.4, 1.4], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'x**3-x', range: [-1.6, 1.6], color: blue}
+      - {type: text, xy: [0.15, -1.2], s: '$f(x)=x^3-x$', color: blue, size: 16}
+      - {type: point, xy: [-0.5774, 0.3849], label: '$-\dfrac{\sqrt{3}}{3}$', off: [-0.6, 0.1], color: red, size: 15}
+      - {type: point, xy: [0.5774, -0.3849], label: '$\dfrac{\sqrt{3}}{3}$', off: [-0.1, -0.35], color: red, size: 15}
+  s:
+    view: {xlim: [-1.4, 2.6], ylim: [-3.0, 9.0], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'x**3-x', range: [-1.4, 2.25], color: blue}
+      - {type: func, expr: '-0.25*x-0.25', range: [-1.4, 1.2], color: orange, lw: 2}
+      - {type: point, xy: [0.5, -0.375], label: '$P_1$', off: [0.1, -0.7], color: red}
+      - {type: point, xy: [-1, 0], label: '$P_2$', off: [-0.3, 0.4], color: red}
+      - {type: text, xy: [-0.4, 0.6], s: '$S_1$', color: orange, size: 17}
+      - {type: func, expr: '2*x+2', range: [-1.4, 2.4], color: green, lw: 2, at: 1}
+      - {type: point, xy: [2, 6], label: '$P_3$', off: [0.15, -0.3], color: red, at: 1}
+      - {type: text, xy: [0.6, 3.0], s: '$S_2$', color: green, size: 17, at: 1}
+      - {type: text, xy: [-1.35, 7.0], s: '$x_1=\dfrac{1}{2}$，$x_2=-1$，$x_3=2$', color: red, size: 15, at: 1}
+
+read:
+  - show: '核心发现：切线与曲线的另一个交点满足 $x_2=-2x_1$'
+    say: 先读题。题目很长，核心就是找规律：在 P 一 处作切线，和曲线的另一个交点横坐标是负二倍的 x 一。
+
+steps:
+  ①:
+    - kind: 分步
+      show: '第1步：$f^{\prime}(x)=3x^2-1=0$ ⟹ $x=\pm\dfrac{\sqrt{3}}{3}$'
+      say: 第一小问。第一步，求导，令它等于零，x 等于正负三分之根号三。
+      figure: {use: f, stage: 0}
+    - show: '增区间 $\left(-\infty,-\dfrac{\sqrt{3}}{3}\right)$，$\left(\dfrac{\sqrt{3}}{3},+\infty\right)$；减区间 $\left(-\dfrac{\sqrt{3}}{3},\dfrac{\sqrt{3}}{3}\right)$'
+      say: 导数开口向上，两边正、中间负，所以两边递增，中间递减。
+      color: answer
+  ②:
+    - kind: 分步
+      show: '第1步：切线 $y=(3x_1^2-1)(x-x_1)+x_1^3-x_1$，与曲线联立相减：$x^3-3x_1^2x+2x_1^3=0$'
+      say: 第二小问。第一步，写出 P 一 处的切线，和曲线方程相减，得到一个三次方程。
+    - show: '第2步：$x=x_1$ 是二重根：$(x-x_1)^2(x+2x_1)=0$ ⟹ $x_2=-2x_1$'
+      say: 第二步，切点一定是二重根，所以能分解出 x 减 x 一 的平方，剩下的因式是 x 加二 x 一，另一个交点 x 二 等于负二 x 一。
+      figure: {use: s, stage: 0}
+    - show: '第3步：同理 $x_3=-2x_2=4x_1$'
+      say: 第三步，同样的道理，x 三 等于负二 x 二，等于四 x 一。
+      figure: {use: s, stage: 1}
+    - kind: 课本
+      show: '曲线与直线所围面积 $=\int_{a}^{b}|f(x)-l(x)|\,dx$（$l(x)$ 是直线）（定积分，旧教材内容，作拓展）'
+      say: 求封闭图形的面积，要用定积分。现行新教材已经删去这部分，这里作为拓展了解。
+      note: 拓展：定积分求面积
+    - kind: 分步
+      show: '第4步：$S_1=\left|\int_{x_1}^{-2x_1}(x-x_1)^2(x+2x_1)\,dx\right|=\dfrac{27}{4}x_1^4$'
+      say: 第四步，换元 u 等于 x 减 x 一，积分算出 S 一 等于四分之二十七乘 x 一 的四次方。
+    - show: '第5步：同理 $S_2=\dfrac{27}{4}x_2^4=\dfrac{27}{4}\cdot 16x_1^4$ ⟹ $\dfrac{S_1}{S_2}=\dfrac{1}{16}$'
+      say: 第五步，S 二 的公式一样，只是把 x 一 换成 x 二，x 二 是负二 x 一，四次方是十六倍，所以比值是十六分之一，是定值。
+      color: answer
+  (2):
+    - kind: 读题
+      show: '一般三次函数有"对称中心"，横坐标 $x_0=-\dfrac{b}{3a}$（$g^{\prime\prime}(x)=0$ 的点）'
+      say: 第二问。一般的三次函数都有一个对称中心，横坐标是负三 a 分之 b。x 三 减 x 一 这种关系要以它为中心来看。
+      color: accent
+    - kind: 分步
+      show: '命题：若 $x_1\neq-\dfrac{b}{3a}$，类似定义 $P_2,P_3,S_1,S_2$，则 $\dfrac{S_1}{S_2}=\dfrac{1}{16}$'
+      say: 写出命题：只要 x 一 不在对称中心，同样作两次切线，面积比仍然是十六分之一。
+    - show: '第1步：$g(x)-$ 切线 $=a(x-x_1)^2(x-x_2)$，由根与系数关系：$2x_1+x_2=-\dfrac{b}{a}$'
+      say: 第一步，同样相减，因式分解，三个根之和等于负 a 分之 b。
+    - show: '第2步：$x_2-x_0=-2(x_1-x_0)$，$x_3-x_0=-2(x_2-x_0)$'
+      say: 第二步，把它改写成以 x 零 为中心的形式，到中心的距离每次变成负二倍。
+    - show: '第3步：$S=\dfrac{|a|}{12}(x_2-x_1)^4$，而 $x_2-x_1=-3(x_1-x_0)$，$x_3-x_2=-3(x_2-x_0)$'
+      say: 第三步，面积公式是十二分之 a 的绝对值乘两交点横坐标差的四次方；两个差分别是到中心距离的负三倍。
+    - show: '第4步：$\dfrac{S_1}{S_2}=\left(\dfrac{x_1-x_0}{x_2-x_0}\right)^4=\left(\dfrac{1}{2}\right)^4=\dfrac{1}{16}$'
+      say: 第四步，相比后得到二分之一的四次方，还是十六分之一。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '切点是"二重根"：因式分解时 $(x-x_1)^2$ 一定是因式'
+    say: 易错点。第一，切线和曲线相减，切点处是二重根，一定能分解出平方因式，这样就不用硬解三次方程。
+  - show: '一般三次函数要排除对称中心本身（此时切线只交于一点）'
+    say: 第二，如果 x 一 正好是对称中心，切线和曲线只有一个交点，命题要把它排除。
+  - kind: 总结
+    show: '特殊到一般：先把特殊函数的规律找出来，再平移到对称中心推广'
+    say: 一句话总结：从特殊到一般，先在简单函数里找规律，再把一般三次函数平移到对称中心，规律保持不变。
+    color: answer

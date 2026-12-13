@@ -1,0 +1,95 @@
+id: 2023-xgk1-17
+year: 2023
+paper: 2023 新高考 I 卷
+number: 17
+score: 10
+difficulty: 2
+knowledge: [解三角形-正弦定理, 三角恒等变换-两角和与差, 诱导公式, 解三角形-面积法求高]
+textbook:
+  - 人教A版 必修第一册 5.3 诱导公式、5.5.1 两角和与差的正弦公式
+  - 人教A版 必修第二册 6.4.3 正弦定理、三角形面积公式
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2023_xgk1.tex（CC BY 4.0）
+
+question: '已知在 $\triangle ABC$ 中，$A+B=3C$，$2\sin(A-C)=\sin B$。'
+parts:
+  - label: (1)
+    ask: '求 $\sin A$；'
+    result: '$\sin A=\dfrac{3\sqrt{10}}{10}$'
+  - label: (2)
+    ask: '设 $AB=5$，求 $AB$ 边上的高。'
+    result: '高 $=6$'
+
+figure:
+  view: {xlim: [-0.8, 5.8], ylim: [-0.9, 6.8]}
+  elements:
+    - {type: seg, pts: [[0, 0], [5, 0]], color: ink}
+    - {type: seg, pts: [[0, 0], [2, 6]], color: ink}
+    - {type: seg, pts: [[5, 0], [2, 6]], color: ink}
+    - {type: text, xy: [-0.45, -0.3], s: '$A$', size: 24}
+    - {type: text, xy: [5.15, -0.3], s: '$B$', size: 24}
+    - {type: text, xy: [1.85, 6.35], s: '$C$', size: 24}
+    - {type: angle, vertex: [2, 6], from: [0, 0], to: [5, 0], r: 0.8, color: green, s: '$45^\circ$', at: 1}
+    - {type: text, xy: [0.55, 0.25], s: '$\tan A=3$', color: purple, size: 24, at: 2}
+    - {type: text, xy: [2.1, -0.65], s: '$AB=5$', color: blue, size: 24, at: 3}
+    - {type: seg, pts: [[2, 6], [2, 0]], color: red, dashed: true, lw: 2.5, at: 3}
+    - {type: right, vertex: [2, 0], a: [5, 0], b: [2, 6], size: 0.3, color: red, at: 3}
+    - {type: text, xy: [2.15, 2.6], s: '$h=?$', color: red, size: 26, at: 3, until: 3}
+    - {type: text, xy: [2.15, 2.6], s: '$h=6$', color: red, size: 28, at: 4}
+
+read:
+  - show: '两个条件：①角的关系 $A+B=3C$　②正弦等式 $2\sin(A-C)=\sin B$'
+    say: 先读题。一个是角之间的关系，A 加 B 等于三倍的 C；另一个是正弦的等式。解三角形，第一反应：三个角加起来等于派。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '内角和 $A+B+C=\pi$；诱导公式 $\sin(\pi-\alpha)=\sin\alpha$；$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$'
+      say: 第一问要用课本上三样东西：内角和等于派；诱导公式，sin 派减阿尔法等于 sin 阿尔法；还有两角和与差的正弦公式。
+      note: 必修第一册 5.3、5.5.1
+    - kind: 分步
+      show: '第1步：$3C+C=\pi$ ⟹ $C=\dfrac{\pi}{4}$，$A+B=\dfrac{3\pi}{4}$'
+      say: 第一步，把 A 加 B 换成三 C，四 C 等于派，C 等于四分之派，也就是四十五度。
+      figure: {stage: 1}
+    - show: '第2步：$\sin B=\sin(A+C)=\sin\left(A+\dfrac{\pi}{4}\right)$'
+      say: 第二步，B 等于派减 A 减 C，由诱导公式，sin B 等于 sin 括号 A 加 C，也就是 sin 括号 A 加四分之派。
+    - show: '第3步：$2\sin\left(A-\dfrac{\pi}{4}\right)=\sin\left(A+\dfrac{\pi}{4}\right)$，展开约去 $\dfrac{\sqrt{2}}{2}$：$2(\sin A-\cos A)=\sin A+\cos A$'
+      say: 第三步，代入已知等式，两边用两角差、两角和公式展开，都有公因式二分之根号二，约掉，得到二倍的 sin A 减 cos A，等于 sin A 加 cos A。
+    - show: '第4步：$\sin A=3\cos A$ ⟹ $\tan A=3$'
+      say: 第四步，整理得 sin A 等于三倍 cos A，所以 tan A 等于三。
+      figure: {stage: 2}
+    - show: '第5步：$A$ 是锐角，对边 $3$、邻边 $1$、斜边 $\sqrt{10}$ ⟹ $\sin A=\dfrac{3}{\sqrt{10}}=\dfrac{3\sqrt{10}}{10}$'
+      say: 第五步，tan A 是正的，A 是锐角。画一个直角三角形，对边三，邻边一，斜边根号十，所以 sin A 等于根号十分之三，也就是十分之三根号十。
+      color: answer
+  (2):
+    - kind: 读题
+      show: '思路：求"边上的高"用面积法：先算面积 $S$，再由 $S=\dfrac{1}{2}\cdot AB\cdot h$ 反求 $h$'
+      say: 第二问求 A B 边上的高。最稳的办法是面积法：先想办法算出面积，再用二分之一乘底乘高，把高反求出来。
+      color: accent
+      figure: {stage: 3}
+    - kind: 课本
+      show: '正弦定理：$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}$；面积：$S=\dfrac{1}{2}ab\sin C$'
+      say: 需要课本上的正弦定理，和两边夹角的面积公式。
+      note: 必修第二册 6.4.3
+    - kind: 分步
+      show: '第1步：$\cos A=\dfrac{1}{\sqrt{10}}$，$\sin B=\sin(A+C)=\dfrac{3}{\sqrt{10}}\cdot\dfrac{\sqrt{2}}{2}+\dfrac{1}{\sqrt{10}}\cdot\dfrac{\sqrt{2}}{2}=\dfrac{2}{\sqrt{5}}$'
+      say: 第一步，从刚才的直角三角形读出 cos A 等于根号十分之一。再用两角和公式算出 sin B 等于根号五分之二。
+    - show: '第2步：$c=AB=5$，$a=\dfrac{c\sin A}{\sin C}=3\sqrt{5}$，$b=\dfrac{c\sin B}{\sin C}=2\sqrt{10}$'
+      say: 第二步，用正弦定理，由 c 等于五，算出 a 等于三根号五，b 等于二根号十。
+    - show: '第3步：$S=\dfrac{1}{2}ab\sin C=\dfrac{1}{2}\times 3\sqrt{5}\times 2\sqrt{10}\times\dfrac{\sqrt{2}}{2}=15$'
+      say: 第三步，面积等于二分之一乘 a 乘 b 乘 sin C，根号五乘根号十乘根号二等于十，算出面积是十五。
+    - show: '第4步：$\dfrac{1}{2}\times 5\times h=15$ ⟹ $h=6$'
+      say: 第四步，二分之一乘底边五乘高等于十五，所以高等于六。
+      color: answer
+      figure: {stage: 4}
+
+wrap:
+  - kind: 易错点
+    show: '由 $\tan A$ 求 $\sin A$，要先判断 $A$ 是锐角还是钝角'
+    say: 易错点。第一，由正切求正弦，要先判断角是锐角还是钝角，决定正负号。
+  - show: '$\sin B$ 不能直接用，要先化成 $\sin(A+C)$，统一成一个未知角'
+    say: 第二，三个角里只留一个未知数，把 sin B 化成 sin 括号 A 加 C，是这类题的关键一步。
+  - kind: 总结
+    show: '解三角形求"高"，用面积法：算面积 → 除以底的一半'
+    say: 一句话总结：解三角形求某条边上的高，就用面积法，先算面积，再反求高。
+    color: answer

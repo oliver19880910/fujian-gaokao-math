@@ -1,0 +1,101 @@
+id: 2014-fjli-20
+year: 2014
+paper: 2014 福建卷理
+number: 20
+score: 14
+difficulty: 5
+knowledge: [导数的几何意义, 导数-极值, 导数-证明不等式, 指数函数与幂函数增长比较]
+textbook:
+  - 人教A版 选择性必修第二册 5.1 导数的几何意义
+  - 人教A版 选择性必修第二册 5.3 导数在研究函数中的应用
+source: gaokao-math-latex 2012/2014_数学真题_福建理_试题.md（CC BY 4.0，原仓库误放在 2012 目录）；gaokaomath 2014福建理.pdf
+
+question: '已知函数 $f(x)=\mathrm{e}^x-ax$（$a$ 为常数）的图象与 $y$ 轴交于点 $A$，曲线 $y=f(x)$ 在点 $A$ 处的切线斜率为 $-1$。'
+parts:
+  - label: (1)
+    ask: '求 $a$ 的值及函数 $f(x)$ 的极值；'
+    result: '$a=2$，极小值 $2-2\ln 2$'
+  - label: (2)
+    ask: '证明：当 $x>0$ 时，$x^2<\mathrm{e}^x$；'
+    result: '证毕'
+  - label: (3)
+    ask: '证明：对任意给定的正数 $c$，总存在 $x_0$，使得当 $x\in(x_0,+\infty)$ 时，恒有 $x^2<c\mathrm{e}^x$。'
+    result: '证毕，可取 $x_0=\dfrac{4}{\sqrt{c}}$'
+
+figures:
+  f:
+    view: {xlim: [-1.5, 2.5], ylim: [-0.5, 4.5], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'exp(x)-2*x', range: [-1.5, 2.3], color: blue}
+      - {type: text, xy: [1.2, 3.5], s: '$f(x)=\mathrm{e}^x-2x$', color: blue, size: 17}
+      - {type: func, expr: '1-x', range: [-1.0, 1.2], color: orange, lw: 2, dashed: true}
+      - {type: point, xy: [0, 1], label: '$A(0,1)$', off: [0.12, 0.2], color: orange}
+      - {type: point, xy: [0.6931, 0.6137], label: '极小值 $2-2\ln 2$', off: [-0.1, -0.45], color: red, size: 15, at: 1}
+  g:
+    view: {xlim: [-0.2, 4.5], ylim: [-0.5, 22], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'exp(x)', range: [0, 3.1], color: blue}
+      - {type: text, xy: [3.2, 20], s: '$y=\mathrm{e}^x$', color: blue, size: 17}
+      - {type: func, expr: 'x**2', range: [0, 4.5], color: green}
+      - {type: text, xy: [3.7, 12], s: '$y=x^2$', color: green, size: 17}
+      - {type: func, expr: '0.05*exp(x)', range: [0, 4.5], color: purple, at: 1}
+      - {type: text, xy: [2.1, 4.0], s: '$y=c\,\mathrm{e}^x$（$c$ 很小）', color: purple, size: 15, at: 1}
+      - {type: text, xy: [0.1, 16], s: '$c$ 再小，$\mathrm{e}^x$ 最终也会超过 $x^2$', color: red, size: 15, at: 1}
+
+read:
+  - show: '图象与 $y$ 轴交点 $A(0,1)$；"切线斜率"就是 $f^{\prime}(0)$'
+    say: 先读题。与 y 轴交点 x 等于零，f 零等于一，A 是零、一。在 A 处切线斜率，就是导数在零处的值。
+    figure: {use: f, stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '导数的几何意义：$f^{\prime}(x_0)$ 是曲线在 $x_0$ 处切线的斜率'
+      say: 第一问。用课本上导数的几何意义。
+      note: 选择性必修第二册 5.1.2
+    - kind: 分步
+      show: '第1步：$f^{\prime}(x)=\mathrm{e}^x-a$，$f^{\prime}(0)=1-a=-1$ ⟹ $a=2$'
+      say: 第一步，求导，代入零，一减 a 等于负一，a 等于二。
+    - show: '第2步：$f^{\prime}(x)=\mathrm{e}^x-2$，$x<\ln 2$ 时 $f^{\prime}<0$，$x>\ln 2$ 时 $f^{\prime}>0$'
+      say: 第二步，导数 e 的 x 次方减二，在 ln 二 左边小于零，右边大于零，先减后增。
+      figure: {use: f, stage: 1}
+    - show: '极小值 $f(\ln 2)=2-2\ln 2$，无极大值'
+      say: 所以在 ln 二 处取极小值二减二 ln 二，没有极大值。
+      color: answer
+  (2):
+    - kind: 分步
+      show: '第1步：设 $g(x)=\mathrm{e}^x-x^2$，$g^{\prime}(x)=\mathrm{e}^x-2x=f(x)$'
+      say: 第二问。第一步，设 g 等于 e 的 x 次方减 x 方，求导正好等于第一问的 f x。
+    - show: '第2步：由 (1)，$f(x)\geq 2-2\ln 2>0$ ⟹ $g$ 在 $\mathbb{R}$ 上递增'
+      say: 第二步，第一问知道 f 的最小值二减二 ln 二 大于零，所以 g 的导数恒正，g 递增。
+    - show: '第3步：$x>0$ 时 $g(x)>g(0)=1>0$ ⟹ $x^2<\mathrm{e}^x$'
+      say: 第三步，g 零 等于一，x 大于零时 g 大于一，所以 x 方小于 e 的 x 次方。
+      color: answer
+      figure: {use: g, stage: 0}
+  (3):
+    - kind: 读题
+      show: '思路：把 (2) 的结论用在 $\dfrac{x}{2}$ 上，再平方，让 $\mathrm{e}^x$ 比 $x^4$ 还大'
+      say: 第三问。c 很小时，c 乘 e 的 x 次方一开始比 x 方小。思路是把第二问用到 x 的一半上，再平方，就得到 e 的 x 次方比 x 的四次方还大。
+      color: accent
+      figure: {use: g, stage: 1}
+    - kind: 分步
+      show: '第1步：由 (2)，$x>0$ 时 $\mathrm{e}^{\frac{x}{2}}>\left(\dfrac{x}{2}\right)^2$，平方得 $\mathrm{e}^x>\dfrac{x^4}{16}$'
+      say: 第一步，把第二问里的 x 换成二分之 x，e 的二分之 x 次方大于四分之 x 方，两边平方，e 的 x 次方大于十六分之 x 的四次方。
+    - show: '第2步：$c\mathrm{e}^x>\dfrac{cx^4}{16}=x^2\cdot\dfrac{cx^2}{16}$'
+      say: 第二步，两边乘 c，写成 x 方乘十六分之 c x 方。
+    - show: '第3步：取 $x_0=\dfrac{4}{\sqrt{c}}$，当 $x>x_0$ 时 $\dfrac{cx^2}{16}>1$ ⟹ $x^2<c\mathrm{e}^x$'
+      say: 第三步，只要十六分之 c x 方大于一，就是 x 大于根号 c 分之四，右边就比 x 方大。取 x 零 等于根号 c 分之四，证明完毕。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '(2) 的导数恰好是 (1) 的 $f(x)$，前一问的最小值要直接用上'
+    say: 易错点。第一，第二问求导以后正好是第一问的函数，直接用第一问的最小值大于零。
+  - show: '(3) 只要找到一个 $x_0$ 就行，不需要最小的那个'
+    say: 第二，第三问是存在性问题，找到一个能用的 x 零 就够了，不需要最优。
+  - kind: 总结
+    show: '指数函数增长最终快过任何幂函数：用"换元 + 平方"放大已有的不等式'
+    say: 一句话总结：指数函数最终比任何幂函数长得快。证明时把已有的不等式换元、平方放大，就能处理系数很小的情况。
+    color: answer

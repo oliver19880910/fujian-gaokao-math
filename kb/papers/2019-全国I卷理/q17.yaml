@@ -1,0 +1,76 @@
+id: 2019-g1li-17
+year: 2019
+paper: 2019 全国 I 卷理
+number: 17
+score: 12
+difficulty: 2
+knowledge: [解三角形-正弦定理, 解三角形-余弦定理, 三角恒等变换-辅助角公式]
+textbook:
+  - 人教A版 必修第二册 6.4.3 正弦定理、余弦定理
+  - 人教A版 必修第一册 5.5.2 简单的三角恒等变换（辅助角公式）
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2019_g1_li.tex（CC BY 4.0）
+
+question: '$\triangle ABC$ 的内角 $A,B,C$ 的对边分别为 $a,b,c$，设 $(\sin B-\sin C)^2=\sin^2 A-\sin B\sin C$。'
+parts:
+  - label: (1)
+    ask: '求 $A$；'
+    result: '$A=\dfrac{\pi}{3}$'
+  - label: (2)
+    ask: '若 $\sqrt{2}a+b=2c$，求 $\sin C$。'
+    result: '$\sin C=\dfrac{\sqrt{6}+\sqrt{2}}{4}$'
+
+read:
+  - show: '每一项都是正弦，而且"次数"相同 ⟹ 用正弦定理把 $\sin$ 全部换成边'
+    say: 先读题。等式里每一项都是两个正弦相乘，次数一样，可以用正弦定理把正弦全部换成对应的边。
+    color: accent
+
+steps:
+  (1):
+    - kind: 课本
+      show: '正弦定理：$\sin A=\dfrac{a}{2R}$，$\sin B=\dfrac{b}{2R}$，$\sin C=\dfrac{c}{2R}$'
+      say: 第一问。课本上的正弦定理变形：sin A 等于二 R 分之 a，另外两个一样。
+      note: 必修第二册 6.4.3
+    - kind: 分步
+      show: '第1步：同乘 $(2R)^2$：$(b-c)^2=a^2-bc$'
+      say: 第一步，把正弦换成边，两边同乘二 R 的平方，得到 b 减 c 的平方等于 a 方减 b c。
+    - show: '第2步：展开：$b^2-2bc+c^2=a^2-bc$ ⟹ $b^2+c^2-a^2=bc$'
+      say: 第二步，展开整理，得 b 方加 c 方减 a 方等于 b c。
+    - kind: 课本
+      show: '余弦定理：$\cos A=\dfrac{b^2+c^2-a^2}{2bc}$'
+      say: 看到 b 方加 c 方减 a 方，马上想到余弦定理。
+      note: 必修第二册 6.4.3
+    - kind: 分步
+      show: '第3步：$\cos A=\dfrac{bc}{2bc}=\dfrac{1}{2}$，$A\in(0,\pi)$ ⟹ $A=\dfrac{\pi}{3}$'
+      say: 第三步，cos A 等于二分之一，A 是三角形内角，所以 A 等于三分之派。
+      color: answer
+  (2):
+    - kind: 分步
+      show: '第1步：边化角：$\sqrt{2}\sin A+\sin B=2\sin C$，即 $\dfrac{\sqrt{6}}{2}+\sin B=2\sin C$'
+      say: 第二问。第一步，这次反过来，把边化成角。sin A 等于二分之根号三，乘根号二得二分之根号六。
+    - show: '第2步：$B=\dfrac{2\pi}{3}-C$，$\sin B=\dfrac{\sqrt{3}}{2}\cos C+\dfrac{1}{2}\sin C$'
+      say: 第二步，B 等于三分之二派减 C，用两角差的正弦公式展开。
+    - show: '第3步：代入整理：$3\sin C-\sqrt{3}\cos C=\sqrt{6}$'
+      say: 第三步，代进去，把含 C 的移到一边，两边乘二，得三 sin C 减根号三 cos C 等于根号六。
+    - kind: 课本
+      show: '辅助角公式：$a\sin x+b\cos x=\sqrt{a^2+b^2}\sin(x+\varphi)$'
+      say: 一个正弦加一个余弦，用课本上的辅助角公式合成一个正弦。
+      note: 必修第一册 5.5.2
+    - kind: 分步
+      show: '第4步：$2\sqrt{3}\sin\left(C-\dfrac{\pi}{6}\right)=\sqrt{6}$ ⟹ $\sin\left(C-\dfrac{\pi}{6}\right)=\dfrac{\sqrt{2}}{2}$'
+      say: 第四步，根号下九加三等于二根号三，提出来后，正好是 sin 括号 C 减六分之派。解得它等于二分之根号二。
+    - show: '第5步：$0<C<\dfrac{2\pi}{3}$ ⟹ $C-\dfrac{\pi}{6}=\dfrac{\pi}{4}$，$C=\dfrac{5\pi}{12}$'
+      say: 第五步，C 在零到三分之二派之间，C 减六分之派只能等于四分之派，所以 C 等于十二分之五派，也就是七十五度。
+    - show: '第6步：$\sin 75^\circ=\sin(45^\circ+30^\circ)=\dfrac{\sqrt{6}+\sqrt{2}}{4}$'
+      say: 第六步，sin 七十五度，拆成四十五度加三十度，算出四分之根号六加根号二。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '解 $\sin(C-\dfrac{\pi}{6})=\dfrac{\sqrt{2}}{2}$ 时，先求出 $C-\dfrac{\pi}{6}$ 的范围，再取值'
+    say: 易错点。第一，解三角方程，先确定角的范围，再看有几个解，不要直接写四分之派。
+  - show: '边化角、角化边：等式两边每一项"次数相同"才能直接换'
+    say: 第二，边角互化，等式每一项的次数要相同，才能整体换。
+  - kind: 总结
+    show: '看到 $b^2+c^2-a^2$ 想余弦定理；看到 $a\sin x+b\cos x$ 用辅助角公式'
+    say: 一句话总结：看到 b 方加 c 方减 a 方，就用余弦定理；看到一个正弦加一个余弦，就用辅助角公式。
+    color: answer

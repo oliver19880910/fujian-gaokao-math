@@ -1,0 +1,82 @@
+id: 2014-fjli-17
+year: 2014
+paper: 2014 福建卷理
+number: 17
+score: 13
+difficulty: 3
+knowledge: [面面垂直的性质, 线面垂直, 空间向量-线面角]
+textbook:
+  - 人教A版 必修第二册 8.6 空间直线、平面的垂直（面面垂直的性质定理）
+  - 人教A版 选择性必修第一册 1.4.2 用空间向量研究夹角问题
+source: gaokao-math-latex 2012/2014_数学真题_福建理_试题.md（CC BY 4.0，原仓库误放在 2012 目录）；gaokaomath 2014福建理.pdf
+
+question: '在平面四边形 $ABCD$ 中，$AB=BD=CD=1$，$AB\perp BD$，$CD\perp BD$。将 $\triangle ABD$ 沿 $BD$ 折起，使得平面 $ABD\perp$ 平面 $BCD$，如图。'
+parts:
+  - label: (1)
+    ask: '求证：$AB\perp CD$；'
+    result: '证毕'
+  - label: (2)
+    ask: '若 $M$ 为 $AD$ 中点，求直线 $AD$ 与平面 $MBC$ 所成角的正弦值。'
+    result: '$\dfrac{\sqrt{6}}{3}$'
+
+figure:
+  view: {xlim: [-0.5, 1.9], ylim: [-0.5, 1.4]}
+  pts3: {B: [0, 0, 0], D: [0, 1, 0], A: [0, 0, 1], C: [1, 1, 0]}
+  label_off: {B: [-0.12, -0.1], D: [0.05, 0.08], A: [-0.1, 0.06], C: [0.1, -0.1]}
+  elements:
+    - {type: edges, list: ['A-B', 'A-D', 'A-C', 'B-C', 'C-D', 'B-D:dashed'], lw: 2.5, color: gray}
+    - {type: right, vertex: B, a: A, b: D, size: 0.1, color: red}
+    - {type: right, vertex: D, a: B, b: C, size: 0.1, color: red}
+    - {type: seg, pts: [A, B], color: red, lw: 3, at: 1, until: 1}
+    - {type: point3, name: M, xyz: [0, 0.5, 0.5], at: 2}
+    - {type: poly3, pts: [M, B, C], color: orange, alpha: 0.3, at: 2}
+    - {type: seg, pts: [A, D], color: blue, lw: 3, at: 2}
+
+read:
+  - show: '折起后平面 $ABD\perp$ 平面 $BCD$，交线是 $BD$，而 $AB\perp BD$'
+    say: 先读题。折起来以后，两个平面垂直，交线是 B D。A B 在平面 A B D 里，又垂直交线 B D。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '面面垂直的性质：两平面垂直，一个平面内垂直于交线的直线，垂直于另一个平面'
+      say: 第一问。用课本上面面垂直的性质定理：一个平面里垂直交线的直线，就垂直另一个平面。
+      note: 必修第二册 8.6.3
+    - kind: 分步
+      show: '第1步：$AB\subset$ 平面 $ABD$，$AB\perp BD$ ⟹ $AB\perp$ 平面 $BCD$'
+      say: 第一步，A B 在平面 A B D 里，垂直交线 B D，所以 A B 垂直平面 B C D。
+      figure: {stage: 1}
+    - show: '第2步：$CD\subset$ 平面 $BCD$ ⟹ $AB\perp CD$'
+      say: 第二步，C D 在平面 B C D 里，所以 A B 垂直 C D。
+      color: answer
+  (2):
+    - kind: 读题
+      show: '以 $B$ 为原点：$BD$ 为 $y$ 轴，$BA$ 为 $z$ 轴，过 $B$ 平行 $DC$ 为 $x$ 轴'
+      say: 第二问。B 点处有 B D 和 B A 两条垂直的线，再过 B 作平行于 D C 的线，三条两两垂直，建系。
+      color: accent
+    - kind: 分步
+      show: '第1步：$B(0,0,0)$，$D(0,1,0)$，$A(0,0,1)$，$C(1,1,0)$，$M\left(0,\dfrac{1}{2},\dfrac{1}{2}\right)$'
+      say: 第一步，写坐标。C 在 D 旁边，沿 x 方向走一。M 是 A D 中点。
+      figure: {stage: 2}
+    - show: '第2步：$\overrightarrow{BM}=\left(0,\dfrac{1}{2},\dfrac{1}{2}\right)$，$\overrightarrow{BC}=(1,1,0)$，取 $\vec{n}=(1,-1,1)$'
+      say: 第二步，平面 M B C 的法向量：y 加 z 等于零，x 加 y 等于零，取一、负一、一。
+    - kind: 课本
+      show: '线面角：$\sin\theta=\dfrac{|\overrightarrow{AD}\cdot\vec{n}|}{|\overrightarrow{AD}||\vec{n}|}$'
+      say: 线面角的正弦，等于方向向量和法向量夹角余弦的绝对值。
+      note: 选择性必修第一册 1.4.2
+    - kind: 分步
+      show: '第3步：$\overrightarrow{AD}=(0,1,-1)$，$\sin\theta=\dfrac{|-1-1|}{\sqrt{2}\cdot\sqrt{3}}=\dfrac{\sqrt{6}}{3}$'
+      say: 第三步，A D 向量是零、一、负一，点乘法向量得负二，取绝对值二，除以根号二乘根号三，等于三分之根号六。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '折叠问题：折前折后，同一个三角形内部的长度和垂直关系不变'
+    say: 易错点。第一，折叠前后，同一个三角形里的长度、垂直关系不变，A B 垂直 B D 仍然成立。
+  - show: '线面角用正弦，不是余弦'
+    say: 第二，线面角的公式算出来是正弦，不要写成余弦。
+  - kind: 总结
+    show: '面面垂直 → 找交线 → 交线的垂线就是另一个面的垂线 → 建系'
+    say: 一句话总结：看到面面垂直，先找交线，在一个面里作交线的垂线，它就垂直另一个面，正好用来建系。
+    color: answer

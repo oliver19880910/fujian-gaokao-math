@@ -1,0 +1,114 @@
+id: 2025-g1-17
+year: 2025
+paper: 2025 全国一卷
+number: 17
+score: 15
+difficulty: 3
+knowledge: [立体几何-面面垂直判定, 立体几何-外接球, 空间向量-异面直线所成角]
+textbook:
+  - 人教A版 必修第二册 8.6 空间直线、平面的垂直（线面垂直、面面垂直的判定）
+  - 人教A版 选择性必修第一册 1.3 空间向量及其运算的坐标表示、1.4 空间向量的应用
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2025_g1.tex（CC BY 4.0）
+
+question: '如图，在四棱锥 $P$-$ABCD$ 中，$PA\perp$ 底面 $ABCD$，$AB\perp AD$，$BC\parallel AD$。'
+parts:
+  - label: (1)
+    ask: '证明：平面 $PAB\perp$ 平面 $PAD$；'
+    result: '证毕'
+  - label: (2)
+    ask: '设 $PA=AB=\sqrt{2}$，$BC=2$，$AD=1+\sqrt{3}$，且点 $P,B,C,D$ 均在球 $O$ 的球面上。'
+  - label: ①
+    ask: '证明：点 $O$ 在平面 $ABCD$ 内；'
+    result: '$O(0,1,0)$'
+  - label: ②
+    ask: '求直线 $AC$ 与 $PO$ 所成角的余弦值。'
+    result: '$\dfrac{\sqrt{2}}{3}$'
+
+figure:
+  view: {xlim: [-1.0, 3.3], ylim: [-0.95, 1.8]}
+  pts3: {A: [0, 0, 0], B: [0, -1.414, 0], C: [2, -1.414, 0], D: [2.732, 0, 0], P: [0, 0, 1.414]}
+  label_off: {A: [-0.15, 0.05], B: [-0.12, -0.1], C: [0.05, -0.13], D: [0.14, 0], P: [0, 0.13]}
+  elements:
+    - {type: edges, list: ['PB', 'PC', 'PD', 'BC', 'CD', 'PA:dashed', 'AB:dashed', 'AD:dashed'], lw: 2.5}
+    - {type: right, vertex: A, a: B, b: D, size: 0.16, color: red, at: 1}
+    - {type: right, vertex: A, a: P, b: D, size: 0.14, color: green, at: 1}
+    - {type: poly3, pts: [P, A, B], color: blue, alpha: 0.18, at: 2, until: 2}
+    - {type: poly3, pts: [P, A, D], color: orange, alpha: 0.18, at: 2, until: 2}
+    - {type: text, xy: [-0.9, 1.65], s: '$x$ 轴：$AB$　$y$ 轴：$AD$　$z$ 轴：$AP$', color: purple, size: 15, at: 3}
+    - {type: point3, name: O, xyz: [1, 0, 0], color: red, at: 4}
+    - {type: seg, pts: [O, P], color: red, dashed: true, lw: 2, at: 4}
+    - {type: seg, pts: [O, B], color: red, dashed: true, lw: 2, at: 4}
+    - {type: seg, pts: [O, C], color: red, dashed: true, lw: 2, at: 4}
+    - {type: seg, pts: [O, D], color: red, dashed: true, lw: 2, at: 4}
+    - {type: text, xy: [1.15, 0.25], s: '$OP=OB=OC=OD=\sqrt{3}$', color: red, size: 15, at: 4}
+    - {type: seg, pts: [A, C], color: blue, lw: 3.5, at: 5}
+    - {type: seg, pts: [P, O], color: purple, lw: 3.5, at: 5}
+
+read:
+  - show: '已知：$PA\perp$ 底面，$AB\perp AD$，$BC\parallel AD$（底面是直角梯形）'
+    say: 先读题。P A 垂直底面，A B 垂直 A D，B C 平行 A D，所以底面是一个直角梯形。
+    figure: {stage: 1}
+  - show: '发现：$PA$、$AB$、$AD$ 两两垂直 —— 天然的坐标系！'
+    say: 注意，P A、A B、A D 这三条线两两互相垂直，就像房间的墙角，这是天然的坐标系，第二问一定会用到。
+    color: accent
+
+steps:
+  (1):
+    - kind: 课本
+      show: '面面垂直判定：一个平面经过另一个平面的一条垂线 ⟹ 两平面垂直'
+      say: 第一问。课本上面面垂直的判定：一个平面如果经过另一个平面的垂线，这两个平面就垂直。所以目标是：找一条在平面 P A B 里、又垂直平面 P A D 的线，就是 A B。
+      note: 必修第二册 8.6
+      figure: {stage: 2}
+    - kind: 分步
+      show: '第1步：$PA\perp$ 底面，$AB\subset$ 底面 ⟹ $PA\perp AB$'
+      say: 第一步，P A 垂直底面，A B 在底面里，所以 P A 垂直 A B。
+    - show: '第2步：$AB\perp AD$，$AB\perp PA$，$PA\cap AD=A$ ⟹ $AB\perp$ 平面 $PAD$'
+      say: 第二步，A B 垂直 A D，又垂直 P A，而 P A、A D 相交于 A 点，所以 A B 垂直平面 P A D。
+    - show: '第3步：$AB\subset$ 平面 $PAB$ ⟹ 平面 $PAB\perp$ 平面 $PAD$'
+      say: 第三步，A B 在平面 P A B 里，由面面垂直的判定定理，平面 P A B 垂直平面 P A D，证明完毕。
+      color: answer
+  ①:
+    - kind: 分步
+      show: '第1步：以 $A$ 为原点建系：$B(\sqrt{2},0,0)$，$D(0,1+\sqrt{3},0)$，$P(0,0,\sqrt{2})$，$C(\sqrt{2},2,0)$'
+      say: 第二问第一小问。以 A 为原点，A B 为 x 轴，A D 为 y 轴，A P 为 z 轴。写出坐标，C 是从 B 沿 y 轴方向走两个单位，所以 C 是根号二、二、零。
+      figure: {stage: 3}
+    - kind: 课本
+      show: '球面上的点到球心距离都相等：设 $O(x,y,z)$，列 $|OB|=|OC|=|OD|=|OP|$'
+      say: 球面上的每个点到球心的距离都相等。所以设球心 O 是 x、y、z，用两点间距离公式列等式。
+      note: 选择性必修第一册 1.3
+    - kind: 分步
+      show: '第2步：$|OB|=|OC|$：$y^2=(y-2)^2$ ⟹ $y=1$'
+      say: 第二步，O B 等于 O C。B 和 C 只有 y 坐标不同，一个是零一个是二，化简得 y 方等于 y 减二的平方，所以 y 等于一。
+    - show: '第3步：$|OB|=|OD|$：$(x-\sqrt{2})^2+1=x^2+3$ ⟹ $x=0$'
+      say: 第三步，O B 等于 O D，把 y 等于一代进去，展开化简得 x 等于零。
+    - show: '第4步：$|OP|=|OB|$：$1+(z-\sqrt{2})^2=2+1+z^2$ ⟹ $z=0$'
+      say: 第四步，O P 等于 O B，代入后化简得 z 等于零。
+    - show: '所以 $O(0,1,0)$，竖坐标为 $0$，点 $O$ 在平面 $ABCD$ 内'
+      say: 所以球心 O 是零、一、零，竖坐标是零，说明 O 就在底面 A B C D 这个平面内，证明完毕。
+      color: answer
+      figure: {stage: 4}
+  ②:
+    - kind: 课本
+      show: '异面直线所成角：$\cos\theta=\dfrac{|\vec u\cdot\vec v|}{|\vec u||\vec v|}$（一定加绝对值）'
+      say: 第二小问。课本上，两条直线所成角的余弦，等于方向向量点乘的绝对值，除以两个向量长度的乘积。直线所成角不超过九十度，所以一定要加绝对值。
+      note: 选择性必修第一册 1.4.2
+    - kind: 分步
+      show: '第1步：$\overrightarrow{AC}=(\sqrt{2},2,0)$，$\overrightarrow{PO}=(0,1,-\sqrt{2})$'
+      say: 第一步，写出两个方向向量：A C 等于根号二、二、零；P O 等于零、一、负根号二。
+      figure: {stage: 5}
+    - show: '第2步：$\overrightarrow{AC}\cdot\overrightarrow{PO}=0+2+0=2$，$|\overrightarrow{AC}|=\sqrt{6}$，$|\overrightarrow{PO}|=\sqrt{3}$'
+      say: 第二步，点乘等于二。A C 的长度是根号六，P O 的长度是根号三。
+    - show: '第3步：$\cos\theta=\dfrac{2}{\sqrt{6}\cdot\sqrt{3}}=\dfrac{2}{3\sqrt{2}}=\dfrac{\sqrt{2}}{3}$'
+      say: 第三步，二除以根号十八，也就是三根号二，化简得三分之根号二。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '面面垂直要先证"线面垂直"，不能直接说两个平面垂直'
+    say: 易错点。第一，证面面垂直，必须先证出一条线垂直一个面，再用判定定理，不能跳步。
+  - show: '直线所成角的余弦一定是正数，公式分子要加绝对值'
+    say: 第二，直线所成的角在零到九十度之间，余弦不可能是负的，分子的绝对值不能漏。
+  - kind: 总结
+    show: '外接球问题：设球心坐标，用"到各点距离相等"列方程'
+    say: 一句话总结：遇到外接球，就设球心坐标，用球心到各个点距离相等来列方程，一个一个解出来。
+    color: answer

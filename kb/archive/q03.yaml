@@ -1,0 +1,81 @@
+id: 2024-xgk1-03
+year: 2024
+paper: 2024 年新高考全国 I 卷（福建使用）
+number: 3
+type: 单选题
+score: 5
+difficulty: 1
+knowledge: [向量-坐标运算, 向量-垂直的坐标条件]
+textbook:
+  - 人教A版 必修第二册 第六章 6.3.3 平面向量加、减运算的坐标表示
+  - 人教A版 必修第二册 第六章 6.3.5 平面向量数量积的坐标表示（垂直条件）
+
+question: |
+  已知向量 $\vec a=(0,1)$，$\vec b=(2,x)$，若 $\vec b\perp(\vec b-4\vec a)$，则 $x=$（　）
+options:
+  A: '$-2$'
+  B: '$-1$'
+  C: '$1$'
+  D: '$2$'
+answer: D
+
+sections:
+  - kind: 读题
+    title: 这道题在问什么？
+    items:
+      - show: '已知：$\vec a=(0,1)$，$\vec b=(2,x)$，$x$ 是未知数'
+        say: 题目给了两个向量，a 等于零、一，b 等于二、x，其中 x 是我们要求的未知数。
+        figure: {name: vectors, stage: 1}
+      - show: '条件：$\vec b$ 与 $(\vec b-4\vec a)$ 垂直'
+        say: 条件是：向量 b，和 b 减四倍 a 这个新向量，互相垂直。
+        color: accent
+      - show: '思路：先算出 $\vec b-4\vec a$，再用"垂直"列方程'
+        say: 所以思路就两步：第一步把 b 减四 a 算出来，第二步用垂直的条件列一个方程。
+
+  - kind: 课本
+    title: 课本里的原理
+    items:
+      - show: '数乘：$k(x,y)=(kx,\ ky)$；减法：$(x_1,y_1)-(x_2,y_2)=(x_1-x_2,\ y_1-y_2)$'
+        say: 课本必修第二册第六章：向量乘一个数，就是每个坐标都乘这个数；两个向量相减，就是对应坐标分别相减。
+        note: 人教A版 必修第二册 6.3.3、6.3.4
+      - show: '垂直：$\vec m\perp\vec n\iff x_1x_2+y_1y_2=0$'
+        say: 最关键的公式：两个向量垂直，等价于它们的数量积等于零，也就是横坐标相乘，加上纵坐标相乘，等于零。
+        note: 人教A版 必修第二册 6.3.5
+        color: accent
+      - show: '为什么？$\vec m\cdot\vec n=|\vec m||\vec n|\cos\theta$，垂直时 $\theta=90^\circ$，$\cos 90^\circ=0$'
+        say: 为什么呢？数量积等于两个长度相乘再乘夹角的余弦。垂直时夹角是九十度，余弦九十度等于零，所以数量积就是零。
+
+  - kind: 分步
+    title: 一步一步做
+    items:
+      - show: '第1步：$4\vec a=4(0,1)=(0,4)$'
+        say: 第一步，先算四倍 a：零乘四还是零，一乘四是四，得到零、四。
+      - show: '第2步：$\vec b-4\vec a=(2-0,\ x-4)=(2,\ x-4)$'
+        say: 第二步，b 减四 a，横坐标二减零等于二，纵坐标 x 减四。得到二、x 减四。
+      - show: '第3步：垂直 ⟹ $2\times 2+x(x-4)=0$'
+        say: 第三步，用垂直公式：横坐标相乘，二乘二；加上纵坐标相乘，x 乘 x 减四；等于零。
+        color: accent
+      - show: '整理：$x^2-4x+4=0$，即 $(x-2)^2=0$'
+        say: 展开整理，得到 x 方减四 x 加四等于零。这正好是完全平方公式，x 减二的平方等于零。
+      - show: '所以 $x=2$，选 D'
+        say: 所以 x 等于二，选 D。
+        color: answer
+        figure: {name: vectors, stage: 2}
+      - show: '验证：$\vec b=(2,2)$，$\vec b-4\vec a=(2,-2)$，$2\times2+2\times(-2)=0$ ✓'
+        say: 我们画图验证一下：b 是二、二，b 减四 a 是二、负二，四加负四等于零，图上也确实是直角。
+        figure: {name: vectors, stage: 3}
+
+  - kind: 易错点
+    title: 容易错在哪？
+    items:
+      - show: '把垂直和平行记混：平行才是 $x_1y_2-x_2y_1=0$'
+        say: 第一个易错点：垂直和平行的公式记混。垂直是对应相乘再相加，平行是交叉相乘再相减，千万别搞反。
+      - show: '$4\vec a$ 漏乘：$4\vec a$ 的两个坐标都要乘 4'
+        say: 第二个易错点：算四倍 a 时只乘了一个坐标。记住，数乘要每个坐标都乘。
+
+  - kind: 总结
+    title: 一句话记住
+    items:
+      - show: '向量垂直 ⟺ 对应坐标相乘再相加 $=0$'
+        say: 一句话记住：看到向量垂直，马上写对应坐标相乘再相加等于零。
+        color: answer

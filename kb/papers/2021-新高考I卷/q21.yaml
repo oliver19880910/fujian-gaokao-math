@@ -1,0 +1,92 @@
+id: 2021-xgk1-21
+year: 2021
+paper: 2021 新高考 I 卷
+number: 21
+score: 12
+difficulty: 4
+knowledge: [双曲线-定义与标准方程, 直线与双曲线-韦达定理, 弦长与线段乘积]
+textbook:
+  - 人教A版 选择性必修第一册 3.2 双曲线（定义、标准方程）
+  - 人教A版 选择性必修第一册 2.2 直线的方程（点斜式）
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2021_xgk1.tex（CC BY 4.0）
+
+question: '在平面直角坐标系 $xOy$ 中，已知点 $F_1(-\sqrt{17},0)$，$F_2(\sqrt{17},0)$，点 $M$ 满足 $|MF_1|-|MF_2|=2$。记 $M$ 的轨迹为 $C$。'
+parts:
+  - label: (1)
+    ask: '求 $C$ 的方程；'
+    result: '$x^2-\dfrac{y^2}{16}=1\ (x\geq 1)$'
+  - label: (2)
+    ask: '设点 $T$ 在直线 $x=\dfrac{1}{2}$ 上，过 $T$ 的两条直线分别交 $C$ 于 $A,B$ 两点和 $P,Q$ 两点，且 $|TA|\cdot|TB|=|TP|\cdot|TQ|$，求直线 $AB$ 的斜率与直线 $PQ$ 的斜率之和。'
+    result: '$0$'
+
+figure:
+  view: {xlim: [-0.6, 5.2], ylim: [-18, 18], aspect: auto}
+  elements:
+    - {type: axes}
+    - {type: param, x: '(exp(t)+exp(-t))/2', y: '2*(exp(t)-exp(-t))', t: [-2.25, 2.25], color: blue, at: 1}
+    - {type: text, xy: [2.6, 15], s: '$x^2-\dfrac{y^2}{16}=1$', color: blue, size: 18, at: 1}
+    - {type: text, xy: [2.9, 11], s: '只有右支', color: blue, size: 18, at: 1}
+    - {type: line, through: [[0.5, -18], [0.5, 18]], color: gray, dashed: true, lw: 1.5, at: 2}
+    - {type: point, xy: [0.5, 0], label: '$T$', off: [-0.4, 1.2], color: red, at: 2}
+    - {type: line, through: [[0.5, 0], [1.5, 4.4]], color: orange, lw: 2.5, at: 2}
+    - {type: line, through: [[0.5, 0], [1.5, -4.4]], color: green, lw: 2.5, at: 3}
+    - {type: point, xy: [1.433, 4.105], label: '$A$', off: [-0.45, 0.6], color: ink, at: 2}
+    - {type: point, xy: [4.329, 16.85], label: '$B$', off: [0.15, -0.5], color: ink, at: 2}
+    - {type: point, xy: [1.433, -4.105], label: '$P$', off: [-0.45, -0.6], color: ink, at: 3}
+    - {type: point, xy: [4.329, -16.85], label: '$Q$', off: [0.15, 0.5], color: ink, at: 3}
+    - {type: text, xy: [2.4, -14], s: '$k_{PQ}=-k_{AB}$', color: green, size: 18, at: 3}
+
+read:
+  - show: '到两定点距离之差为定值 ⟹ 双曲线；注意没有绝对值，只有一支'
+    say: 先读题。到两个定点的距离之差是定值，就是双曲线的定义。注意这里没有加绝对值，M 到左焦点更远，所以只是靠右的那一支。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '双曲线定义：$||MF_1|-|MF_2||=2a<|F_1F_2|$；$c^2=a^2+b^2$'
+      say: 第一问。课本上双曲线的定义：距离之差的绝对值等于二 a。还有 c 方等于 a 方加 b 方。
+      note: 选择性必修第一册 3.2.1
+    - kind: 分步
+      show: '第1步：$2a=2$ ⟹ $a=1$；$c=\sqrt{17}$ ⟹ $b^2=17-1=16$'
+      say: 第一步，二 a 等于二，a 等于一。c 等于根号十七，b 方等于十六。
+    - show: '第2步：只取右支：$C:\ x^2-\dfrac{y^2}{16}=1\ (x\geq 1)$'
+      say: 第二步，因为只有右支，方程后面要写上 x 大于等于一。
+      color: answer
+      figure: {stage: 1}
+  (2):
+    - kind: 读题
+      show: '思路：$|TA|\cdot|TB|$ 用斜率 $k$ 表示出来，再列等式'
+      say: 第二问。思路是把 T A 乘 T B 用直线的斜率 k 表示出来，两条直线各写一次，列等式。
+      color: accent
+      figure: {stage: 2}
+    - kind: 课本
+      show: '直线上两点距离：$|TA|=\sqrt{1+k^2}\,|x_A-x_T|$'
+      say: 课本上，同一条直线上两点的距离，等于根号下一加 k 方，乘横坐标之差的绝对值。
+      note: 选择性必修第一册 2.3
+    - kind: 分步
+      show: '第1步：设 $T\left(\dfrac{1}{2},t\right)$，$AB:y=kx+m$，$m=t-\dfrac{k}{2}$；代入 $16x^2-y^2=16$：$(16-k^2)x^2-2kmx-m^2-16=0$'
+      say: 第一步，设 T 是二分之一、t。直线 A B 过 T，写成 y 等于 k x 加 m，m 等于 t 减二分之 k。代入双曲线，得到一元二次方程。
+    - show: '第2步：$\left(x_A-\dfrac{1}{2}\right)\left(x_B-\dfrac{1}{2}\right)=x_Ax_B-\dfrac{x_A+x_B}{2}+\dfrac{1}{4}=\dfrac{t^2+12}{k^2-16}$'
+      say: 第二步，把两个横坐标差的乘积展开，代入韦达定理，分子整理后正好凑成 m 加二分之 k 的平方，也就是 t 方，最后化成 k 方减十六分之 t 方加十二。
+    - show: '第3步：$A,B$ 都在右支 $x\geq 1>\dfrac{1}{2}$，乘积为正 ⟹ $|TA|\cdot|TB|=\dfrac{(1+k^2)(t^2+12)}{k^2-16}$'
+      say: 第三步，A、B 都在右支上，横坐标都大于二分之一，乘积是正的，不用绝对值。乘上一加 k 方，得到 T A 乘 T B 的表达式。
+    - show: '第4步：设 $AB$、$PQ$ 斜率 $k_1,k_2$：$\dfrac{1+k_1^2}{k_1^2-16}=\dfrac{1+k_2^2}{k_2^2-16}$'
+      say: 第四步，两条直线都这样写，t 方加十二是公共的，约掉，得到这个等式。
+    - show: '第5步：交叉相乘化简 ⟹ $17k_1^2=17k_2^2$，两直线不同 ⟹ $k_1=-k_2$'
+      say: 第五步，交叉相乘，相同的项消掉，剩下 k 一方等于 k 二方。两条直线不重合，斜率不相等，所以 k 一等于负 k 二。
+    - show: '所以 $k_{AB}+k_{PQ}=0$'
+      say: 所以两条直线的斜率之和等于零。
+      color: answer
+      figure: {stage: 3}
+
+wrap:
+  - kind: 易错点
+    show: '$|MF_1|-|MF_2|=2$ 没有绝对值，只是双曲线的右支，方程要注明 $x\geq 1$'
+    say: 易错点。第一，距离之差没有绝对值，只有一支，方程后面要注明范围，否则扣分。
+  - show: '长度乘积用"根号下 $1+k^2$ 乘横坐标差"，再用韦达定理整体代入'
+    say: 第二，线段长度的乘积，转化成横坐标差的乘积，展开后整体代入韦达定理，不用解出每个点。
+  - kind: 总结
+    show: '过定点两条直线"长度乘积相等"：用 $k$ 表示乘积，往往得到斜率互为相反数'
+    say: 一句话总结：过同一点的两条直线，线段长度乘积相等，用斜率表示出来，常常得到斜率互为相反数。
+    color: answer

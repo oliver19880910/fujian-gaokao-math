@@ -1,0 +1,96 @@
+id: 2012-fjli-18
+year: 2012
+paper: 2012 福建卷理
+number: 18
+score: 13
+difficulty: 4
+knowledge: [空间向量-线线垂直, 空间向量-线面平行, 二面角, 探索性问题]
+textbook:
+  - 人教A版 选择性必修第一册 1.4.1 用空间向量研究直线、平面的位置关系
+  - 人教A版 选择性必修第一册 1.4.2 用空间向量研究夹角问题
+source: gaokao-math-latex 2012/2012_数学真题_福建理_试题.md（CC BY 4.0）；gaokaomath 2012福建理.pdf
+
+question: '如图，在长方体 $ABCD-A_1B_1C_1D_1$ 中，$AA_1=AD=1$，$E$ 为 $CD$ 的中点。'
+parts:
+  - label: (1)
+    ask: '求证：$B_1E\perp AD_1$；'
+    result: '证毕'
+  - label: (2)
+    ask: '在棱 $AA_1$ 上是否存在一点 $P$，使得 $DP\parallel$ 平面 $B_1AE$？若存在，求 $AP$ 的长；若不存在，请说明理由；'
+    result: '存在，$AP=\dfrac{1}{2}$'
+  - label: (3)
+    ask: '若二面角 $A-B_1E-A_1$ 的大小为 $30^{\circ}$，求 $AB$ 的长。'
+    result: '$AB=2$'
+
+figure:
+  view: {xlim: [-0.5, 3.2], ylim: [-0.4, 2.2]}
+  pts3: {A: [0, 0, 0], B: [2, 0, 0], C: [2, 1, 0], D: [0, 1, 0], A_1: [0, 0, 1], B_1: [2, 0, 1], C_1: [2, 1, 1], D_1: [0, 1, 1]}
+  label_off: {A: [-0.15, -0.12], B: [0.08, -0.12], C: [0.08, 0.0], D: [-0.2, 0.02], A_1: [-0.2, 0.0], B_1: [0.08, -0.05], C_1: [0.06, 0.06], D_1: [-0.15, 0.07]}
+  elements:
+    - {type: edges, list: ['A-B', 'B-C', 'A_1-B_1', 'B_1-C_1', 'C_1-D_1', 'D_1-A_1', 'A-A_1', 'B-B_1', 'C-C_1', 'D-D_1', 'A-D:dashed', 'D-C:dashed'], lw: 2.2, color: gray}
+    - {type: point3, name: E, xyz: [1, 1, 0]}
+    - {type: seg, pts: [B_1, E], color: red, lw: 2.5, dashed: true}
+    - {type: seg, pts: [A, D_1], color: blue, lw: 2.5, dashed: true, at: 0, until: 0}
+    - {type: poly3, pts: [B_1, A, E], color: orange, alpha: 0.25, at: 1}
+    - {type: point3, name: P, xyz: [0, 0, 0.5], at: 1}
+    - {type: seg, pts: [D, P], color: green, lw: 2.5, dashed: true, at: 1, until: 1}
+    - {type: poly3, pts: [A_1, B_1, E], color: purple, alpha: 0.2, at: 2}
+
+read:
+  - show: '长方体：$A$ 处三条棱两两垂直，直接建系；$AB$ 未知，设 $AB=a$'
+    say: 先读题。长方体在 A 点处的三条棱两两垂直，直接建系。A B 的长度没给，设成 a。
+    figure: {stage: 0}
+  - show: '$A(0,0,0)$，$B(a,0,0)$，$D(0,1,0)$，$A_1(0,0,1)$，$B_1(a,0,1)$，$D_1(0,1,1)$，$E\left(\dfrac{a}{2},1,0\right)$'
+    say: 写出坐标，E 是 C D 中点，横坐标是 a 的一半。
+    color: accent
+
+steps:
+  (1):
+    - kind: 课本
+      show: '向量法证线线垂直：$\vec{u}\cdot\vec{v}=0$'
+      say: 第一问。用向量法，证明两个方向向量的数量积等于零。
+      note: 选择性必修第一册 1.4.1
+    - kind: 分步
+      show: '第1步：$\overrightarrow{B_1E}=\left(-\dfrac{a}{2},1,-1\right)$，$\overrightarrow{AD_1}=(0,1,1)$'
+      say: 第一步，写出两个向量。
+    - show: '第2步：$\overrightarrow{B_1E}\cdot\overrightarrow{AD_1}=0+1-1=0$ ⟹ $B_1E\perp AD_1$'
+      say: 第二步，数量积零加一减一，等于零，所以垂直。不管 a 是多少都成立。
+      color: answer
+  (2):
+    - kind: 分步
+      show: '第1步：平面 $B_1AE$：$\overrightarrow{AB_1}=(a,0,1)$，$\overrightarrow{AE}=\left(\dfrac{a}{2},1,0\right)$，取 $\vec{n}=\left(1,-\dfrac{a}{2},-a\right)$'
+      say: 第二问。第一步，求平面 B 一 A E 的法向量，取一、负二分之 a、负 a。
+      figure: {stage: 1}
+    - show: '第2步：设 $P(0,0,t)$，$\overrightarrow{DP}=(0,-1,t)$；$DP\parallel$ 平面 ⟺ $\overrightarrow{DP}\cdot\vec{n}=\dfrac{a}{2}-at=0$'
+      say: 第二步，P 在 A A 一 上，设成零、零、t。D P 平行平面，就是 D P 和法向量垂直。
+    - show: '第3步：$t=\dfrac{1}{2}$，且 $D\notin$ 平面 $B_1AE$ ⟹ 存在，$AP=\dfrac{1}{2}$'
+      say: 第三步，解得 t 等于二分之一，D 不在平面里，所以存在，A P 等于二分之一，正好是中点。
+      color: answer
+  (3):
+    - kind: 分步
+      show: '第1步：由 (1)，$AD_1\perp B_1E$，又 $AD_1\perp A_1B_1$ ⟹ $\overrightarrow{AD_1}=(0,1,1)$ 是平面 $A_1B_1E$ 的法向量'
+      say: 第三问。第一步，第一问证了 A D 一 垂直 B 一 E，它又垂直 A 一 B 一，所以 A D 一 就是平面 A 一 B 一 E 的法向量，不用再算。
+      figure: {stage: 2}
+    - kind: 课本
+      show: '二面角：$|\cos\theta|=\dfrac{|\vec{n}_1\cdot\vec{n}_2|}{|\vec{n}_1||\vec{n}_2|}$'
+      say: 用两个法向量的夹角求二面角。
+      note: 选择性必修第一册 1.4.2
+    - kind: 分步
+      show: '第2步：$\vec{n}\cdot\overrightarrow{AD_1}=-\dfrac{a}{2}-a=-\dfrac{3a}{2}$，$|\vec{n}|=\sqrt{1+\dfrac{5a^2}{4}}$，$|\overrightarrow{AD_1}|=\sqrt{2}$'
+      say: 第二步，算数量积和两个长度。
+    - show: '第3步：$\dfrac{\frac{3a}{2}}{\sqrt{2}\sqrt{1+\frac{5a^2}{4}}}=\cos 30^{\circ}=\dfrac{\sqrt{3}}{2}$'
+      say: 第三步，令余弦等于 cos 三十度，二分之根号三。
+    - show: '第4步：平方：$\dfrac{9a^2}{4}=\dfrac{3}{2}\left(1+\dfrac{5a^2}{4}\right)$ ⟹ $a^2=4$，$AB=2$'
+      say: 第四步，两边平方化简，a 方等于四，所以 A B 等于二。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '探索"是否存在"：先设出点的坐标（一个参数），再把条件化成方程'
+    say: 易错点。第一，是否存在的问题，先把点设成带参数的坐标，再列方程，有解就存在。
+  - show: '前一问的垂直结论可以直接拿来当法向量，省很多计算'
+    say: 第二，第一问的结论别浪费，第三问直接用来当法向量。
+  - kind: 总结
+    show: '长度未知就设为 $a$，用条件列方程求 $a$'
+    say: 一句话总结：长度没给就设成字母，用最后的角度条件列方程，把它解出来。
+    color: answer

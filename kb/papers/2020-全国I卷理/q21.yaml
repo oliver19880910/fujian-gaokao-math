@@ -1,0 +1,90 @@
+id: 2020-g1li-21
+year: 2020
+paper: 2020 全国 I 卷理
+number: 21
+score: 12
+difficulty: 5
+knowledge: [导数-单调性, 导数-二阶导数, 导数-恒成立问题, 分类讨论]
+textbook:
+  - 人教A版 选择性必修第二册 5.3 导数在研究函数中的应用
+  - 人教A版 选择性必修第二册 5.2 导数的运算（乘积求导）
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2020_g1_li.tex（CC BY 4.0）
+
+question: '已知函数 $f(x)=\mathrm{e}^x+ax^2-x$。'
+parts:
+  - label: (1)
+    ask: '当 $a=1$ 时，讨论 $f(x)$ 的单调性；'
+    result: '$(-\infty,0)$ 减，$(0,+\infty)$ 增'
+  - label: (2)
+    ask: '当 $x\geq 0$ 时，$f(x)\geq\dfrac{1}{2}x^3+1$，求 $a$ 的取值范围。'
+    result: '$a\geq\dfrac{7-\mathrm{e}^2}{4}$'
+
+figures:
+  f1:
+    view: {xlim: [-2, 2], ylim: [-1, 6], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'exp(x) + x**2 - x', range: [-2, 1.6], color: blue}
+      - {type: point, xy: [0, 1], label: '最低点 $(0,1)$', off: [0.1, -0.45], color: red, size: 16}
+  g:
+    view: {xlim: [0, 6], ylim: [0, 1.6], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: line, through: [[0, 1], [6, 1]], color: red, dashed: true, lw: 2}
+      - {type: text, xy: [4.6, 1.08], s: '$y=1$', color: red, size: 18}
+      - {type: func, expr: '(0.5*x**3 + 0.0973*x**2 + x + 1)*exp(-x)', range: [0, 6], color: blue}
+      - {type: point, xy: [2, 1], label: '$a=\dfrac{7-\mathrm{e}^2}{4}$：刚好碰到', off: [-1.7, -0.35], color: blue, size: 16}
+      - {type: func, expr: '(0.5*x**3 + 0.4*x**2 + x + 1)*exp(-x)', range: [0, 6], color: orange, dashed: true, lw: 2, at: 1}
+      - {type: text, xy: [2.6, 1.45], s: '$a$ 再小：超过 $1$，不行', color: orange, size: 16, at: 1}
+
+read:
+  - show: '$f^{\prime}(x)$ 里还有 $\mathrm{e}^x$，看不出正负时，对 $f^{\prime}(x)$ 再求一次导'
+    say: 先读题。这个函数既有 e 的 x 次方，又有多项式。求导以后如果看不出正负，可以对导数再求一次导。
+    figure: {use: f1, stage: 0}
+
+steps:
+  (1):
+    - kind: 分步
+      show: '第1步：$a=1$，$f^{\prime}(x)=\mathrm{e}^x+2x-1$'
+      say: 第一问。第一步，a 等于一时求导，e 的 x 次方加二 x 减一。
+    - show: '第2步：$f^{\prime\prime}(x)=\mathrm{e}^x+2>0$，所以 $f^{\prime}(x)$ 单调递增，又 $f^{\prime}(0)=0$'
+      say: 第二步，导数的正负看不出来，再求一次导，e 的 x 次方加二，永远大于零，所以导数本身是递增的。又发现导数在零处等于零。
+    - show: '第3步：$x<0$ 时 $f^{\prime}(x)<0$，递减；$x>0$ 时 $f^{\prime}(x)>0$，递增'
+      say: 第三步，导数递增而且零点是零，所以零左边导数为负，函数递减；右边导数为正，函数递增。
+      color: answer
+  (2):
+    - kind: 读题
+      show: '思路：两边乘 $\mathrm{e}^{-x}$，变成 $g(x)=\left(\dfrac{1}{2}x^3-ax^2+x+1\right)\mathrm{e}^{-x}\leq 1$，导数能因式分解'
+      say: 第二问。一个技巧：把不等式移项，两边乘 e 的负 x 次方，变成证明 g x 小于等于一。这样求导以后能因式分解，正负一目了然。
+      color: accent
+      figure: {use: g, stage: 0}
+    - kind: 课本
+      show: '乘积求导：$(uv)^{\prime}=u^{\prime}v+uv^{\prime}$，$(\mathrm{e}^{-x})^{\prime}=-\mathrm{e}^{-x}$'
+      say: 用课本上乘积的求导法则，e 的负 x 次方的导数是它的相反数。
+      note: 选择性必修第二册 5.2.3
+    - kind: 分步
+      show: '第1步：$g^{\prime}(x)=-\dfrac{1}{2}x(x-2)\left[x-(2a+1)\right]\mathrm{e}^{-x}$，$g(0)=1$'
+      say: 第一步，求导整理，正好分解成三个一次因式相乘：x、x 减二、x 减二 a 加一。而且 g 零等于一。
+    - show: '第2步：若 $2a+1\leq 0$：在 $(0,2)$ 上 $g^{\prime}(x)>0$，$g(x)>g(0)=1$，不成立'
+      say: 第二步，分情况。如果二 a 加一小于等于零，在零到二之间导数是正的，g 往上走，超过一，不满足。
+    - show: '第3步：若 $0<2a+1<2$：$g$ 在 $(0,2a+1)$ 减、$(2a+1,2)$ 增、$(2,+\infty)$ 减，只需 $g(2)\leq 1$'
+      say: 第三步，如果二 a 加一在零和二之间，g 先减再增再减，最大值只可能在零或者二处。零处等于一，只要 g 二也不超过一。
+    - show: '$g(2)=(7-4a)\mathrm{e}^{-2}\leq 1$ ⟹ $a\geq\dfrac{7-\mathrm{e}^2}{4}$'
+      say: g 二等于七减四 a 乘 e 的负二次方，小于等于一，解得 a 大于等于四分之七减 e 方。
+      figure: {use: g, stage: 1}
+    - show: '第4步：若 $a\geq\dfrac{1}{2}$：$g(x)\leq\left(\dfrac{1}{2}x^3-\dfrac{1}{2}x^2+x+1\right)\mathrm{e}^{-x}$，其导数 $-\dfrac{1}{2}x(x-2)^2\mathrm{e}^{-x}\leq 0$，所以 $g(x)\leq 1$ ✓'
+      say: 第四步，如果 a 大于等于二分之一，a 越大 g 越小，只要看 a 等于二分之一的情况。它的导数是负二分之一 x 乘 x 减二的平方，小于等于零，函数递减，不超过一，成立。
+    - show: '综上，$a\geq\dfrac{7-\mathrm{e}^2}{4}$'
+      say: 综合三种情况，a 的取值范围是大于等于四分之七减 e 方。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '$x=0$ 时两边相等；分类讨论的界点 $2a+1=0$ 和 $2a+1=2$ 都要考虑'
+    say: 易错点。第一，分类讨论时，二 a 加一和零、和二比较，两个分界点都不能漏。
+  - show: '$\dfrac{7-\mathrm{e}^2}{4}\approx -0.1$，在 $\left(-\dfrac{1}{2},\dfrac{1}{2}\right)$ 内，要检查是否落在讨论的区间里'
+    say: 第二，算出的边界值要检查它确实落在当前讨论的范围里。
+  - kind: 总结
+    show: '含 $\mathrm{e}^x$ 和多项式的恒成立：乘 $\mathrm{e}^{-x}$ 让导数能因式分解，再按根的位置分类'
+    say: 一句话总结：e 的 x 次方和多项式混在一起的恒成立问题，可以乘 e 的负 x 次方，让导数能因式分解，再按根的位置分类讨论。
+    color: answer

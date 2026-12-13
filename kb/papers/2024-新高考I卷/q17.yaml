@@ -1,0 +1,109 @@
+id: 2024-xgk1-17
+year: 2024
+paper: 2024 新高考 I 卷
+number: 17
+score: 15
+difficulty: 3
+knowledge: [立体几何-线面平行判定, 立体几何-线面垂直, 空间向量-法向量与二面角]
+textbook:
+  - 人教A版 必修第二册 8.5 空间直线、平面的平行（线面平行的判定定理）
+  - 人教A版 必修第二册 8.6 空间直线、平面的垂直（线面垂直的判定与性质）
+  - 人教A版 选择性必修第一册 1.4 空间向量的应用（法向量、二面角）
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2024_xgk1.tex（CC BY 4.0）
+
+question: '如图，四棱锥 $P$-$ABCD$ 中，$PA\perp$ 底面 $ABCD$，$PA=AC=2$，$BC=1$，$AB=\sqrt{3}$。'
+parts:
+  - label: (1)
+    ask: '若 $AD\perp PB$，证明：$AD\parallel$ 平面 $PBC$；'
+    result: '证毕'
+  - label: (2)
+    ask: '若 $AD\perp DC$，且二面角 $A$-$CP$-$D$ 的正弦值为 $\dfrac{\sqrt{42}}{7}$，求 $AD$。'
+    result: '$AD=\sqrt{3}$'
+
+figure:
+  view: {xlim: [-0.5, 2.9], ylim: [-0.75, 2.45]}
+  pts3: {A: [0, 0, 0], B: [1.5, -0.866, 0], C: [2, 0, 0], D: [1.5, 0.866, 0], P: [0, 0, 2]}
+  label_off: {A: [-0.15, 0.02], B: [0.05, -0.16], C: [0.16, 0], D: [0.12, 0.1], P: [0, 0.14]}
+  elements:
+    - {type: poly3, pts: [A, C, P], color: blue, alpha: 0.16, at: 5}
+    - {type: poly3, pts: [D, C, P], color: orange, alpha: 0.22, at: 5}
+    - {type: edges, list: ['PB', 'PC', 'PD', 'BC', 'CD', 'PA:dashed', 'AB:dashed', 'AD:dashed', 'AC:dashed'], lw: 2.5}
+    - {type: right, vertex: B, a: A, b: C, size: 0.15, color: red, at: 1}
+    - {type: right, vertex: A, a: P, b: C, size: 0.13, color: green, at: 1}
+    - {type: seg, pts: [A, D], color: red, at: 2, until: 2, lw: 4}
+    - {type: seg, pts: [B, C], color: red, at: 2, until: 2, lw: 4}
+    - {type: right, vertex: D, a: A, b: C, size: 0.14, color: purple, at: 3}
+    - {type: text, xy: [1.0, 2.25], s: '以 $D$ 为原点建系', color: purple, size: 17, at: 3}
+    - {type: seg, pts: [A, D], color: purple, at: 6, lw: 4}
+    - {type: text, xy: [0.25, 0.55], s: '$AD=\sqrt{3}$', color: red, size: 20, at: 6}
+
+read:
+  - show: '已知：$PA\perp$ 底面，$PA=AC=2$，$BC=1$，$AB=\sqrt{3}$'
+    say: 先读题。P A 垂直于底面，P A 和 A C 都是二，B C 是一，A B 是根号三。
+    figure: {stage: 0}
+  - show: '先看底面：$AB^2+BC^2=3+1=4=AC^2$ ⟹ $\angle ABC=90^\circ$'
+    say: 立体几何先看数据。A B 方加 B C 方等于三加一等于四，正好等于 A C 方。由勾股定理的逆定理，角 A B C 是直角。这个隐藏条件两问都要用。
+    color: accent
+    figure: {stage: 1}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '线面垂直判定：直线垂直于平面内两条相交直线 ⟹ 垂直于这个平面'
+      say: 第一问要用两个课本定理。第一个，线面垂直的判定：一条直线垂直于平面内两条相交直线，它就垂直于这个平面。
+      note: 必修第二册 8.6
+    - show: '线面平行判定：平面外一条直线与平面内一条直线平行 ⟹ 它与这个平面平行'
+      say: 第二个，线面平行的判定：平面外的一条直线，只要和平面内的某条直线平行，它就和这个平面平行。所以我们的目标是：在平面 P B C 里找一条和 A D 平行的线。
+      note: 必修第二册 8.5
+      color: accent
+    - kind: 分步
+      show: '第1步：$PA\perp$ 底面，$AD\subset$ 底面 ⟹ $PA\perp AD$'
+      say: 第一步，P A 垂直于底面，A D 在底面里，所以 P A 垂直 A D。
+    - show: '第2步：$AD\perp PB$，$AD\perp PA$，$PA\cap PB=P$ ⟹ $AD\perp$ 平面 $PAB$ ⟹ $AD\perp AB$'
+      say: 第二步，A D 既垂直 P B，又垂直 P A，这两条线相交于 P，所以 A D 垂直于平面 P A B，于是 A D 垂直于平面里的 A B。
+    - show: '第3步：底面内 $AD\perp AB$，$BC\perp AB$ ⟹ $AD\parallel BC$'
+      say: 第三步，在底面这个平面里，A D 和 B C 都垂直于 A B，垂直于同一条直线的两条直线平行，所以 A D 平行 B C。
+      figure: {stage: 2}
+    - show: '第4步：$BC\subset$ 平面 $PBC$，$AD\not\subset$ 平面 $PBC$ ⟹ $AD\parallel$ 平面 $PBC$'
+      say: 第四步，B C 在平面 P B C 里，A D 不在这个平面里，由线面平行的判定定理，A D 平行于平面 P B C。证明完毕。注意，"A D 不在平面内"这句一定要写。
+      color: answer
+  (2):
+    - kind: 读题
+      show: '思路：求二面角 ⟹ 建空间直角坐标系，用两个平面的法向量'
+      say: 第二问求二面角，最稳的方法是建立坐标系，用法向量来算。关键是原点选在哪里。
+    - show: '$AD\perp DC$ ⟹ 以 $D$ 为原点，$DA$ 为 $x$ 轴，$DC$ 为 $y$ 轴，竖直向上为 $z$ 轴'
+      say: 题目说 A D 垂直 D C，D 点正好有两条互相垂直的线，就以 D 为原点，D A 作 x 轴，D C 作 y 轴，竖直向上作 z 轴。
+      color: accent
+      figure: {stage: 3}
+    - kind: 课本
+      show: '法向量 $\vec n$：与平面内两条不共线向量的数量积都为 $0$；二面角 $|\cos\theta|=\dfrac{|\vec n_1\cdot\vec n_2|}{|\vec n_1||\vec n_2|}$'
+      say: 课本上：平面的法向量，和平面内两条不共线的向量点乘都等于零。两个平面法向量夹角的余弦的绝对值，就等于二面角余弦的绝对值。
+      note: 选择性必修第一册 1.4.2
+    - kind: 分步
+      show: '第1步：设 $AD=t$，$DC=s$，则 $t^2+s^2=AC^2=4$；$D(0,0,0)$，$A(t,0,0)$，$C(0,s,0)$，$P(t,0,2)$'
+      say: 第一步，设 A D 等于 t，D C 等于 s。三角形 A D C 是直角三角形，t 方加 s 方等于 A C 方，等于四。写出四个点的坐标，P 在 A 的正上方，高是二。
+      figure: {stage: 4}
+    - show: '第2步：平面 $ACP$：$\overrightarrow{AC}=(-t,s,0)$，$\overrightarrow{AP}=(0,0,2)$ ⟹ $\vec n_1=(s,\ t,\ 0)$'
+      say: 第二步，求平面 A C P 的法向量。A C 等于负 t、s、零，A P 等于零、零、二。可以验证，s、t、零 和这两个向量点乘都等于零，所以它就是法向量 n 一。
+    - show: '第3步：平面 $DCP$：$\overrightarrow{DC}=(0,s,0)$，$\overrightarrow{DP}=(t,0,2)$ ⟹ $\vec n_2=(2,\ 0,\ -t)$'
+      say: 第三步，平面 D C P 的法向量。D C 等于零、s、零，D P 等于 t、零、二。取 n 二等于 二、零、负 t，验证：和 D C 点乘是零，和 D P 点乘是二 t 减二 t，也是零。
+      figure: {stage: 5}
+    - show: '第4步：$|\cos\theta|=\dfrac{|2s|}{\sqrt{s^2+t^2}\cdot\sqrt{4+t^2}}=\dfrac{s}{\sqrt{4+t^2}}$'
+      say: 第四步，代入夹角公式。分子是二 s；分母里 s 方加 t 方等于四，开方是二，正好和分子的二约掉，得到 s 除以根号下四加 t 方。
+    - show: '第5步：$\sin\theta=\dfrac{\sqrt{42}}{7}$ ⟹ $\cos^2\theta=1-\dfrac{42}{49}=\dfrac{1}{7}$ ⟹ $\dfrac{s^2}{4+t^2}=\dfrac{1}{7}$'
+      say: 第五步，已知正弦值，用正弦方加余弦方等于一，求出余弦方等于七分之一，所以 s 方除以四加 t 方，等于七分之一。
+    - show: '第6步：把 $s^2=4-t^2$ 代入：$7(4-t^2)=4+t^2$ ⟹ $t^2=3$ ⟹ $AD=\sqrt{3}$'
+      say: 第六步，把 s 方换成四减 t 方，交叉相乘得七乘四减 t 方等于四加 t 方，解得 t 方等于三，所以 A D 等于根号三。
+      color: answer
+      figure: {stage: 6}
+
+wrap:
+  - kind: 易错点
+    show: '证线面平行，"$AD\not\subset$ 平面 $PBC$" 这一句不能省，阅卷会扣分'
+    say: 易错点。第一，证明线面平行时，"直线不在平面内"这个条件一定要写出来，漏写会被扣分。
+  - show: '底面的直角 $\angle ABC=90^\circ$ 藏在数据里，要先用勾股定理逆定理找出来'
+    say: 第二，题目没有直接说哪里是直角，要自己用勾股定理的逆定理去发现。拿到立体几何题，先检查数据里有没有直角。
+  - kind: 总结
+    show: '建系先找"现成的直角"：哪里有两条互相垂直的线，原点就放在哪里'
+    say: 一句话总结：建坐标系，先找现成的直角，哪里有两条互相垂直的线，原点就放在哪里，计算会简单很多。
+    color: answer

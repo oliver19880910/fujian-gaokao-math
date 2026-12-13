@@ -1,0 +1,84 @@
+id: 2015-fjli-18
+year: 2015
+paper: 2015 福建卷理
+number: 18
+score: 13
+difficulty: 3
+knowledge: [椭圆-标准方程, 离心率, 点与圆的位置关系, 向量数量积, 韦达定理]
+textbook:
+  - 人教A版 选择性必修第一册 3.1 椭圆（离心率）
+  - 人教A版 选择性必修第一册 2.4 圆的方程（点与圆的位置关系）
+source: gaokao-math-latex 2015/2015_数学真题_福建理_试题.md（CC BY 4.0）；gaokaomath 2015福建理.pdf
+
+question: '已知椭圆 $E:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\ (a>b>0)$ 过点 $(0,\sqrt{2})$，且离心率 $e=\dfrac{\sqrt{2}}{2}$。'
+parts:
+  - label: (1)
+    ask: '求椭圆 $E$ 的方程；'
+    result: '$\dfrac{x^2}{4}+\dfrac{y^2}{2}=1$'
+  - label: (2)
+    ask: '设直线 $l:x=my-1\ (m\in\mathbb{R})$ 交椭圆 $E$ 于 $A,B$ 两点，判断点 $G\left(-\dfrac{9}{4},0\right)$ 与以线段 $AB$ 为直径的圆的位置关系，并说明理由。'
+    result: '$G$ 在圆外'
+
+figure:
+  view: {xlim: [-3.0, 2.6], ylim: [-2.0, 2.0]}
+  elements:
+    - {type: axes}
+    - {type: ellipse, a: 2, b: 1.4142, color: blue}
+    - {type: text, xy: [0.6, 1.45], s: '$\dfrac{x^2}{4}+\dfrac{y^2}{2}=1$', color: blue, size: 17}
+    - {type: point, xy: [-2.25, 0], label: '$G$', off: [-0.2, 0.3], color: red}
+    - {type: line, through: [[-1.319, -1.0632], [-0.595, 1.3502]], color: orange, lw: 2.5, at: 1}
+    - {type: point, xy: [-0.595, 1.3502], label: '$A$', off: [0.1, 0.12], color: ink, at: 1}
+    - {type: point, xy: [-1.319, -1.0632], label: '$B$', off: [0.1, -0.25], color: ink, at: 1}
+    - {type: point, xy: [-1, 0], label: '$(-1,0)$', off: [0.1, -0.3], color: orange, size: 16, at: 1}
+    - {type: ellipse, a: 1.26, b: 1.26, center: [-0.957, 0.1435], color: purple, dashed: true, lw: 2, at: 2}
+    - {type: seg, pts: [[-2.25, 0], [-0.595, 1.3502]], color: green, lw: 2, at: 2}
+    - {type: seg, pts: [[-2.25, 0], [-1.319, -1.0632]], color: green, lw: 2, at: 2}
+    - {type: text, xy: [-2.9, -1.75], s: '$\angle AGB$ 是锐角，$G$ 在圆外', color: green, size: 16, at: 2}
+
+read:
+  - show: '过点 $(0,\sqrt{2})$ ⟹ 上顶点，$b=\sqrt{2}$；$e=\dfrac{c}{a}$'
+    say: 先读题。椭圆过零、根号二，这是上顶点，b 等于根号二。离心率是 c 比 a。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '离心率 $e=\dfrac{c}{a}$，$a^2=b^2+c^2$'
+      say: 第一问。用课本上离心率的定义和 a、b、c 的关系。
+      note: 选择性必修第一册 3.1.2
+    - kind: 分步
+      show: '第1步：$\dfrac{c}{a}=\dfrac{\sqrt{2}}{2}$ ⟹ $a^2=2c^2$；又 $a^2=2+c^2$ ⟹ $c^2=2$，$a^2=4$'
+      say: 第一步，离心率二分之根号二，a 方等于二 c 方；又 a 方等于 b 方加 c 方，等于二加 c 方。解得 c 方等于二，a 方等于四。
+    - show: '所以 $E:\dfrac{x^2}{4}+\dfrac{y^2}{2}=1$'
+      say: 所以椭圆方程是四分之 x 方加二分之 y 方等于一。
+      color: answer
+  (2):
+    - kind: 课本
+      show: '点 $G$ 在以 $AB$ 为直径的圆外 ⟺ $\angle AGB$ 为锐角 ⟺ $\overrightarrow{GA}\cdot\overrightarrow{GB}>0$'
+      say: 第二问。课本上，直径所对的圆周角是直角。点在圆上，角 A G B 是直角；在圆外是锐角；在圆内是钝角。用向量数量积判断：数量积大于零就在圆外。
+      note: 选择性必修第一册 2.4；必修第二册 6.2.4
+      figure: {stage: 1}
+    - kind: 分步
+      show: '第1步：$x=my-1$ 代入：$(m^2+2)y^2-2my-3=0$，$y_1+y_2=\dfrac{2m}{m^2+2}$，$y_1y_2=\dfrac{-3}{m^2+2}$'
+      say: 第一步，直线写成 x 等于 m y 减一，代入椭圆，消去 x，得到关于 y 的方程，写出韦达定理。
+    - show: '第2步：$\overrightarrow{GA}=\left(my_1+\dfrac{5}{4},\ y_1\right)$，$\overrightarrow{GB}=\left(my_2+\dfrac{5}{4},\ y_2\right)$'
+      say: 第二步，x 一加四分之九，就是 m y 一减一加四分之九，等于 m y 一加四分之五。
+    - show: '第3步：$\overrightarrow{GA}\cdot\overrightarrow{GB}=(m^2+1)y_1y_2+\dfrac{5}{4}m(y_1+y_2)+\dfrac{25}{16}$'
+      say: 第三步，展开数量积，整理成两根之积和两根之和的形式。
+    - show: '第4步：$=\dfrac{-3(m^2+1)}{m^2+2}+\dfrac{5m^2}{2(m^2+2)}+\dfrac{25}{16}=\dfrac{17m^2+2}{16(m^2+2)}>0$'
+      say: 第四步，代入韦达定理，通分，分子是十七 m 方加二，一定大于零。
+      figure: {stage: 2}
+    - show: '所以 $\angle AGB$ 为锐角，点 $G$ 在以 $AB$ 为直径的圆外'
+      say: 所以角 A G B 是锐角，G 在圆外。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '直线写成 $x=my-1$ 时，消去 $x$ 得关于 $y$ 的方程，更简单'
+    say: 易错点。第一，题目把直线写成 x 等于 m y 减一，就消去 x，留下 y，计算更简单。
+  - show: '数量积 $>0$ 还要说明 $G,A,B$ 不共线（$G$ 不在 $l$ 上）'
+    say: 第二，数量积大于零说明角是锐角或零度，G 不在直线 l 上，所以不共线。
+  - kind: 总结
+    show: '点与"以 $AB$ 为直径的圆"：看 $\overrightarrow{GA}\cdot\overrightarrow{GB}$ 的正负'
+    say: 一句话总结：判断点和以 A B 为直径的圆的位置，就看向量 G A 点乘 G B 的正负：正在外，零在圆上，负在内。
+    color: answer

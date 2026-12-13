@@ -1,0 +1,102 @@
+id: 2024-xgk1-16
+year: 2024
+paper: 2024 新高考 I 卷
+number: 16
+score: 15
+difficulty: 3
+knowledge: [椭圆-标准方程与离心率, 直线-点到直线距离, 直线与圆锥曲线-联立]
+textbook:
+  - 人教A版 选择性必修第一册 3.1 椭圆（标准方程、离心率）
+  - 人教A版 选择性必修第一册 2.3 直线的交点坐标与距离公式
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2024_xgk1.tex（CC BY 4.0）
+
+question: '已知 $A(0,3)$ 和 $P\left(3,\dfrac{3}{2}\right)$ 为椭圆 $C:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\ (a>b>0)$ 上两点。'
+parts:
+  - label: (1)
+    ask: '求 $C$ 的离心率；'
+    result: '$e=\dfrac{1}{2}$'
+  - label: (2)
+    ask: '若过 $P$ 的直线 $l$ 交 $C$ 于另一点 $B$，且 $\triangle ABP$ 的面积为 $9$，求 $l$ 的方程。'
+    result: '$y=\dfrac{1}{2}x$ 或 $y=\dfrac{3}{2}x-3$'
+
+figure:
+  view: {xlim: [-6.5, 6.5], ylim: [-5.2, 5.2]}
+  elements:
+    - {type: axes}
+    - {type: ellipse, a: 3.464, b: 3, color: blue}
+    - {type: text, xy: [1.6, 4.4], s: '$\dfrac{x^2}{12}+\dfrac{y^2}{9}=1$', color: blue, size: 20, at: 1}
+    - {type: point, xy: [0, 3], label: '$A(0,3)$', off: [0.25, 0.35], color: ink}
+    - {type: point, xy: [3, 1.5], label: '$P$', off: [0.2, 0.3], color: ink}
+    - {type: seg, pts: [[0, 3], [3, 1.5]], color: orange, at: 2, label: '底 $AP$', off: [0.1, 0.45], size: 18}
+    - {type: line, through: [[-6, 0], [0, -3]], color: purple, dashed: true, lw: 2.5, at: 3}
+    - {type: text, xy: [-6.3, -1.2], s: '$x+2y=-6$', color: purple, size: 18, at: 3}
+    - {type: point, xy: [-3, -1.5], label: '$B_1$', off: [-0.9, -0.35], color: red, at: 4}
+    - {type: point, xy: [0, -3], label: '$B_2$', off: [0.2, -0.45], color: red, at: 4}
+    - {type: line, through: [[-3, -1.5], [3, 1.5]], color: red, lw: 2.5, at: 5}
+    - {type: line, through: [[0, -3], [3, 1.5]], color: green, lw: 2.5, at: 5}
+
+read:
+  - show: '已知：$A(0,3)$、$P\left(3,\dfrac{3}{2}\right)$ 两个点都在椭圆上'
+    say: 先读题。A 点和 P 点都在椭圆上，椭圆方程里的 a、b 还不知道。
+    figure: {stage: 0}
+  - show: '"点在曲线上" ⟺ 点的坐标代入方程成立 —— 这是解析几何最常用的一句话'
+    say: 记住一句最常用的话：点在曲线上，就等于把点的坐标代进方程，等式成立。两个点，就能列两个方程，求出 a 和 b。
+    color: accent
+
+steps:
+  (1):
+    - kind: 课本
+      show: '椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$：$c^2=a^2-b^2$，离心率 $e=\dfrac{c}{a}$'
+      say: 课本上椭圆的三个量：a 方减 b 方等于 c 方；离心率 e 等于 c 除以 a。
+      note: 选择性必修第一册 3.1
+    - kind: 分步
+      show: '第1步：代入 $A(0,3)$：$\dfrac{0}{a^2}+\dfrac{9}{b^2}=1$ ⟹ $b^2=9$'
+      say: 第一步，把 A 点代进去。x 是零，第一项没了，九除以 b 方等于一，所以 b 方等于九。
+    - show: '第2步：代入 $P$：$\dfrac{9}{a^2}+\dfrac{9/4}{9}=1$ ⟹ $\dfrac{9}{a^2}=\dfrac{3}{4}$ ⟹ $a^2=12$'
+      say: 第二步，把 P 点代进去。九除以 a 方，加上四分之九除以九也就是四分之一，等于一。所以九除以 a 方等于四分之三，a 方等于十二。
+      figure: {stage: 1}
+    - show: '第3步：$c^2=a^2-b^2=12-9=3$，$c=\sqrt{3}$，$a=2\sqrt{3}$'
+      say: 第三步，c 方等于十二减九等于三，c 等于根号三，a 等于二根号三。
+    - show: '第4步：$e=\dfrac{c}{a}=\dfrac{\sqrt{3}}{2\sqrt{3}}=\dfrac{1}{2}$'
+      say: 第四步，离心率等于 c 除以 a，根号三约掉，等于二分之一。第一问完成。
+      color: answer
+  (2):
+    - kind: 读题
+      show: '思路：$A$、$P$ 已知 ⟹ 以 $AP$ 为底，面积 $=9$ ⟹ 高 $d$ = 点 $B$ 到直线 $AP$ 的距离'
+      say: 第二问。三角形 ABP 里，A 和 P 都是已知点，那就把 AP 当作底边。面积等于九，就能求出高；而高，就是 B 点到直线 AP 的距离。
+      color: accent
+      figure: {stage: 2}
+    - kind: 课本
+      show: '两点距离：$|AP|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$　　点到直线：$d=\dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$'
+      say: 要用到课本上两个公式：两点间的距离公式，和点到直线的距离公式。点到直线距离，要先把直线写成一般式 A x 加 B y 加 C 等于零。
+      note: 选择性必修第一册 2.3.2、2.3.3
+    - kind: 分步
+      show: '第1步：$k_{AP}=\dfrac{\frac{3}{2}-3}{3-0}=-\dfrac{1}{2}$，直线 $AP$：$x+2y-6=0$'
+      say: 第一步，求直线 AP。斜率等于纵坐标之差除以横坐标之差，是负二分之一；它过 A 点零、三，整理成一般式：x 加二 y 减六等于零。
+    - show: '第2步：$|AP|=\sqrt{3^2+\left(\dfrac{3}{2}\right)^2}=\dfrac{3\sqrt{5}}{2}$'
+      say: 第二步，底边 AP 的长度：横坐标差三，纵坐标差二分之三，平方相加再开方，等于二分之三根号五。
+    - show: '第3步：$\dfrac{1}{2}\cdot\dfrac{3\sqrt{5}}{2}\cdot d=9$ ⟹ $d=\dfrac{12}{\sqrt{5}}$'
+      say: 第三步，二分之一乘底乘高等于九，解出高 d 等于根号五分之十二。
+    - show: '第4步：设 $B(x_0,y_0)$，$\dfrac{|x_0+2y_0-6|}{\sqrt{5}}=\dfrac{12}{\sqrt{5}}$ ⟹ $x_0+2y_0=18$ 或 $x_0+2y_0=-6$'
+      say: 第四步，设 B 点坐标，用点到直线距离公式，分母都是根号五，约掉，得到绝对值等于十二。绝对值要分两种情况：等于十八，或者等于负六。在图上，就是 AP 两侧各有一条平行线。
+      figure: {stage: 3}
+    - show: '第5步：情况一 $x=18-2y$ 代入 $3x^2+4y^2=36$：$2y^2-27y+117=0$，$\Delta<0$，无解'
+      say: 第五步，椭圆方程两边乘三十六，写成三 x 方加四 y 方等于三十六，方便计算。先算第一种情况，代进去得到的二次方程，判别式小于零，没有解，说明这条线离椭圆太远，碰不到。
+    - show: '第6步：情况二 $x=-6-2y$ 代入：$2y^2+9y+9=0$，$(2y+3)(y+3)=0$ ⟹ $B\left(-3,-\dfrac{3}{2}\right)$ 或 $B(0,-3)$'
+      say: 第六步，第二种情况，代进去得到二 y 方加九 y 加九等于零，因式分解，y 等于负二分之三或者负三，对应两个 B 点。
+      figure: {stage: 4}
+    - show: '第7步：直线 $l$ 过 $P$、$B$ ⟹ $y=\dfrac{1}{2}x$ 或 $y=\dfrac{3}{2}x-3$'
+      say: 第七步，直线 l 过 P 和 B。B 是负三、负二分之三时，斜率二分之一，l 是 y 等于二分之一 x；B 是零、负三时，斜率二分之三，l 是 y 等于二分之三 x 减三。
+      color: answer
+      figure: {stage: 5}
+
+wrap:
+  - kind: 易错点
+    show: '绝对值方程有两种情况，两条平行线都要和椭圆联立，漏一种就丢分'
+    say: 易错点。第一，距离方程带绝对值，一定是两种情况，两条都要算，漏掉一种就会丢分。
+  - show: '先把椭圆化成 $3x^2+4y^2=36$ 再代入，避开分数，计算不容易错'
+    say: 第二，联立前先把椭圆方程去分母，写成三 x 方加四 y 方等于三十六，可以少算很多分数。
+  - kind: 总结
+    show: '三角形面积 ⟹ 选好底 ⟹ 高 = 第三个点到底边所在直线的距离'
+    say: 一句话总结：遇到三角形面积，先选一条已知的边当底，高就是第三个点到这条边所在直线的距离。
+    color: answer

@@ -1,0 +1,88 @@
+id: 2011-fjli-17
+year: 2011
+paper: 2011 福建卷理
+number: 17
+score: 13
+difficulty: 2
+knowledge: [直线与圆相切, 圆的方程, 直线关于x轴对称, 直线与抛物线相切, 判别式]
+textbook:
+  - 人教A版 选择性必修第一册 2.5 直线与圆的位置关系
+  - 人教A版 选择性必修第一册 3.3 抛物线
+source: gaokao-math-latex 2011/2011_数学真题_福建理_试题.md（CC BY 4.0）；gaokaomath 2011福建理.pdf
+
+question: '已知直线 $l:y=x+m$，$m\in\mathbb{R}$。'
+parts:
+  - label: (1)
+    ask: '若以点 $M(2,0)$ 为圆心的圆与直线 $l$ 相切于点 $P$，且点 $P$ 在 $y$ 轴上，求该圆的方程；'
+    result: '$(x-2)^2+y^2=8$'
+  - label: (2)
+    ask: '若直线 $l$ 关于 $x$ 轴对称的直线为 $l^{\prime}$，问直线 $l^{\prime}$ 与抛物线 $C:x^2=4y$ 是否相切？说明理由。'
+    result: '$m=1$ 时相切，否则不相切'
+
+figures:
+  c:
+    view: {xlim: [-1.8, 5.4], ylim: [-3.2, 4.0]}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'x+2', range: [-1.8, 2.0], color: orange}
+      - {type: text, xy: [2.2, 3.5], s: '$l:y=x+2$', color: orange, size: 15}
+      - {type: point, xy: [2, 0], label: '$M(2,0)$', off: [0.1, -0.5], color: ink}
+      - {type: point, xy: [0, 2], label: '$P(0,2)$', off: [-1.3, 0.2], color: red}
+      - {type: seg, pts: [[2, 0], [0, 2]], color: red, dashed: true, lw: 2}
+      - {type: ellipse, a: 2.8284, b: 2.8284, center: [2, 0], color: blue, at: 1}
+  p:
+    view: {xlim: [-4.5, 3.0], ylim: [-1.5, 4.0], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'x**2/4', range: [-4.0, 3.0], color: blue}
+      - {type: text, xy: [1.6, 3.0], s: '$x^2=4y$', color: blue, size: 16}
+      - {type: func, expr: '-x-1', range: [-4.5, 0.5], color: orange}
+      - {type: point, xy: [-2, 1], label: '切点 $(-2,1)$', off: [-1.9, 0.2], color: red, size: 15}
+      - {type: text, xy: [0.1, 3.6], s: '$m=1$：$l^{\prime}:y=-x-1$', color: orange, size: 15}
+
+read:
+  - show: '相切：圆心到切点的连线垂直于切线'
+    say: 先读题。圆和直线相切于 P，圆心 M 和切点 P 的连线垂直这条直线，这是关键。
+    figure: {use: c, stage: 0}
+
+steps:
+  (1):
+    - kind: 分步
+      show: '第1步：$P$ 在 $y$ 轴上，$P(0,m)$；$k_{MP}=\dfrac{m-0}{0-2}=-\dfrac{m}{2}$'
+      say: 第一问。第一步，P 在直线上又在 y 轴上，就是零、m。算出 M P 的斜率是负二分之 m。
+    - kind: 课本
+      show: '两直线垂直：斜率之积为 $-1$'
+      say: 用课本上两直线垂直的条件，斜率乘积等于负一。
+      note: 选择性必修第一册 2.1.2
+    - kind: 分步
+      show: '第2步：$-\dfrac{m}{2}\times 1=-1$ ⟹ $m=2$，$P(0,2)$'
+      say: 第二步，负二分之 m 乘一等于负一，m 等于二，P 是零、二。
+    - show: '第3步：$r^2=|MP|^2=4+4=8$，圆：$(x-2)^2+y^2=8$'
+      say: 第三步，半径的平方等于 M P 的平方，四加四等于八。圆的方程就出来了。
+      color: answer
+      figure: {use: c, stage: 1}
+  (2):
+    - kind: 课本
+      show: '关于 $x$ 轴对称：$(x,y)\to(x,-y)$，把 $y$ 换成 $-y$'
+      say: 第二问。关于 x 轴对称，横坐标不变，纵坐标变相反数，所以把方程里的 y 换成负 y。
+      note: 选择性必修第一册 2.2
+    - kind: 分步
+      show: '第1步：$l^{\prime}:-y=x+m$，即 $y=-x-m$'
+      say: 第一步，l 撇的方程是 y 等于负 x 减 m。
+    - show: '第2步：代入 $x^2=4y$：$x^2+4x+4m=0$，$\Delta=16-16m$'
+      say: 第二步，代入抛物线，得到 x 方加四 x 加四 m 等于零，判别式十六减十六 m。
+    - show: '第3步：$m=1$ 时 $\Delta=0$，相切；$m\neq 1$ 时 $\Delta\neq 0$，不相切'
+      say: 第三步，m 等于一时判别式为零，只有一个公共点，相切；m 不等于一就不相切。
+      color: answer
+      figure: {use: p, stage: 0}
+
+wrap:
+  - kind: 易错点
+    show: '第 (2) 问和第 (1) 问独立，$m$ 是任意实数，结论要按 $m$ 分情况'
+    say: 易错点。第二问的 m 是任意的，不是第一问的二，答案要按 m 分情况说。
+  - show: '直线与抛物线：斜率存在且不平行对称轴时，$\Delta=0$ 就是相切'
+    say: 第二，直线不平行抛物线的对称轴时，判别式等于零就是相切。
+  - kind: 总结
+    show: '圆的切线用"半径 ⊥ 切线"；抛物线的切线用"联立 + $\Delta=0$"'
+    say: 一句话总结：圆的切线用半径垂直切线；抛物线等曲线的切线，联立后用判别式等于零。
+    color: answer

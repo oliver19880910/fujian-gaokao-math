@@ -1,0 +1,108 @@
+id: 2025-g1-18
+year: 2025
+paper: 2025 全国一卷
+number: 18
+score: 17
+difficulty: 4
+knowledge: [椭圆-标准方程与离心率, 向量-共线与数乘, 轨迹方程-圆, 最值-二次函数]
+textbook:
+  - 人教A版 选择性必修第一册 3.1 椭圆
+  - 人教A版 选择性必修第一册 2.4 圆的方程
+  - 人教A版 必修第二册 6.2 平面向量的运算（数乘与共线）
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2025_g1.tex（CC BY 4.0）
+
+question: '已知椭圆 $C:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\ (a>b>0)$ 的离心率为 $\dfrac{2\sqrt{2}}{3}$，下顶点为 $A$，右顶点为 $B$，$|AB|=\sqrt{10}$。'
+parts:
+  - label: (1)
+    ask: '求 $C$ 的方程；'
+    result: '$\dfrac{x^2}{9}+y^2=1$'
+  - label: (2)
+    ask: '已知动点 $P$ 不在 $y$ 轴上，点 $R$ 在射线 $AP$ 上，且满足 $|AP|\cdot|AR|=3$。'
+  - label: ①
+    ask: '设 $P(m,n)$，求 $R$ 的坐标（用 $m,n$ 表示）；'
+    result: '见板书'
+  - label: ②
+    ask: '设 $O$ 为坐标原点，$Q$ 是 $C$ 上的动点，直线 $OR$ 的斜率是直线 $OP$ 的斜率的 $3$ 倍，求 $|PQ|$ 的最大值。'
+    result: '$3\sqrt{3}+3\sqrt{2}$'
+
+figure:
+  view: {xlim: [-5.2, 5.2], ylim: [-10.0, 1.8]}
+  elements:
+    - {type: axes}
+    - {type: ellipse, a: 3, b: 1, color: blue}
+    - {type: point, xy: [0, -1], label: '$A(0,-1)$', off: [0.25, 0.35], color: ink, at: 1, size: 18}
+    - {type: point, xy: [3, 0], label: '$B(3,0)$', off: [0.1, 0.45], color: ink, at: 1, size: 18}
+    - {type: ellipse, a: 4.243, b: 4.243, center: [0, -4], color: green, at: 3}
+    - {type: point, xy: [0, -4], label: "$O'(0,-4)$", off: [0.25, -0.1], color: green, at: 3, size: 18}
+    - {type: text, xy: [-4.8, -9.4], s: '$P$ 在圆上：$m^2+(n+4)^2=18$', color: green, size: 16, at: 3}
+    - {type: point, xy: [2.598, 0.5], label: '$Q$', off: [0.15, 0.35], color: red, at: 4}
+    - {type: point, xy: [-2.121, -7.674], label: '$P$', off: [-0.6, -0.3], color: red, at: 4}
+    - {type: seg, pts: [[2.598, 0.5], [-2.121, -7.674]], color: red, lw: 3, at: 4}
+
+read:
+  - show: '下顶点 $A(0,-b)$，右顶点 $B(a,0)$；离心率 $e=\dfrac{c}{a}$，$c^2=a^2-b^2$'
+    say: 先读题。椭圆的下顶点 A 是零、负 b，右顶点 B 是 a、零。离心率 e 等于 c 除以 a，c 方等于 a 方减 b 方。
+
+steps:
+  (1):
+    - kind: 分步
+      show: '第1步：$|AB|^2=a^2+b^2=10$'
+      say: 第一问。第一步，A B 的长度用两点距离公式，平方后得 a 方加 b 方等于十。
+    - show: '第2步：$e^2=\dfrac{a^2-b^2}{a^2}=\dfrac{8}{9}$ ⟹ $a^2=9b^2$'
+      say: 第二步，离心率平方等于九分之八，也就是 a 方减 b 方除以 a 方等于九分之八，化简得 a 方等于九倍的 b 方。
+    - show: '第3步：$9b^2+b^2=10$ ⟹ $b^2=1$，$a^2=9$，$C:\dfrac{x^2}{9}+y^2=1$'
+      say: 第三步，代入第一个式子，十 b 方等于十，b 方等于一，a 方等于九。椭圆方程是九分之 x 方加 y 方等于一。
+      color: answer
+      figure: {stage: 1}
+  ①:
+    - kind: 课本
+      show: '$R$ 在射线 $AP$ 上 ⟺ $\overrightarrow{AR}=\lambda\overrightarrow{AP}$，$\lambda>0$'
+      say: 第二问第一小问。R 在射线 A P 上，用课本上向量共线的知识：向量 A R 等于 兰姆达 倍的向量 A P，而且 兰姆达 大于零，因为是射线，方向相同。
+      note: 必修第二册 6.2.3
+    - kind: 分步
+      show: '第1步：$|AR|=\lambda|AP|$，代入 $|AP|\cdot|AR|=3$：$\lambda|AP|^2=3$'
+      say: 第一步，A R 的长度等于 兰姆达 乘 A P 的长度。代入条件，兰姆达 乘 A P 长度的平方等于三。
+    - show: '第2步：$\overrightarrow{AP}=(m,n+1)$，$\lambda=\dfrac{3}{m^2+(n+1)^2}$'
+      say: 第二步，A 是零、负一，所以向量 A P 等于 m、n 加一，长度平方是 m 方加 n 加一的平方，求出 兰姆达。
+    - show: '第3步：$R\left(\dfrac{3m}{m^2+(n+1)^2},\ -1+\dfrac{3(n+1)}{m^2+(n+1)^2}\right)$'
+      say: 第三步，R 的坐标等于 A 加上 兰姆达 倍的向量 A P，写出来就是屏幕上的结果。
+      color: answer
+  ②:
+    - kind: 读题
+      show: '思路：先把"斜率 3 倍"化成 $P$ 的轨迹 ⟹ 再求 $|PQ|$ 最大值'
+      say: 第二小问。思路分两步：先把斜率三倍这个条件，化成 P 点满足的方程，看看 P 在什么曲线上；再求 P Q 的最大值。
+    - kind: 分步
+      show: '第1步：记 $D=m^2+(n+1)^2$，$k_{OR}=\dfrac{-D+3(n+1)}{3m}$，$k_{OP}=\dfrac{n}{m}$'
+      say: 第一步，为了好写，把分母记作 D。O R 的斜率是 R 的纵坐标除以横坐标，O P 的斜率是 m 分之 n。
+    - show: '第2步：$k_{OR}=3k_{OP}$ ⟹ $-D+3n+3=9n$ ⟹ $D=3-6n$'
+      say: 第二步，列等式，两边同乘三 m，化简得 D 等于三减六 n。
+    - show: '第3步：$m^2+(n+1)^2=3-6n$ ⟹ $m^2+(n+4)^2=18$：$P$ 在圆心 $(0,-4)$、半径 $3\sqrt{2}$ 的圆上'
+      say: 第三步，把 D 换回来，展开配方，得到 m 方加 n 加四的平方等于十八。原来 P 在一个圆上，圆心是零、负四，半径是三根号二。
+      color: accent
+      figure: {stage: 3}
+    - kind: 课本
+      show: '圆上的点到定点 $Q$ 的最大距离 $=|QO^{\prime}|+$ 半径'
+      say: 课本上圆的知识：圆上一点到圆外一点 Q 的最远距离，等于 Q 到圆心的距离加上半径。
+      note: 选择性必修第一册 2.5
+    - kind: 分步
+      show: '第4步：$|PQ|\leq|QO^{\prime}|+3\sqrt{2}$，只需求 $|QO^{\prime}|$ 的最大值'
+      say: 第四步，所以 P Q 最大等于 Q 到圆心 O 撇的距离加三根号二，问题变成：椭圆上的点 Q 到 O 撇的最远距离。
+    - show: '第5步：设 $Q(x,y)$，$x^2=9-9y^2$，$|QO^{\prime}|^2=x^2+(y+4)^2=-8y^2+8y+25$'
+      say: 第五步，设 Q 是 x、y，由椭圆方程，x 方等于九减九 y 方，代入距离公式，变成关于 y 的二次函数：负八 y 方加八 y 加二十五。
+    - show: '第6步：$y\in[-1,1]$，$y=\dfrac{1}{2}$ 时最大为 $27$，$|QO^{\prime}|_{\max}=3\sqrt{3}$'
+      say: 第六步，y 在负一到一之间，二次函数开口向下，对称轴是 y 等于二分之一，最大值是二十七，开方得三根号三。
+    - show: '所以 $|PQ|_{\max}=3\sqrt{3}+3\sqrt{2}$'
+      say: 所以 P Q 的最大值是三根号三加三根号二。
+      color: answer
+      figure: {stage: 4}
+
+wrap:
+  - kind: 易错点
+    show: '"射线"意味着 $\lambda>0$，方向不能反'
+    say: 易错点。第一，题目说的是射线，兰姆达 必须大于零。
+  - show: '椭圆上点 $(x,y)$ 中 $y$ 的范围是 $[-1,1]$，求二次函数最值别忘了范围'
+    say: 第二，求二次函数最值时，y 的取值范围是负一到一，要先确认对称轴在不在范围内。
+  - kind: 总结
+    show: '动点条件先化成轨迹方程；两曲线上点的最大距离，转化成"点到圆心 + 半径"'
+    say: 一句话总结：先把动点满足的条件化成轨迹方程；求两条曲线上点的最远距离，转化成点到圆心的距离再加半径。
+    color: answer

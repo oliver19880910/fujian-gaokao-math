@@ -1,0 +1,88 @@
+id: 2016-g1li-18
+year: 2016
+paper: 2016 全国 I 卷理
+number: 18
+score: 12
+difficulty: 4
+knowledge: [立体几何-面面垂直判定, 二面角-平面角, 空间向量-法向量, 线面平行性质]
+textbook:
+  - 人教A版 必修第二册 8.6.3 平面与平面垂直（二面角的平面角）
+  - 人教A版 必修第二册 8.5.3 平面与平面平行 / 8.5.2 直线与平面平行的性质
+  - 人教A版 选择性必修第一册 1.4.2 用空间向量研究夹角问题
+source: gaokao-math-latex 2016/2016_数学真题_全国1理_试题.md（CC BY 4.0）
+
+question: '如图，在以 $A,B,C,D,E,F$ 为顶点的五面体中，面 $ABEF$ 为正方形，$AF=2FD$，$\angle AFD=90^\circ$，且二面角 $D$-$AF$-$E$ 与二面角 $C$-$BE$-$F$ 都是 $60^\circ$。'
+parts:
+  - label: (1)
+    ask: '证明：平面 $ABEF\perp$ 平面 $EFDC$；'
+    result: '证毕'
+  - label: (2)
+    ask: '求二面角 $E$-$BC$-$A$ 的余弦值。'
+    result: '$-\dfrac{2\sqrt{19}}{19}$'
+
+figure:
+  view: {xlim: [-0.6, 6.0], ylim: [-0.5, 3.3]}
+  pts3: {F: [0, 0, 0], A: [4, 0, 0], E: [0, 4, 0], B: [4, 4, 0], D: [0, 1, 1.732], C: [0, 3, 1.732]}
+  label_off: {F: [-0.2, -0.15], A: [0.1, -0.18], E: [-0.22, 0.05], B: [0.2, 0.0], D: [-0.2, 0.1], C: [0, 0.18]}
+  elements:
+    - {type: edges, list: ['A-B', 'A-F', 'F-D', 'D-C', 'A-D', 'B-C', 'E-F:dashed', 'C-E:dashed', 'B-E:dashed'], lw: 2.5, color: gray}
+    - {type: right, vertex: F, a: A, b: D, size: 0.3, color: red}
+    - {type: poly3, pts: [E, F, D, C], color: blue, alpha: 0.18, at: 1, until: 1}
+    - {type: poly3, pts: [A, B, E, F], color: orange, alpha: 0.18, at: 1, until: 1}
+    - {type: point3, name: G, xyz: [0, 1, 0], at: 2}
+    - {type: edges, list: ['D-G:dashed'], lw: 2, color: purple, at: 2}
+    - {type: poly3, pts: [E, B, C], color: green, alpha: 0.25, at: 3}
+    - {type: poly3, pts: [A, B, C, D], color: orange, alpha: 0.2, at: 3}
+
+read:
+  - show: '$\angle AFD=90^\circ$ ⟹ $AF\perp FD$；正方形 ⟹ $AF\perp FE$'
+    say: 先读题。角 A F D 是直角，A F 垂直 F D；A B E F 是正方形，A F 也垂直 F E。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '线面垂直判定 + 面面垂直判定'
+      say: 第一问。用课本上的线面垂直判定，再用面面垂直判定。
+      note: 必修第二册 8.6.2、8.6.3
+    - kind: 分步
+      show: '第1步：$AF\perp FD$，$AF\perp FE$，$FD\cap FE=F$ ⟹ $AF\perp$ 平面 $EFDC$'
+      say: 第一步，A F 垂直于平面 E F D C 里两条相交直线，所以 A F 垂直于这个平面。
+      figure: {stage: 1}
+    - show: '第2步：$AF\subset$ 平面 $ABEF$ ⟹ 平面 $ABEF\perp$ 平面 $EFDC$'
+      say: 第二步，A F 在平面 A B E F 里，所以两个平面垂直。
+      color: answer
+  (2):
+    - kind: 课本
+      show: '二面角的平面角：在棱上一点分别作两个面内垂直于棱的射线，它们的夹角'
+      say: 第二问。先把两个六十度的二面角翻译出来。课本上，二面角的平面角，是在两个面里分别作垂直于棱的射线所成的角。
+      note: 必修第二册 8.6.3
+    - kind: 分步
+      show: '第1步：$DF\perp AF$，$EF\perp AF$ ⟹ $\angle DFE$ 是二面角 $D$-$AF$-$E$ 的平面角，$\angle DFE=60^\circ$'
+      say: 第一步，D F 和 E F 都垂直棱 A F，所以角 D F E 就是六十度。
+    - show: '第2步：$AB\parallel EF$ ⟹ $AB\parallel$ 平面 $EFDC$ ⟹ $AB\parallel CD$；同理 $\angle CEF=60^\circ$'
+      say: 第二步，A B 平行 E F，所以 A B 平行平面 E F D C，平面 A B C D 和它的交线 C D 也平行 A B。同样，B E 垂直平面 E F D C，角 C E F 是另一个二面角的平面角，也是六十度。
+    - show: '第3步：设 $FD=2$，$AF=4$；$F$ 为原点：$E(4,0,0)$，$A(0,4,0)$，$B(4,4,0)$，$D(1,0,\sqrt{3})$，$C(3,0,\sqrt{3})$'
+      say: 第三步，设 F D 等于二，正方形边长四。以 F 为原点建系。D 在平面 E F D C 里，和 F E 成六十度，坐标是一、零、根号三；C 和 D 一样高，和 E F 成六十度，坐标是三、零、根号三。
+      figure: {stage: 2}
+    - show: '第4步：平面 $BCE$：$\overrightarrow{EB}=(0,4,0)$，$\overrightarrow{EC}=(-1,0,\sqrt{3})$，$\vec{n}_1=(\sqrt{3},0,1)$'
+      say: 第四步，平面 B C E 的法向量，和 E B、E C 都垂直，取根号三、零、一。
+      figure: {stage: 3}
+    - show: '第5步：平面 $ABC$：$\overrightarrow{AB}=(4,0,0)$，$\overrightarrow{BC}=(-1,-4,\sqrt{3})$，$\vec{n}_2=(0,\sqrt{3},4)$'
+      say: 第五步，平面 A B C 的法向量，和 A B 垂直所以 x 分量为零，再和 B C 垂直，取零、根号三、四。
+    - show: '第6步：$\cos\langle\vec{n}_1,\vec{n}_2\rangle=\dfrac{4}{2\times\sqrt{19}}=\dfrac{2\sqrt{19}}{19}$；由图二面角 $E$-$BC$-$A$ 为钝角'
+      say: 第六步，两个法向量夹角余弦是十九分之二根号十九。看图，二面角 E B C A 是钝角，取负号。
+    - show: '所以二面角 $E$-$BC$-$A$ 的余弦值为 $-\dfrac{2\sqrt{19}}{19}$'
+      say: 所以答案是负十九分之二根号十九。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '先把"二面角 $60^\circ$"翻译成平面角 $\angle DFE$、$\angle CEF$，才能写坐标'
+    say: 易错点。第一，题目给的二面角，要先找出它的平面角，才能确定 C、D 的坐标。
+  - show: '$AB\parallel CD$ 要用线面平行的性质证明，不能直接看图'
+    say: 第二，A B 平行 C D 要用线面平行的性质说明，不能凭图形。
+  - kind: 总结
+    show: '五面体：先证出一条面的垂线，再用平面角定出其余点的坐标'
+    say: 一句话总结：复杂的多面体，先找出垂直关系，再用已知的角把每个点的坐标确定下来。
+    color: answer

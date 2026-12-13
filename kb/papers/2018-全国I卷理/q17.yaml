@@ -1,0 +1,93 @@
+id: 2018-g1li-17
+year: 2018
+paper: 2018 全国 I 卷理
+number: 17
+score: 12
+difficulty: 2
+knowledge: [解三角形-正弦定理, 解三角形-余弦定理, 诱导公式]
+textbook:
+  - 人教A版 必修第二册 6.4.3 正弦定理、余弦定理
+  - 人教A版 必修第一册 5.3 诱导公式
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2018_g1_li.tex（CC BY 4.0）
+
+question: '在平面四边形 $ABCD$ 中，$\angle ADC=90^\circ$，$\angle A=45^\circ$，$AB=2$，$BD=5$。'
+parts:
+  - label: (1)
+    ask: '求 $\cos\angle ADB$；'
+    result: '$\dfrac{\sqrt{23}}{5}$'
+  - label: (2)
+    ask: '若 $DC=2\sqrt{2}$，求 $BC$。'
+    result: '$BC=5$'
+
+figure:
+  view: {xlim: [-0.9, 7.0], ylim: [-0.9, 3.6]}
+  elements:
+    - {type: seg, pts: [[0, 0], [6.21, 0]], color: ink, lw: 2.5}
+    - {type: seg, pts: [[6.21, 0], [4.796, 1.414]], color: ink, lw: 2.5}
+    - {type: seg, pts: [[4.796, 1.414], [0, 2.828]], color: ink, lw: 2.5}
+    - {type: seg, pts: [[0, 2.828], [0, 0]], color: ink, lw: 2.5}
+    - {type: text, xy: [-0.45, -0.45], s: '$D$', size: 24}
+    - {type: text, xy: [6.3, -0.45], s: '$A$', size: 24}
+    - {type: text, xy: [4.85, 1.6], s: '$B$', size: 24}
+    - {type: text, xy: [-0.5, 2.9], s: '$C$', size: 24}
+    - {type: right, vertex: [0, 0], a: [1, 0], b: [0, 1], size: 0.3, color: green}
+    - {type: angle, vertex: [6.21, 0], from: [4.796, 1.414], to: [0, 0], r: 0.7, color: orange, s: '$45^\circ$'}
+    - {type: text, xy: [5.6, 1.0], s: '$2$', color: ink, size: 20}
+    - {type: seg, pts: [[0, 0], [4.796, 1.414]], color: blue, lw: 3, at: 1}
+    - {type: text, xy: [2.3, 1.0], s: '$BD=5$', color: blue, size: 20, at: 1}
+    - {type: text, xy: [1.2, 0.17], s: '$\angle ADB$', color: blue, size: 18, at: 1, until: 1}
+    - {type: seg, pts: [[0, 0], [4.796, 1.414]], color: red, lw: 3, at: 2}
+    - {type: text, xy: [0.15, 1.1], s: '$\angle BDC$', color: red, size: 18, at: 2}
+    - {type: text, xy: [-0.85, 1.35], s: '$2\sqrt{2}$', color: red, size: 18, at: 2}
+    - {type: text, xy: [2.2, 2.4], s: '$BC=?$', color: red, size: 20, at: 2}
+
+read:
+  - show: '四边形拆成两个三角形：$\triangle ABD$（知 $AB$、$BD$、$\angle A$）和 $\triangle BCD$'
+    say: 先读题。四边形不好直接算，用对角线 B D 把它拆成两个三角形：三角形 A B D 已知两边和一个角，三角形 B C D 等下再用。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '正弦定理：$\dfrac{BD}{\sin A}=\dfrac{AB}{\sin\angle ADB}$'
+      say: 第一问。三角形 A B D 里，已知两边和其中一边的对角，用课本上的正弦定理。
+      note: 必修第二册 6.4.3
+      figure: {stage: 1}
+    - kind: 分步
+      show: '第1步：$\dfrac{5}{\sin 45^\circ}=\dfrac{2}{\sin\angle ADB}$ ⟹ $\sin\angle ADB=\dfrac{2\times\frac{\sqrt{2}}{2}}{5}=\dfrac{\sqrt{2}}{5}$'
+      say: 第一步，代入正弦定理，sin 角 A D B 等于五分之根号二。
+    - show: '第2步：$AB<BD$ ⟹ $\angle ADB<\angle A=45^\circ$，是锐角'
+      say: 第二步，判断这个角是锐角还是钝角：大边对大角，A B 小于 B D，所以角 A D B 小于四十五度，是锐角，余弦取正。
+    - show: '第3步：$\cos\angle ADB=\sqrt{1-\dfrac{2}{25}}=\dfrac{\sqrt{23}}{5}$'
+      say: 第三步，用平方关系，cos 角 A D B 等于五分之根号二十三。
+      color: answer
+  (2):
+    - kind: 课本
+      show: '诱导公式：$\cos(90^\circ-\alpha)=\sin\alpha$'
+      say: 第二问。角 A D C 是直角，所以角 B D C 等于九十度减角 A D B，用课本上的诱导公式。
+      note: 必修第一册 5.3
+      figure: {stage: 2}
+    - kind: 分步
+      show: '第1步：$\cos\angle BDC=\cos(90^\circ-\angle ADB)=\sin\angle ADB=\dfrac{\sqrt{2}}{5}$'
+      say: 第一步，cos 角 B D C 等于 sin 角 A D B，等于五分之根号二。
+    - kind: 课本
+      show: '余弦定理：$BC^2=BD^2+DC^2-2\cdot BD\cdot DC\cos\angle BDC$'
+      say: 三角形 B C D 已知两边和夹角，求第三边，用余弦定理。
+      note: 必修第二册 6.4.3
+    - kind: 分步
+      show: '第2步：$BC^2=25+8-2\times 5\times 2\sqrt{2}\times\dfrac{\sqrt{2}}{5}=33-8=25$'
+      say: 第二步，代入余弦定理，二十五加八减八，等于二十五。
+    - show: '所以 $BC=5$'
+      say: 所以 B C 等于五。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '由 $\sin$ 求 $\cos$ 要判断角的范围：这里用"大边对大角"说明是锐角'
+    say: 易错点。第一，由正弦求余弦，正负号要先判断角的范围，不能直接写正的。
+  - show: '$\angle ADB+\angle BDC=90^\circ$，两个角的正弦、余弦互换'
+    say: 第二，两个角互余，一个的余弦就是另一个的正弦。
+  - kind: 总结
+    show: '四边形问题：用对角线拆成两个三角形，公共边、公共角是桥梁'
+    say: 一句话总结：四边形问题，用对角线拆成两个三角形，公共边和互余的角是连接两个三角形的桥梁。
+    color: answer

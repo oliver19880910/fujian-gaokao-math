@@ -1,0 +1,101 @@
+id: 2012-fjli-19
+year: 2012
+paper: 2012 福建卷理
+number: 19
+score: 13
+difficulty: 4
+knowledge: [椭圆的定义, 离心率, 直线与椭圆相切, 圆过定点, 向量数量积]
+textbook:
+  - 人教A版 选择性必修第一册 3.1 椭圆（定义、离心率）
+  - 人教A版 选择性必修第一册 3.3 直线与圆锥曲线的位置关系
+source: gaokao-math-latex 2012/2012_数学真题_福建理_试题.md（CC BY 4.0）；gaokaomath 2012福建理.pdf
+
+question: '如图，椭圆 $E:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\ (a>b>0)$ 的左焦点为 $F_1$，右焦点为 $F_2$，离心率 $e=\dfrac{1}{2}$，过 $F_1$ 的直线交椭圆于 $A,B$ 两点，且 $\triangle ABF_2$ 的周长为 $8$。'
+parts:
+  - label: (1)
+    ask: '求椭圆 $E$ 的方程；'
+    result: '$\dfrac{x^2}{4}+\dfrac{y^2}{3}=1$'
+  - label: (2)
+    ask: '设动直线 $l:y=kx+m$ 与椭圆 $E$ 有且只有一个公共点 $P$，且与直线 $x=4$ 相交于点 $Q$。试探究：在坐标平面内是否存在定点 $M$，使得以 $PQ$ 为直径的圆恒过点 $M$？若存在，求出点 $M$ 的坐标；若不存在，请说明理由。'
+    result: '存在，$M(1,0)$'
+
+figures:
+  tri:
+    view: {xlim: [-2.6, 2.6], ylim: [-2.6, 2.0]}
+    elements:
+      - {type: axes}
+      - {type: ellipse, a: 2, b: 1.7321, color: blue}
+      - {type: point, xy: [-1, 0], label: '$F_1$', off: [-0.45, 0.12], color: ink}
+      - {type: point, xy: [1, 0], label: '$F_2$', off: [0.08, 0.12], color: ink}
+      - {type: point, xy: [-0.5, 1.6771], label: '$A$', off: [0.05, 0.1], color: ink}
+      - {type: point, xy: [-1.6, -1.039], label: '$B$', off: [-0.3, -0.25], color: ink}
+      - {type: seg, pts: [[-0.5, 1.6771], [-1.6, -1.039]], color: orange, lw: 2.5}
+      - {type: seg, pts: [[-0.5, 1.6771], [1, 0]], color: orange, lw: 2.5}
+      - {type: seg, pts: [[-1.6, -1.039], [1, 0]], color: orange, lw: 2.5}
+      - {type: text, xy: [-2.5, -2.5], s: '周长 $=(|AF_1|+|AF_2|)+(|BF_1|+|BF_2|)=4a$', color: orange, size: 14}
+  pq:
+    view: {xlim: [-2.6, 5.0], ylim: [-1.9, 4.4]}
+    elements:
+      - {type: axes}
+      - {type: ellipse, a: 2, b: 1.7321, color: blue}
+      - {type: seg, pts: [[4, -1.9], [4, 4.4]], color: gray, dashed: true, lw: 1.5}
+      - {type: text, xy: [4.05, 2.9], s: '$x=4$', color: gray, size: 15}
+      - {type: func, expr: '0.5*x+2', range: [-2.6, 4.8], color: orange}
+      - {type: point, xy: [-1, 1.5], label: '$P$', off: [-0.35, 0.15], color: red}
+      - {type: point, xy: [4, 4], color: red}
+      - {type: func, expr: '-0.5*x+2', range: [-2.6, 4.8], color: green, at: 1}
+      - {type: point, xy: [1, 1.5], label: '$P^{\prime}$', off: [0.05, 0.2], color: green, at: 1}
+      - {type: point, xy: [4, 0], label: '$Q^{\prime}$', off: [0.1, 0.15], color: green, at: 1}
+      - {type: point, xy: [1, 0], label: '$M(1,0)$', off: [-0.3, -0.45], color: purple, at: 2}
+      - {type: ellipse, a: 2.1213, b: 2.1213, center: [2.5, 0.75], color: purple, dashed: true, lw: 1.8, at: 2}
+      - {type: text, xy: [0.7, -1.85], s: '以 $P^{\prime}Q^{\prime}$ 为直径的圆过 $(1,0)$', color: purple, size: 14, at: 2}
+
+read:
+  - show: '$\triangle ABF_2$ 的三条边，正好是 $A$、$B$ 两点到两个焦点的距离'
+    say: 先读题。三角形 A B F 二 的周长，A B 被 F 一 分成两段，所以周长就是 A 到两焦点距离之和，加上 B 到两焦点距离之和。
+    figure: {use: tri, stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '椭圆定义：$|PF_1|+|PF_2|=2a$'
+      say: 第一问。用课本上椭圆的定义，椭圆上的点到两个焦点距离之和等于二 a。
+      note: 选择性必修第一册 3.1.1
+    - kind: 分步
+      show: '第1步：周长 $=4a=8$ ⟹ $a=2$；$e=\dfrac{c}{a}=\dfrac{1}{2}$ ⟹ $c=1$'
+      say: 第一步，周长等于四 a 等于八，a 等于二；离心率二分之一，c 等于一。
+    - show: '第2步：$b^2=a^2-c^2=3$，$E:\dfrac{x^2}{4}+\dfrac{y^2}{3}=1$'
+      say: 第二步，b 方等于四减一，等于三。椭圆方程是四分之 x 方加三分之 y 方等于一。
+      color: answer
+  (2):
+    - kind: 读题
+      show: '先猜后证：取两条特殊的切线，看两个圆的公共点在哪里'
+      say: 第二问。定点问题，先用特殊情况找出定点，再证明一般情况。
+      color: accent
+      figure: {use: pq, stage: 1}
+    - kind: 分步
+      show: '第1步：联立 $(4k^2+3)x^2+8kmx+4m^2-12=0$，只有一个公共点 ⟹ $\Delta=0$ ⟹ $m^2=4k^2+3$'
+      say: 第一步，直线代入椭圆，只有一个公共点，判别式等于零，化简得 m 方等于四 k 方加三。
+    - show: '第2步：$x_P=-\dfrac{4km}{4k^2+3}=-\dfrac{4k}{m}$，$y_P=\dfrac{3}{m}$；$Q(4,4k+m)$'
+      say: 第二步，切点横坐标是负的二 a 分之 b，用 m 方替换化简成负 m 分之四 k，纵坐标 m 分之三。Q 是 x 等于四时的点。
+    - show: '第3步：由对称性猜 $M$ 在 $x$ 轴上，设 $M(t,0)$；圆过 $M$ ⟺ $\overrightarrow{MP}\cdot\overrightarrow{MQ}=0$'
+      say: 第三步，图形关于 x 轴对称，定点应在 x 轴上，设成 t、零。以 P Q 为直径的圆过 M，就是角 P M Q 是直角，向量数量积等于零。
+      figure: {use: pq, stage: 2}
+    - show: '第4步：$\left(-\dfrac{4k}{m}-t\right)(4-t)+\dfrac{3}{m}(4k+m)=\dfrac{4k(t-1)}{m}+t^2-4t+3=0$'
+      say: 第四步，展开整理，分成含 m 分之 k 的部分和常数部分。
+    - show: '第5步：对任意 $k,m$ 恒成立 ⟹ $t-1=0$ 且 $t^2-4t+3=0$ ⟹ $t=1$'
+      say: 第五步，要对所有切线都成立，m 分之 k 的系数和常数项都要为零，解得 t 等于一。
+    - show: '存在定点 $M(1,0)$（就是右焦点 $F_2$）'
+      say: 所以存在定点一、零，它正好就是右焦点。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '求切点坐标时，用 $m^2=4k^2+3$ 化简，式子会简单很多'
+    say: 易错点。第一，求切点坐标时，用判别式得到的关系替换，式子会变简单。
+  - show: '"恒过定点"：整理成参数的多项式，让各项系数都为 $0$'
+    say: 第二，恒成立问题，整理以后让参数前的系数和常数项都为零。
+  - kind: 总结
+    show: '定点问题：先用特殊位置猜出定点，再用一般情况证明'
+    say: 一句话总结：定点问题先猜后证，用特殊位置找出定点，再用一般的参数证明它恒成立。
+    color: answer

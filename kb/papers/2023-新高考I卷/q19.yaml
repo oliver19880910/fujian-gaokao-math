@@ -1,0 +1,87 @@
+id: 2023-xgk1-19
+year: 2023
+paper: 2023 新高考 I 卷
+number: 19
+score: 12
+difficulty: 3
+knowledge: [导数-含参单调性讨论, 导数-最值证明不等式, 指数与对数运算]
+textbook:
+  - 人教A版 选择性必修第二册 5.3 导数在研究函数中的应用
+  - 人教A版 必修第一册 4.3 对数（$\mathrm{e}^{\ln a}=a$）
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2023_xgk1.tex（CC BY 4.0）
+
+question: '已知函数 $f(x)=a(\mathrm{e}^x+a)-x$。'
+parts:
+  - label: (1)
+    ask: '讨论 $f(x)$ 的单调性；'
+    result: '见板书'
+  - label: (2)
+    ask: '证明：当 $a>0$ 时，$f(x)>2\ln a+\dfrac{3}{2}$。'
+    result: '证毕'
+
+figures:
+  f:
+    view: {xlim: [-3, 3], ylim: [-1, 7], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'exp(x) + 1 - x', range: [-3, 2.2], color: blue}
+      - {type: text, xy: [-2.8, 6.2], s: '例 $a=1$：$y=\mathrm{e}^x+1-x$', color: blue, size: 16}
+      - {type: point, xy: [0, 2], label: '最低点 $x=-\ln a$', off: [0.15, -0.6], color: red, size: 16, at: 1}
+  g:
+    view: {xlim: [0, 2.2], ylim: [-0.5, 3.5], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'x**2 - log(x) - 0.5', range: [0.03, 2.1], color: purple}
+      - {type: text, xy: [1.0, 3.0], s: '$g(a)=a^2-\ln a-\dfrac{1}{2}$', color: purple, size: 17}
+      - {type: point, xy: [0.7071, 0.3466], label: '最小 $\dfrac{1}{2}\ln 2>0$', off: [0.05, -0.35], color: red, size: 16, at: 1}
+
+read:
+  - show: '先展开：$f(x)=a\mathrm{e}^x+a^2-x$（$a^2$ 是常数）'
+    say: 先读题。把括号展开，f x 等于 a 乘 e 的 x 次方，加 a 方，减 x。注意 a 方是常数，求导时就没了。
+    figure: {use: f, stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '$f^{\prime}(x)>0$ ⟹ 递增；$f^{\prime}(x)<0$ ⟹ 递减；$(\mathrm{e}^x)^{\prime}=\mathrm{e}^x$，且 $\mathrm{e}^x>0$'
+      say: 第一问。课本上：导数大于零函数递增，小于零函数递减。e 的 x 次方的导数还是它自己，而且永远是正数。
+      note: 选择性必修第二册 5.3.1
+    - kind: 分步
+      show: '第1步：$f^{\prime}(x)=a\mathrm{e}^x-1$'
+      say: 第一步，求导，得 a 乘 e 的 x 次方减一。
+    - show: '第2步：若 $a\leq 0$，$a\mathrm{e}^x\leq 0$，$f^{\prime}(x)<0$，$f(x)$ 在 $\mathbf{R}$ 上单调递减'
+      say: 第二步，含参数要分类讨论。如果 a 小于等于零，a 乘 e 的 x 次方不会是正的，再减一，导数一定小于零，函数在整个实数上递减。
+    - show: '第3步：若 $a>0$，令 $a\mathrm{e}^x=1$ ⟹ $x=-\ln a$；左边递减，右边递增'
+      say: 第三步，如果 a 大于零，令导数等于零，e 的 x 次方等于 a 分之一，x 等于负 ln a。在它左边导数小于零递减，右边导数大于零递增。
+      color: answer
+      figure: {use: f, stage: 1}
+  (2):
+    - kind: 读题
+      show: '思路：证 $f(x)>$ 某个式子 ⟸ 证 $f(x)$ 的最小值 $>$ 这个式子'
+      say: 第二问。要证 f x 永远大于右边，只要证明 f x 的最小值都大于右边就行了。
+      color: accent
+    - kind: 分步
+      show: '第1步：最小值 $f(-\ln a)=a\cdot\dfrac{1}{a}+a^2+\ln a=a^2+\ln a+1$'
+      say: 第一步，由第一问，最小值在 x 等于负 ln a 处。e 的负 ln a 次方等于 a 分之一，代入得 a 方加 ln a 加一。
+    - show: '第2步：只需证 $a^2+\ln a+1>2\ln a+\dfrac{3}{2}$，即 $a^2-\ln a-\dfrac{1}{2}>0$'
+      say: 第二步，只需证明最小值大于右边，移项整理，变成证明 a 方减 ln a 减二分之一大于零。现在式子里只剩 a 了。
+    - show: '第3步：设 $g(a)=a^2-\ln a-\dfrac{1}{2}$，$g^{\prime}(a)=2a-\dfrac{1}{a}=\dfrac{2a^2-1}{a}$'
+      say: 第三步，把它看成关于 a 的函数 g，再求一次导，得 a 分之二 a 方减一。
+      figure: {use: g, stage: 0}
+    - show: '第4步：$a=\dfrac{\sqrt{2}}{2}$ 时最小，$g\left(\dfrac{\sqrt{2}}{2}\right)=\dfrac{1}{2}-\ln\dfrac{\sqrt{2}}{2}-\dfrac{1}{2}=\dfrac{1}{2}\ln 2>0$'
+      say: 第四步，导数为零时 a 等于二分之根号二，左减右增，这是最小值。代入算出等于二分之一 ln 二，ln 二大于零，所以最小值大于零。
+      figure: {use: g, stage: 1}
+    - show: '所以 $g(a)>0$，即 $f(x)\geq a^2+\ln a+1>2\ln a+\dfrac{3}{2}$，证毕'
+      say: 所以 g a 总大于零，f x 的最小值都比右边大，原不等式成立，证明完毕。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '讨论单调性要分 $a\leq 0$ 和 $a>0$，漏掉一种就不完整'
+    say: 易错点。第一，含参数的单调性一定要分类讨论，a 小于等于零和 a 大于零，两种都要写。
+  - show: '$\mathrm{e}^{-\ln a}=\dfrac{1}{a}$，$\ln\dfrac{\sqrt{2}}{2}=-\dfrac{1}{2}\ln 2$，指数对数运算要熟练'
+    say: 第二，e 的负 ln a 次方等于 a 分之一，ln 二分之根号二等于负二分之一 ln 二，这些运算要熟练。
+  - kind: 总结
+    show: '两个字母的不等式：先对 $x$ 求最小值消去 $x$，再对 $a$ 构造函数求最值'
+    say: 一句话总结：不等式里有两个字母，先对 x 求最小值把 x 消掉，再把剩下的式子看成 a 的函数，再求一次最值。
+    color: answer

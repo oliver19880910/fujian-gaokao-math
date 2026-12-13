@@ -1,0 +1,92 @@
+id: 2018-g1li-19
+year: 2018
+paper: 2018 全国 I 卷理
+number: 19
+score: 12
+difficulty: 3
+knowledge: [椭圆-焦点, 直线与椭圆-韦达定理, 斜率之和为零]
+textbook:
+  - 人教A版 选择性必修第一册 3.1 椭圆
+  - 人教A版 选择性必修第一册 2.1 直线的倾斜角与斜率
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2018_g1_li.tex（CC BY 4.0）
+
+question: '设椭圆 $C:\dfrac{x^2}{2}+y^2=1$ 的右焦点为 $F$，过 $F$ 的直线 $l$ 与 $C$ 交于 $A,B$ 两点，点 $M$ 的坐标为 $(2,0)$。'
+parts:
+  - label: (1)
+    ask: '当 $l$ 与 $x$ 轴垂直时，求直线 $AM$ 的方程；'
+    result: '$y=\pm\dfrac{\sqrt{2}}{2}(x-2)$'
+  - label: (2)
+    ask: '设 $O$ 为坐标原点，证明：$\angle OMA=\angle OMB$。'
+    result: '证毕'
+
+figure:
+  view: {xlim: [-1.9, 2.7], ylim: [-1.6, 1.6]}
+  elements:
+    - {type: axes}
+    - {type: ellipse, a: 1.4142, b: 1, color: blue}
+    - {type: text, xy: [-1.85, 1.25], s: '$\dfrac{x^2}{2}+y^2=1$', color: blue, size: 18}
+    - {type: point, xy: [1, 0], label: '$F$', off: [-0.25, -0.22], color: red}
+    - {type: point, xy: [2, 0], label: '$M$', off: [0.05, -0.25], color: red}
+    - {type: line, through: [[1, -1.6], [1, 1.6]], color: orange, lw: 2.5, at: 1, until: 1}
+    - {type: point, xy: [1, 0.7071], label: '$A$', off: [-0.25, 0.15], color: ink, at: 1, until: 1}
+    - {type: point, xy: [1, -0.7071], label: '$B$', off: [-0.25, -0.2], color: ink, at: 1, until: 1}
+    - {type: seg, pts: [[1, 0.7071], [2, 0]], color: purple, lw: 3, at: 1, until: 1}
+    - {type: line, through: [[0, -1], [1.3333, 0.3333]], color: orange, lw: 2.5, at: 2}
+    - {type: text, xy: [0.6, -1.4], s: '$l:\ y=k(x-1)$', color: orange, size: 17, at: 2}
+    - {type: point, xy: [1.3333, 0.3333], label: '$A$', off: [-0.15, 0.22], color: ink, at: 2}
+    - {type: point, xy: [0, -1], label: '$B$', off: [-0.3, -0.12], color: ink, at: 2}
+    - {type: seg, pts: [[1.3333, 0.3333], [2, 0]], color: purple, lw: 3, at: 3}
+    - {type: seg, pts: [[0, -1], [2, 0]], color: green, lw: 3, at: 3}
+    - {type: text, xy: [0.3, 1.32], s: '$k_{MA}+k_{MB}=0$', color: red, size: 17, at: 3}
+
+read:
+  - show: '$a^2=2$，$b^2=1$ ⟹ $c=1$，右焦点 $F(1,0)$'
+    say: 先读题。a 方等于二，b 方等于一，c 方等于 a 方减 b 方等于一，所以右焦点是一、零。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 分步
+      show: '第1步：$l:x=1$，代入椭圆：$\dfrac{1}{2}+y^2=1$ ⟹ $y=\pm\dfrac{\sqrt{2}}{2}$'
+      say: 第一问。第一步，直线垂直于 x 轴，就是 x 等于一，代入椭圆，y 等于正负二分之根号二。
+      figure: {stage: 1}
+    - show: '第2步：$A\left(1,\dfrac{\sqrt{2}}{2}\right)$ 时，$k_{AM}=\dfrac{\frac{\sqrt{2}}{2}-0}{1-2}=-\dfrac{\sqrt{2}}{2}$'
+      say: 第二步，A 可能在上面也可能在下面。A 在上面时，A M 的斜率是负二分之根号二。
+    - show: '所以 $AM:y=-\dfrac{\sqrt{2}}{2}(x-2)$ 或 $y=\dfrac{\sqrt{2}}{2}(x-2)$'
+      say: 所以直线 A M 是 y 等于负二分之根号二乘 x 减二；A 在下面时斜率变号，两种都要写。
+      color: answer
+  (2):
+    - kind: 读题
+      show: '$\angle OMA=\angle OMB$ ⟺ $MA$、$MB$ 关于 $x$ 轴对称 ⟺ $k_{MA}+k_{MB}=0$'
+      say: 第二问。两个角相等，说明 M A 和 M B 关于 x 轴对称，也就是两条直线的斜率互为相反数，斜率之和等于零。
+      color: accent
+    - kind: 分步
+      show: '第1步：$l$ 与 $x$ 轴重合或垂直时显然成立；其余设 $l:y=k(x-1)\ (k\neq 0)$'
+      say: 第一步，先说特殊情况：l 是 x 轴时两个角都是零；l 垂直时由对称成立。其余情况设 l 是 y 等于 k 乘 x 减一。
+      figure: {stage: 2}
+    - kind: 课本
+      show: '韦达定理：$x_1+x_2=-\dfrac{b}{a}$，$x_1x_2=\dfrac{c}{a}$'
+      say: 联立以后用韦达定理，把两个交点的坐标整体表示出来。
+      note: 初中九年级上册 一元二次方程根与系数的关系
+    - kind: 分步
+      show: '第2步：代入 $x^2+2y^2=2$：$(1+2k^2)x^2-4k^2x+2k^2-2=0$，$x_1+x_2=\dfrac{4k^2}{1+2k^2}$，$x_1x_2=\dfrac{2k^2-2}{1+2k^2}$'
+      say: 第二步，代入椭圆整理成一元二次方程，写出两根之和、两根之积。
+    - show: '第3步：$k_{MA}+k_{MB}=\dfrac{k(x_1-1)}{x_1-2}+\dfrac{k(x_2-1)}{x_2-2}=\dfrac{k\left[2x_1x_2-3(x_1+x_2)+4\right]}{(x_1-2)(x_2-2)}$'
+      say: 第三步，两个斜率通分，分子整理成两根之积和两根之和的式子。
+    - show: '第4步：$2x_1x_2-3(x_1+x_2)+4=\dfrac{4k^2-4-12k^2+4+8k^2}{1+2k^2}=0$'
+      say: 第四步，代入韦达定理，分子是四 k 方减四减十二 k 方加四加八 k 方，正好等于零。
+      figure: {stage: 3}
+    - show: '所以 $k_{MA}+k_{MB}=0$，$\angle OMA=\angle OMB$'
+      say: 所以斜率之和为零，两个角相等。证明完毕。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '设 $y=k(x-1)$ 时漏掉了斜率不存在、$k=0$ 两种情况，要单独说明'
+    say: 易错点。第一，设点斜式会漏掉竖直的直线，k 等于零也要单独说一句。
+  - show: '第 (1) 问 $A$ 在上、在下两种情况都要写'
+    say: 第二，第一问 A 的位置有两种，两个方程都要写。
+  - kind: 总结
+    show: '角相等 → 关于 $x$ 轴对称 → 斜率和为 $0$ → 通分后代入韦达定理'
+    say: 一句话总结：证明两个角相等，转化成两条直线斜率之和为零，再通分代入韦达定理。
+    color: answer

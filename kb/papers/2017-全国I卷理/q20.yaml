@@ -1,0 +1,91 @@
+id: 2017-g1li-20
+year: 2017
+paper: 2017 全国 I 卷理
+number: 20
+score: 12
+difficulty: 4
+knowledge: [椭圆-标准方程, 椭圆-对称性, 直线与椭圆-韦达定理, 直线过定点]
+textbook:
+  - 人教A版 选择性必修第一册 3.1 椭圆（标准方程、对称性）
+  - 人教A版 选择性必修第一册 2.2 直线的方程
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2017_g1_li.tex（CC BY 4.0）
+
+question: '已知椭圆 $C:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\ (a>b>0)$，四点 $P_1(1,1)$，$P_2(0,1)$，$P_3\left(-1,\dfrac{\sqrt{3}}{2}\right)$，$P_4\left(1,\dfrac{\sqrt{3}}{2}\right)$ 中恰有三点在椭圆 $C$ 上。'
+parts:
+  - label: (1)
+    ask: '求 $C$ 的方程；'
+    result: '$\dfrac{x^2}{4}+y^2=1$'
+  - label: (2)
+    ask: '设直线 $l$ 不经过 $P_2$ 点且与 $C$ 相交于 $A,B$ 两点。若直线 $P_2A$ 与直线 $P_2B$ 的斜率的和为 $-1$，证明：$l$ 过定点。'
+    result: '过定点 $(2,-1)$'
+
+figure:
+  view: {xlim: [-2.6, 3.0], ylim: [-1.8, 1.8]}
+  elements:
+    - {type: axes}
+    - {type: point, xy: [1, 1], label: '$P_1$', off: [0.1, 0.12], color: gray}
+    - {type: point, xy: [0, 1], label: '$P_2$', off: [-0.4, 0.15], color: red}
+    - {type: point, xy: [-1, 0.866], label: '$P_3$', off: [-0.4, 0.12], color: ink}
+    - {type: point, xy: [1, 0.866], label: '$P_4$', off: [0.12, -0.2], color: ink}
+    - {type: ellipse, a: 2, b: 1, color: blue, at: 1}
+    - {type: text, xy: [-2.5, 1.45], s: '$\dfrac{x^2}{4}+y^2=1$', color: blue, size: 18, at: 1}
+    - {type: line, through: [[0, 0], [1.414, -0.707]], color: orange, lw: 2.5, at: 2}
+    - {type: point, xy: [1.414, -0.707], label: '$A$', off: [-0.05, -0.3], color: ink, at: 2}
+    - {type: point, xy: [-1.414, 0.707], label: '$B$', off: [-0.35, -0.2], color: ink, at: 2}
+    - {type: seg, pts: [[0, 1], [1.414, -0.707]], color: purple, lw: 2, at: 2}
+    - {type: seg, pts: [[0, 1], [-1.414, 0.707]], color: green, lw: 2, at: 2}
+    - {type: line, through: [[1.527, -0.645], [-0.604, 0.953]], color: orange, dashed: true, lw: 2, at: 3}
+    - {type: point, xy: [2, -1], label: '定点 $(2,-1)$', off: [-0.5, -0.4], color: red, size: 18, at: 3}
+
+read:
+  - show: '$P_3$、$P_4$ 关于 $y$ 轴对称；$P_1$、$P_4$ 横坐标相同、纵坐标不同'
+    say: 先读题。四个点里恰有三个在椭圆上，要判断哪个不在。观察坐标：P 三和 P 四 关于 y 轴对称；P 一和 P 四 横坐标都是一。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '椭圆关于 $y$ 轴对称；$x$ 相同时椭圆上的点纵坐标只能互为相反数'
+      say: 第一问。课本上，椭圆关于两条坐标轴都对称。
+      note: 选择性必修第一册 3.1.2
+    - kind: 分步
+      show: '第1步：$P_3,P_4$ 对称，要么都在要么都不在；只有一个点不在 ⟹ 都在'
+      say: 第一步，P 三和 P 四 对称，在就一起在，不在就一起不在。恰好只有一个点不在，所以它们俩都在。
+    - show: '第2步：$P_1(1,1)$ 与 $P_4\left(1,\dfrac{\sqrt{3}}{2}\right)$ 不能同时在 ⟹ $P_1$ 不在，$P_2$ 在'
+      say: 第二步，x 等于一时，椭圆上的点纵坐标只能是一对相反数，P 一和 P 四 不可能同时在。所以 P 一不在，P 二在。
+    - show: '第3步：$P_2(0,1)$ ⟹ $b=1$；$P_4$ 代入：$\dfrac{1}{a^2}+\dfrac{3}{4}=1$ ⟹ $a^2=4$'
+      say: 第三步，P 二是上顶点，b 等于一；再把 P 四代入，a 方等于四。
+    - show: '所以 $C:\dfrac{x^2}{4}+y^2=1$'
+      say: 所以椭圆方程是四分之 x 方加 y 方等于一。
+      color: answer
+      figure: {stage: 1}
+  (2):
+    - kind: 分步
+      show: '第1步：若 $l$ 垂直于 $x$ 轴，设 $A(t,y_0)$，$B(t,-y_0)$：$\dfrac{y_0-1}{t}+\dfrac{-y_0-1}{t}=-\dfrac{2}{t}=-1$ ⟹ $t=2$，此时只有一个交点，不合题意'
+      say: 第二问。第一步，先看 l 竖直的情况：两点关于 x 轴对称，斜率和是负 t 分之二，等于负一，t 等于二。可是 x 等于二和椭圆只有一个交点，不符合，所以 l 不竖直。
+    - show: '第2步：设 $l:y=kx+m\ (m\neq 1)$，代入：$(4k^2+1)x^2+8kmx+4m^2-4=0$'
+      say: 第二步，设 l 是 y 等于 k x 加 m，m 不等于一因为不过 P 二。代入椭圆，整理成一元二次方程。
+      figure: {stage: 2}
+    - show: '第3步：$x_1+x_2=\dfrac{-8km}{4k^2+1}$，$x_1x_2=\dfrac{4m^2-4}{4k^2+1}$'
+      say: 第三步，韦达定理写出两根之和、两根之积。
+    - show: '第4步：$k_1+k_2=\dfrac{kx_1+m-1}{x_1}+\dfrac{kx_2+m-1}{x_2}=2k+(m-1)\cdot\dfrac{x_1+x_2}{x_1x_2}$'
+      say: 第四步，两个斜率分别写出来，拆开，等于二 k 加 m 减一乘两根之和除以两根之积。
+    - show: '第5步：$=2k-\dfrac{8km(m-1)}{4(m-1)(m+1)}=2k-\dfrac{2km}{m+1}=\dfrac{2k}{m+1}=-1$ ⟹ $k=-\dfrac{m+1}{2}$'
+      say: 第五步，代入韦达定理，四 m 方减四分解成四乘 m 减一乘 m 加一，约掉 m 减一，化简得 m 加一分之二 k，令它等于负一，k 等于负二分之 m 加一。
+    - show: '第6步：$l:y=-\dfrac{m+1}{2}x+m$，即 $y+1=-\dfrac{m+1}{2}(x-2)$'
+      say: 第六步，代回直线方程，整理成点斜式：y 加一 等于 负二分之 m 加一 乘 x 减二。
+    - show: '所以 $l$ 过定点 $(2,-1)$'
+      say: 不管 m 是多少，x 等于二时 y 等于负一，所以 l 过定点二、负一。
+      color: answer
+      figure: {stage: 3}
+
+wrap:
+  - kind: 易错点
+    show: '设 $y=kx+m$ 漏掉竖直直线，要先单独讨论'
+    say: 易错点。第一，设斜截式会漏掉竖直的直线，要先单独讨论。
+  - show: '$4m^2-4=4(m-1)(m+1)$，因式分解后约掉 $m-1$（$m\neq 1$）'
+    say: 第二，化简时把四 m 方减四分解因式，才能约分，m 不等于一正好保证能约。
+  - kind: 总结
+    show: '证直线过定点：求出参数之间的关系，代回整理成 $y-y_0=k(x-x_0)$'
+    say: 一句话总结：证直线过定点，就是用条件找出 k 和 m 的关系，代回去整理成点斜式，定点就看出来了。
+    color: answer

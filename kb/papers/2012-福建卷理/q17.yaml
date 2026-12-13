@@ -1,0 +1,76 @@
+id: 2012-fjli-17
+year: 2012
+paper: 2012 福建卷理
+number: 17
+score: 13
+difficulty: 3
+knowledge: [二倍角公式, 两角差的余弦公式, 同角三角函数关系, 归纳推理]
+textbook:
+  - 人教A版 必修第一册 5.5.1 两角和与差的正弦、余弦和正切公式
+  - 人教A版 必修第一册 5.2 同角三角函数的基本关系
+source: gaokao-math-latex 2012/2012_数学真题_福建理_试题.md（CC BY 4.0）；gaokaomath 2012福建理.pdf
+
+question: '某同学在一次研究性学习中发现，以下五个式子的值都等于同一个常数：①$\sin^2 13^{\circ}+\cos^2 17^{\circ}-\sin 13^{\circ}\cos 17^{\circ}$；②$\sin^2 15^{\circ}+\cos^2 15^{\circ}-\sin 15^{\circ}\cos 15^{\circ}$；③$\sin^2 18^{\circ}+\cos^2 12^{\circ}-\sin 18^{\circ}\cos 12^{\circ}$；④$\sin^2(-18^{\circ})+\cos^2 48^{\circ}-\sin(-18^{\circ})\cos 48^{\circ}$；⑤$\sin^2(-25^{\circ})+\cos^2 55^{\circ}-\sin(-25^{\circ})\cos 55^{\circ}$。'
+parts:
+  - label: (1)
+    ask: '试从上述五个式子中选择一个，求出这个常数；'
+    result: '$\dfrac{3}{4}$'
+  - label: (2)
+    ask: '根据 (1) 的计算结果，将该同学的发现推广为三角恒等式，并证明你的结论。'
+    result: '$\sin^2\alpha+\cos^2(30^{\circ}-\alpha)-\sin\alpha\cos(30^{\circ}-\alpha)=\dfrac{3}{4}$'
+
+figure:
+  name: table
+  tables:
+    - {title: '观察每个式子里的两个角', size: 18, rows: [['式子', '$\sin$ 的角', '$\cos$ 的角', '两角之和'], ['①', '$13^{\circ}$', '$17^{\circ}$', '$30^{\circ}$'], ['②', '$15^{\circ}$', '$15^{\circ}$', '$30^{\circ}$'], ['③', '$18^{\circ}$', '$12^{\circ}$', '$30^{\circ}$'], ['④', '$-18^{\circ}$', '$48^{\circ}$', '$30^{\circ}$'], ['⑤', '$-25^{\circ}$', '$55^{\circ}$', '$30^{\circ}$']]}
+
+read:
+  - show: '选最简单的 ②：两个角相同，可以直接用 $\sin^2+\cos^2=1$'
+    say: 先读题。第一问只要选一个算，当然选最好算的第二个，两个角都是十五度。
+
+steps:
+  (1):
+    - kind: 课本
+      show: '$\sin^2\alpha+\cos^2\alpha=1$；$\sin\alpha\cos\alpha=\dfrac{1}{2}\sin 2\alpha$'
+      say: 第一问。用课本上的平方关系和二倍角公式。
+      note: 必修第一册 5.2、5.5.1
+    - kind: 分步
+      show: '第1步：② $=1-\sin 15^{\circ}\cos 15^{\circ}=1-\dfrac{1}{2}\sin 30^{\circ}$'
+      say: 第一步，正弦平方加余弦平方等于一；正弦乘余弦等于二分之一 sin 三十度。
+    - show: '第2步：$=1-\dfrac{1}{4}=\dfrac{3}{4}$'
+      say: 第二步，sin 三十度是二分之一，一减四分之一，等于四分之三。
+      color: answer
+  (2):
+    - kind: 读题
+      show: '找规律：每个式子里 $\sin$ 的角与 $\cos$ 的角加起来都是 $30^{\circ}$'
+      say: 第二问。先找规律，把五个式子的两个角列出来，发现加起来都是三十度。
+      color: accent
+      figure: {stage: 0}
+    - kind: 分步
+      show: '第1步：推广：$\sin^2\alpha+\cos^2(30^{\circ}-\alpha)-\sin\alpha\cos(30^{\circ}-\alpha)=\dfrac{3}{4}$'
+      say: 第一步，写出一般式：把正弦的角记作 alpha，余弦的角就是三十度减 alpha。
+    - kind: 课本
+      show: '两角差的余弦：$\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$'
+      say: 证明要用课本上两角差的余弦公式，把三十度减 alpha 展开。
+      note: 必修第一册 5.5.1
+    - kind: 分步
+      show: '第2步：$\cos(30^{\circ}-\alpha)=\dfrac{\sqrt{3}}{2}\cos\alpha+\dfrac{1}{2}\sin\alpha$'
+      say: 第二步，展开，cos 三十度是二分之根号三，sin 三十度是二分之一。
+    - show: '第3步：$\cos^2(30^{\circ}-\alpha)=\dfrac{3}{4}\cos^2\alpha+\dfrac{\sqrt{3}}{2}\sin\alpha\cos\alpha+\dfrac{1}{4}\sin^2\alpha$'
+      say: 第三步，平方展开，三项。
+    - show: '第4步：$\sin\alpha\cos(30^{\circ}-\alpha)=\dfrac{\sqrt{3}}{2}\sin\alpha\cos\alpha+\dfrac{1}{2}\sin^2\alpha$'
+      say: 第四步，乘上 sin alpha，两项。
+    - show: '第5步：左边 $=\sin^2\alpha+\dfrac{1}{4}\sin^2\alpha-\dfrac{1}{2}\sin^2\alpha+\dfrac{3}{4}\cos^2\alpha=\dfrac{3}{4}(\sin^2\alpha+\cos^2\alpha)=\dfrac{3}{4}$'
+      say: 第五步，代回去，根号三那两项正好抵消；正弦平方的系数是一加四分之一减二分之一，等于四分之三，余弦平方也是四分之三。提出来，等于四分之三，证明完毕。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '推广要写成含任意角 $\alpha$ 的等式，不能只写某个具体角'
+    say: 易错点。第一，推广要写成任意角都成立的式子。
+  - show: '展开平方时中间的交叉项别漏'
+    say: 第二，完全平方展开时，中间的交叉项不能漏。
+  - kind: 总结
+    show: '归纳规律：把每个例子的"变量"列表对比，找出不变的关系'
+    say: 一句话总结：找规律时，把每个例子里变化的量列成表，找出始终不变的那个关系。
+    color: answer

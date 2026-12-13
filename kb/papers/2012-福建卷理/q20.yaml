@@ -1,0 +1,88 @@
+id: 2012-fjli-20
+year: 2012
+paper: 2012 福建卷理
+number: 20
+score: 14
+difficulty: 5
+knowledge: [导数的几何意义, 导数-单调性, 切线与曲线的公共点, 二阶导数（导函数的单调性）]
+textbook:
+  - 人教A版 选择性必修第二册 5.1 导数的几何意义
+  - 人教A版 选择性必修第二册 5.3 导数在研究函数中的应用
+source: gaokao-math-latex 2012/2012_数学真题_福建理_试题.md（CC BY 4.0）；gaokaomath 2012福建理.pdf
+
+question: '已知函数 $f(x)=\mathrm{e}^x+ax^2-\mathrm{e}x$，$a\in\mathbb{R}$。'
+parts:
+  - label: (1)
+    ask: '若曲线 $y=f(x)$ 在点 $(1,f(1))$ 处的切线平行于 $x$ 轴，求函数 $f(x)$ 的单调区间；'
+    result: '减区间 $(-\infty,1)$，增区间 $(1,+\infty)$'
+  - label: (2)
+    ask: '试确定 $a$ 的取值范围，使得曲线 $y=f(x)$ 上存在唯一的点 $P$，曲线在该点处的切线与曲线只有一个公共点 $P$。'
+    result: '$a<0$'
+
+figures:
+  f:
+    view: {xlim: [-1.5, 2.5], ylim: [-0.6, 4.5], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'exp(x)-exp(1)*x', range: [-1.5, 2.3], color: blue}
+      - {type: text, xy: [-1.4, 4.0], s: '$a=0$：$f(x)=\mathrm{e}^x-\mathrm{e}x$', color: blue, size: 16}
+      - {type: point, xy: [1, 0], label: '切线平行 $x$ 轴', off: [-0.6, -0.45], color: red, size: 15}
+  g:
+    view: {xlim: [-3.0, 3.0], ylim: [-3.5, 4.0], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'exp(x)-0.5*x**2-exp(1)*x', range: [-3.0, 2.8], color: blue}
+      - {type: text, xy: [-2.9, -2.5], s: '$a<0$：曲线先"下凸"后"上凸"', color: blue, size: 15}
+      - {type: func, expr: '1-(exp(1)-1)*x', range: [-3.0, 2.0], color: orange, dashed: true, at: 1}
+      - {type: point, xy: [0, 1], label: '$x=\ln(-2a)$', off: [0.15, 0.2], color: red, size: 15, at: 1}
+      - {type: text, xy: [-2.9, -3.2], s: '只在拐点处，切线从曲线一侧穿到另一侧', color: red, size: 14, at: 1}
+
+read:
+  - show: '"切线与曲线只有一个公共点"：设 $g(x)=f(x)-$ 切线，$g$ 只有一个零点'
+    say: 先读题。切线和曲线的公共点，就是曲线减去切线的差函数的零点。只有一个公共点，就是这个差函数只有一个零点。
+    color: accent
+
+steps:
+  (1):
+    - kind: 分步
+      show: '第1步：$f^{\prime}(x)=\mathrm{e}^x+2ax-\mathrm{e}$，$f^{\prime}(1)=2a=0$ ⟹ $a=0$'
+      say: 第一问。第一步，切线平行 x 轴，斜率为零，导数在一处等于二 a 等于零，a 等于零。
+    - show: '第2步：$f^{\prime}(x)=\mathrm{e}^x-\mathrm{e}$：$x<1$ 时 $<0$，$x>1$ 时 $>0$'
+      say: 第二步，导数 e 的 x 次方减 e，x 小于一时为负，大于一时为正。
+      figure: {use: f, stage: 0}
+    - show: '减区间 $(-\infty,1)$，增区间 $(1,+\infty)$'
+      say: 所以减区间是负无穷到一，增区间是一到正无穷。
+      color: answer
+  (2):
+    - kind: 分步
+      show: '第1步：在 $x_0$ 处的切线 $y=f(x_0)+f^{\prime}(x_0)(x-x_0)$；设 $g(x)=f(x)-f(x_0)-f^{\prime}(x_0)(x-x_0)$，$g(x_0)=0$'
+      say: 第二问。第一步，写出 x 零处的切线，设 g 等于曲线减切线，g 在 x 零处等于零。
+    - show: '第2步：$g^{\prime}(x)=f^{\prime}(x)-f^{\prime}(x_0)$，$g^{\prime}(x_0)=0$；$g^{\prime\prime}(x)=\mathrm{e}^x+2a$'
+      say: 第二步，g 的导数是 f 撇 x 减 f 撇 x 零，在 x 零处为零。再看 g 撇的导数，是 e 的 x 次方加二 a。
+    - kind: 课本
+      show: '导函数 $g^{\prime}$ 的单调性，由 $g^{\prime}$ 的导数（$g^{\prime\prime}$）的正负决定'
+      say: 课本方法：判断 g 撇的增减，就再求一次导。
+      note: 选择性必修第二册 5.3.1
+    - kind: 分步
+      show: '第3步：$a\geq 0$：$g^{\prime\prime}>0$，$g^{\prime}$ 递增，$x_0$ 是 $g$ 的最小值点，$g\geq 0$ 只有一个零点——每个点都满足，不唯一'
+      say: 第三步，a 大于等于零时，g 撇递增，在 x 零左边负、右边正，g 在 x 零取最小值零，只有一个零点。但这对每一个点都成立，不满足唯一，排除。
+      figure: {use: g, stage: 0}
+    - show: '第4步：$a<0$：$g^{\prime\prime}=0$ ⟺ $x=\ln(-2a)$；若 $x_0=\ln(-2a)$，$g^{\prime}\geq 0$，$g$ 递增，只有一个零点'
+      say: 第四步，a 小于零时，g 撇撇在 ln 负二 a 处为零，左减右增。取 x 零就等于这个点，g 撇的最小值是零，g 一直增，只有一个零点，满足。
+      figure: {use: g, stage: 1}
+    - show: '第5步：若 $x_0\neq\ln(-2a)$，$g^{\prime}$ 还有另一个零点，$g$ 出现另一侧的极值，且 $x\to-\infty$ 时 $g\to-\infty$，会再多一个零点'
+      say: 第五步，x 零不在这个点时，g 撇除了 x 零还有另一个零点，g 在另一侧出现正的极大值，而 x 趋向负无穷时 a x 方让 g 趋向负无穷，于是又多一个零点，不满足。
+    - show: '所以 $a<0$，唯一的点 $P$ 的横坐标是 $\ln(-2a)$'
+      say: 所以 a 的范围是 a 小于零，唯一的点 P 横坐标是 ln 负二 a。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '"存在唯一的点"：既要找到满足的点，又要排除其他所有点'
+    say: 易错点。第一，存在唯一，既要说明有，又要说明别的点都不行。
+  - show: '$a\geq 0$ 时不是"不存在"，而是"每个点都满足"，所以不唯一'
+    say: 第二，a 大于等于零时不是没有，而是太多，所以也不符合。
+  - kind: 总结
+    show: '切线与曲线公共点个数：看"曲线 − 切线"的零点个数，一次导不够就再求导'
+    say: 一句话总结：切线与曲线的公共点问题，转化成曲线减切线的零点个数；一次导数看不出来，就再求一次导。
+    color: answer

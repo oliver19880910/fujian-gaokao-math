@@ -1,0 +1,94 @@
+id: 2021-xgk1-19
+year: 2021
+paper: 2021 新高考 I 卷
+number: 19
+score: 12
+difficulty: 3
+knowledge: [解三角形-正弦定理, 解三角形-余弦定理, 邻补角余弦互为相反数]
+textbook:
+  - 人教A版 必修第二册 6.4.3 余弦定理、正弦定理
+  - 人教A版 必修第一册 5.3 诱导公式（$\cos(\pi-\theta)=-\cos\theta$）
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2021_xgk1.tex（CC BY 4.0）
+
+question: '记 $\triangle ABC$ 的内角 $A,B,C$ 的对边分别为 $a,b,c$。已知 $b^2=ac$，点 $D$ 在边 $AC$ 上，$BD\sin\angle ABC=a\sin C$。'
+parts:
+  - label: (1)
+    ask: '证明：$BD=b$；'
+    result: '证毕'
+  - label: (2)
+    ask: '若 $AD=2DC$，求 $\cos\angle ABC$。'
+    result: '$\dfrac{7}{12}$'
+
+figure:
+  view: {xlim: [-0.5, 3.5], ylim: [-0.5, 2.1]}
+  elements:
+    - {type: seg, pts: [[0, 0], [3, 0]], color: ink}
+    - {type: seg, pts: [[0, 0], [1.167, 1.625]], color: ink}
+    - {type: seg, pts: [[1.167, 1.625], [3, 0]], color: ink}
+    - {type: text, xy: [-0.3, -0.15], s: '$B$', size: 24}
+    - {type: text, xy: [3.08, -0.15], s: '$C$', size: 24}
+    - {type: text, xy: [1.05, 1.82], s: '$A$', size: 24}
+    - {type: text, xy: [1.4, -0.3], s: '$a$', color: blue, size: 22}
+    - {type: text, xy: [0.35, 0.9], s: '$c$', color: blue, size: 22}
+    - {type: text, xy: [2.15, 1.05], s: '$b$', color: blue, size: 22}
+    - {type: seg, pts: [[0, 0], [2.389, 0.542]], color: red, lw: 3, at: 1}
+    - {type: text, xy: [2.45, 0.45], s: '$D$', size: 24, at: 1}
+    - {type: text, xy: [1.0, 0.45], s: '$BD=b$', color: red, size: 20, at: 1}
+    - {type: text, xy: [1.6, 1.25], s: '$\dfrac{2b}{3}$', color: purple, size: 20, at: 2}
+    - {type: text, xy: [2.8, 0.38], s: '$\dfrac{b}{3}$', color: purple, size: 20, at: 2}
+    - {type: angle, vertex: [2.389, 0.542], from: [1.167, 1.625], to: [0, 0], r: 0.25, color: orange, at: 2}
+    - {type: text, xy: [1.95, 0.72], s: '$\theta$', color: orange, size: 22, at: 2}
+
+read:
+  - show: '条件里既有边 $a$ 又有角的正弦 ⟹ 用正弦定理"角化边"'
+    say: 先读题。第二个条件里既有边 a，又有角的正弦，边角混在一起。课本上的正弦定理，可以把正弦换成边。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '正弦定理：$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$ ⟹ $\sin B=\dfrac{b}{2R}$，$\sin C=\dfrac{c}{2R}$'
+      say: 第一问。正弦定理变形：sin B 等于二 R 分之 b，sin C 等于二 R 分之 c，R 是外接圆半径。
+      note: 必修第二册 6.4.3
+    - kind: 分步
+      show: '第1步：$BD\cdot\dfrac{b}{2R}=a\cdot\dfrac{c}{2R}$ ⟹ $BD\cdot b=ac$'
+      say: 第一步，代入已知条件，两边同乘二 R，得 B D 乘 b 等于 a 乘 c。
+    - show: '第2步：$ac=b^2$ ⟹ $BD\cdot b=b^2$ ⟹ $BD=b$'
+      say: 第二步，题目说 b 方等于 a c，换进去，两边约掉 b，B D 等于 b。
+      color: answer
+      figure: {stage: 1}
+  (2):
+    - kind: 读题
+      show: '思路：$D$ 把 $AC$ 分成两段，两个小三角形共用 $BD$；$\angle BDA$ 与 $\angle BDC$ 互补'
+      say: 第二问。D 把 A C 分成两段，A D 是三分之二 b，D C 是三分之一 b。两个小三角形共用 B D，而且在 D 点的两个角加起来是一百八十度。
+      color: accent
+      figure: {stage: 2}
+    - kind: 课本
+      show: '余弦定理：$c^2=a^2+b^2-2ab\cos C$；$\cos(\pi-\theta)=-\cos\theta$'
+      say: 要用余弦定理，还有诱导公式，派减 西塔 的余弦等于负 cos 西塔。
+      note: 必修第二册 6.4.3
+    - kind: 分步
+      show: '第1步：$\triangle ABD$：$c^2=\dfrac{4b^2}{9}+b^2-\dfrac{4b^2}{3}\cos\theta$'
+      say: 第一步，在三角形 A B D 里用余弦定理，A B 的平方等于 A D 方加 B D 方，减二倍乘积乘 cos 西塔。
+    - show: '第2步：$\triangle CBD$：$a^2=\dfrac{b^2}{9}+b^2+\dfrac{2b^2}{3}\cos\theta$'
+      say: 第二步，在三角形 C B D 里，夹角是派减 西塔，余弦变成负的，所以这里是加号。
+    - show: '第3步：第1式 $+2\times$ 第2式，消去 $\cos\theta$：$c^2+2a^2=\dfrac{11b^2}{3}=\dfrac{11ac}{3}$'
+      say: 第三步，第一式加上两倍的第二式，cos 西塔 正好抵消，得到 c 方加二 a 方等于三分之十一 b 方，再把 b 方换成 a c。
+    - show: '第4步：两边除以 $ac$，令 $t=\dfrac{c}{a}$：$t+\dfrac{2}{t}=\dfrac{11}{3}$ ⟹ $3t^2-11t+6=0$ ⟹ $t=3$ 或 $\dfrac{2}{3}$'
+      say: 第四步，两边除以 a c，令 t 等于 a 分之 c，得到一元二次方程，解出 t 等于三或者三分之二。
+    - show: '第5步：$\cos B=\dfrac{a^2+c^2-ac}{2ac}=\dfrac{1+t^2-t}{2t}$；$t=3$ 时 $=\dfrac{7}{6}>1$，舍去'
+      say: 第五步，用余弦定理表示 cos B，再除以 a 方化成 t。t 等于三时，算出六分之七，大于一，不可能，舍去。
+    - show: '$t=\dfrac{2}{3}$ 时，$\cos\angle ABC=\dfrac{7}{12}$'
+      say: t 等于三分之二时，算出 cos 角 A B C 等于十二分之七。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '两个邻补角的余弦互为相反数，第二个式子是"加号"'
+    say: 易错点。第一，D 点两边的角互补，余弦互为相反数，第二个余弦定理里是加号。
+  - show: '求出两个 $t$，必须检验 $\cos B\leq 1$，舍去不合理的'
+    say: 第二，解出两个值后要检验，余弦不能大于一，要舍掉一个。
+  - kind: 总结
+    show: '一条线把三角形分成两块：两边各用一次余弦定理，利用互补角消元'
+    say: 一句话总结：一条线段把三角形分成两块，两边各用一次余弦定理，利用互补角的余弦相反来消元。
+    color: answer

@@ -1,0 +1,99 @@
+id: 2015-fjli-20
+year: 2015
+paper: 2015 福建卷理
+number: 20
+score: 14
+difficulty: 5
+knowledge: [导数-证明不等式, 导数-含参讨论, 构造函数, 存在性与恒成立]
+textbook:
+  - 人教A版 选择性必修第二册 5.3 导数在研究函数中的应用
+source: gaokao-math-latex 2015/2015_数学真题_福建理_试题.md（CC BY 4.0）；gaokaomath 2015福建理.pdf
+
+question: '已知函数 $f(x)=\ln(1+x)$，$g(x)=kx\ (k\in\mathbb{R})$。'
+parts:
+  - label: (1)
+    ask: '证明：当 $x>0$ 时，$f(x)<x$；'
+    result: '证毕'
+  - label: (2)
+    ask: '证明：当 $k<1$ 时，存在 $x_0>0$，使得对任意的 $x\in(0,x_0)$，恒有 $f(x)>g(x)$；'
+    result: '证毕'
+  - label: (3)
+    ask: '确定 $k$ 的所有可能取值，使得存在 $t>0$，对任意的 $x\in(0,t)$，恒有 $|f(x)-g(x)|<x^2$。'
+    result: '$k=1$'
+
+figures:
+  a:
+    view: {xlim: [-0.1, 2.2], ylim: [-0.2, 2.0], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'log(1+x)', range: [0, 2.2], color: blue}
+      - {type: text, xy: [1.55, 0.75], s: '$y=\ln(1+x)$', color: blue, size: 17}
+      - {type: func, expr: 'x', range: [0, 2.0], color: gray, lw: 2}
+      - {type: text, xy: [1.25, 1.75], s: '$y=x$', color: gray, size: 17}
+      - {type: func, expr: '0.5*x', range: [0, 2.2], color: orange, lw: 2, at: 1}
+      - {type: text, xy: [1.45, 0.3], s: '$y=kx\ (k<1)$', color: orange, size: 16, at: 1}
+      - {type: point, xy: [1, 0], label: '$x_0=\dfrac{1-k}{k}$', off: [-0.45, 0.15], color: red, size: 16, at: 1}
+  c:
+    view: {xlim: [-0.05, 1.2], ylim: [-0.05, 0.8], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'x - log(1+x)', range: [0, 1.2], color: purple}
+      - {type: text, xy: [0.75, 0.18], s: '$x-\ln(1+x)$', color: purple, size: 17}
+      - {type: func, expr: 'x**2', range: [0, 0.9], color: green}
+      - {type: text, xy: [0.85, 0.5], s: '$x^2$', color: green, size: 18}
+      - {type: text, xy: [0.0, 0.6], s: '$k=1$：一直在 $x^2$ 下方', color: red, size: 15}
+
+read:
+  - show: '三问层层递进：(1) $\ln(1+x)$ 和 $x$ 比；(2) 和斜率更小的 $kx$ 比；(3) 两者的差和 $x^2$ 比'
+    say: 先读题。三问是层层递进的：第一问 ln 一加 x 和 x 比大小；第二问和斜率更小的直线比；第三问看它们的差能不能比 x 方还小。
+    figure: {use: a, stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '构造函数证不等式：$F(x)=f(x)-x$，看单调性和端点值'
+      say: 第一问。用课本上构造函数的方法：把两边相减设成新函数，看它的单调性。
+      note: 选择性必修第二册 5.3
+    - kind: 分步
+      show: '第1步：$F(x)=\ln(1+x)-x$，$F^{\prime}(x)=\dfrac{1}{1+x}-1=\dfrac{-x}{1+x}<0\ (x>0)$'
+      say: 第一步，设 F x 等于 ln 一加 x 减 x，求导，x 大于零时导数小于零，F 递减。
+    - show: '第2步：$F(x)<F(0)=0$ ⟹ $f(x)<x$'
+      say: 第二步，F 零 等于零，所以 x 大于零时 F x 小于零，f x 小于 x。
+      color: answer
+  (2):
+    - kind: 分步
+      show: '第1步：$G(x)=\ln(1+x)-kx$，$G^{\prime}(x)=\dfrac{1}{1+x}-k=\dfrac{1-k-kx}{1+x}$'
+      say: 第二问。第一步，同样设 G x 等于 ln 一加 x 减 k x，求导通分。
+      figure: {use: a, stage: 1}
+    - show: '第2步：$k\leq 0$：$G^{\prime}>0$，$G(x)>G(0)=0$ 对所有 $x>0$ 成立，$x_0$ 任取'
+      say: 第二步，k 小于等于零时，导数总是正的，G 递增，G 大于零，x 零随便取。
+    - show: '第3步：$0<k<1$：取 $x_0=\dfrac{1-k}{k}$，在 $(0,x_0)$ 上 $G^{\prime}>0$，$G(x)>G(0)=0$'
+      say: 第三步，k 在零到一之间，导数的分子在 x 小于 k 分之一减 k 时为正。取 x 零 等于 k 分之一减 k，在零到 x 零 之间 G 递增，G 大于零，f 大于 g。
+      color: answer
+  (3):
+    - kind: 读题
+      show: '分三种情况：$k>1$、$k<1$、$k=1$，分别看 $|f(x)-g(x)|$ 能否小于 $x^2$'
+      say: 第三问。按 k 和一比较，分三种情况。
+      color: accent
+    - kind: 分步
+      show: '第1步：$k>1$：由 (1)，$|f-g|=kx-\ln(1+x)>kx-x=(k-1)x$；当 $0<x<k-1$ 时 $(k-1)x>x^2$，不满足'
+      say: 第一步，k 大于一时，由第一问 ln 一加 x 小于 x，差值大于 k 减一乘 x。x 很小时，k 减一乘 x 比 x 方大，不满足。
+    - show: '第2步：$k<1$：由 (2)，$|f-g|=\ln(1+x)-kx$；设 $H(x)=\ln(1+x)-kx-x^2$，$H^{\prime}(0)=1-k>0$，在 $0$ 附近 $H>0$，不满足'
+      say: 第二步，k 小于一时，由第二问，x 很小时 f 大于 g。设 H 等于差值减 x 方，它在零处的导数是一减 k，大于零，所以在零附近 H 大于零，差值比 x 方大，也不满足。
+    - show: '第3步：$k=1$：$|f-g|=x-\ln(1+x)$；$M(x)=x^2-x+\ln(1+x)$，$M^{\prime}(x)=\dfrac{2x^2+x}{1+x}>0$，$M(x)>M(0)=0$'
+      say: 第三步，k 等于一时，差值是 x 减 ln 一加 x。设 M 等于 x 方减去这个差值，求导是一加 x 分之二 x 方加 x，大于零，M 递增，M 大于零。所以差值一直小于 x 方，满足。
+      figure: {use: c, stage: 0}
+    - show: '所以 $k=1$'
+      say: 所以 k 只能等于一。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '去绝对值要先判断 $f-g$ 的正负，前两问正是为这一步准备的'
+    say: 易错点。第一，第三问去绝对值，要先判断 f 减 g 的正负，前两问的结论正好用上。
+  - show: '"存在 $t$"只需在 $0$ 附近成立；"不满足"只需在 $0$ 附近找到反例'
+    say: 第二，存在 t 只需要在零附近成立；要说明不满足，也只需要在零附近找反例。
+  - kind: 总结
+    show: '分段讨论参数：每种情况都"构造差函数 → 求导 → 看 $0$ 处的值和单调性"'
+    say: 一句话总结：参数分情况讨论，每种情况都构造差函数，求导，看零处的函数值和单调性。
+    color: answer

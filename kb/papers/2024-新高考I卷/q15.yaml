@@ -1,0 +1,83 @@
+id: 2024-xgk1-15
+year: 2024
+paper: 2024 新高考 I 卷
+number: 15
+score: 13
+difficulty: 2
+knowledge: [解三角形-余弦定理, 解三角形-正弦定理, 解三角形-面积公式, 三角恒等变换-两角和]
+textbook:
+  - 人教A版 必修第二册 6.4.3 余弦定理、正弦定理（含面积公式）
+  - 人教A版 必修第一册 5.5.1 两角和与差的正弦、余弦和正切公式
+
+question: '记 $\triangle ABC$ 的内角 $A,B,C$ 的对边分别为 $a,b,c$，已知 $\sin C=\sqrt{2}\cos B$，$a^2+b^2-c^2=\sqrt{2}ab$。'
+parts:
+  - label: (1)
+    ask: '求 $B$；'
+    result: '$B=\dfrac{\pi}{3}$'
+  - label: (2)
+    ask: '若 $\triangle ABC$ 的面积为 $3+\sqrt{3}$，求 $c$。'
+    result: '$c=2\sqrt{2}$'
+
+read:
+  - show: '条件①：$\sin C=\sqrt{2}\cos B$　　条件②：$a^2+b^2-c^2=\sqrt{2}ab$'
+    say: 先读题。题目给了两个等式：第一个是 sin C 等于根号二倍的 cos B；第二个是 a 方加 b 方减 c 方，等于根号二 a b。
+    figure: {name: tri_2024_15, stage: 0}
+  - show: '看到 "$a^2+b^2-c^2$"，马上想到余弦定理！'
+    say: 这里有个信号：只要看到 a 方加 b 方减 c 方这个结构，就要马上想到余弦定理。
+    color: accent
+
+steps:
+  (1):
+    - kind: 课本
+      show: '余弦定理：$c^2=a^2+b^2-2ab\cos C$ ⟹ $\cos C=\dfrac{a^2+b^2-c^2}{2ab}$'
+      say: 第一问求角 B。课本上的余弦定理：c 方等于 a 方加 b 方减二 a b cos C。移项一下，cos C 就等于 a 方加 b 方减 c 方，再除以二 a b。
+      note: 必修第二册 6.4.3
+    - kind: 分步
+      show: '第1步：把条件②代进去，$\cos C=\dfrac{\sqrt{2}ab}{2ab}=\dfrac{\sqrt{2}}{2}$'
+      say: 第一步，把条件二代进去，分子换成根号二 a b，约掉 a b，cos C 等于二分之根号二。
+    - show: '第2步：$0<C<\pi$，所以 $C=\dfrac{\pi}{4}$（即 $45^\circ$）'
+      say: 第二步，C 是三角形的内角，在零到派之间，余弦是二分之根号二的角，就是四分之派，也就是四十五度。
+      figure: {name: tri_2024_15, stage: 1}
+    - show: '第3步：代入条件①，$\sqrt{2}\cos B=\sin\dfrac{\pi}{4}=\dfrac{\sqrt{2}}{2}$，得 $\cos B=\dfrac{1}{2}$'
+      say: 第三步，再用条件一：sin C 就是 sin 四十五度，等于二分之根号二，所以根号二 cos B 等于二分之根号二，cos B 等于二分之一。
+    - show: '第4步：$0<B<\pi$，所以 $B=\dfrac{\pi}{3}$（即 $60^\circ$）'
+      say: 第四步，同样 B 在零到派之间，所以 B 等于三分之派，也就是六十度。第一问做完。
+      color: answer
+      figure: {name: tri_2024_15, stage: 2}
+  (2):
+    - kind: 读题
+      show: '思路：面积用 $S=\dfrac{1}{2}ab\sin C$，但 $a,b$ 不知道 ⟹ 用正弦定理把 $a,b$ 都换成 $c$'
+      say: 第二问求边 c。面积公式要用到 a 和 b，可它们都不知道。办法是：用正弦定理，把 a 和 b 都用 c 来表示，最后只剩一个未知数 c。
+      color: accent
+    - kind: 课本
+      show: '正弦定理：$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}$　　面积：$S=\dfrac{1}{2}ab\sin C$'
+      say: 课本上的正弦定理：每条边除以它对角的正弦，结果都相等。面积公式：两边乘积的一半，再乘夹角的正弦。
+      note: 必修第二册 6.4.3
+    - show: '两角和：$\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$'
+      say: 还要用到两角和的正弦公式：sin 阿尔法加贝塔，等于 sin 阿尔法 cos 贝塔，加上 cos 阿尔法 sin 贝塔。
+      note: 必修第一册 5.5.1
+    - kind: 分步
+      show: '第1步：$A=\pi-\dfrac{\pi}{3}-\dfrac{\pi}{4}=\dfrac{5\pi}{12}$（即 $75^\circ$）'
+      say: 第一步，三角形内角和是派，所以 A 等于派减三分之派减四分之派，等于十二分之五派，也就是七十五度。
+      figure: {name: tri_2024_15, stage: 3}
+    - show: '第2步：$\sin 75^\circ=\sin(45^\circ+30^\circ)=\dfrac{\sqrt{2}}{2}\cdot\dfrac{\sqrt{3}}{2}+\dfrac{\sqrt{2}}{2}\cdot\dfrac{1}{2}=\dfrac{\sqrt{6}+\sqrt{2}}{4}$'
+      say: 第二步，七十五度不是特殊角，把它拆成四十五度加三十度，用两角和公式，算出 sin A 等于四分之根号六加根号二。
+    - show: '第3步：$a=\dfrac{c\sin A}{\sin C}=\dfrac{\sqrt{3}+1}{2}c$，　$b=\dfrac{c\sin B}{\sin C}=\dfrac{\sqrt{6}}{2}c$'
+      say: 第三步，用正弦定理，a 等于 c 乘 sin A 除以 sin C，化简得二分之根号三加一倍的 c；同理 b 等于二分之根号六倍的 c。
+    - show: '第4步：$S=\dfrac{1}{2}\cdot\dfrac{\sqrt{3}+1}{2}c\cdot\dfrac{\sqrt{6}}{2}c\cdot\dfrac{\sqrt{2}}{2}=\dfrac{3+\sqrt{3}}{8}c^2$'
+      say: 第四步，把 a、b、sin C 都代进面积公式，整理后面积等于八分之三加根号三，再乘 c 方。
+    - show: '第5步：$\dfrac{3+\sqrt{3}}{8}c^2=3+\sqrt{3}$ ⟹ $c^2=8$ ⟹ $c=2\sqrt{2}$'
+      say: 第五步，面积已知是三加根号三，两边约掉三加根号三，c 方等于八。边长是正数，所以 c 等于二根号二。
+      color: answer
+      figure: {name: tri_2024_15, stage: 4}
+
+wrap:
+  - kind: 易错点
+    show: '由 $\cos$ 值求角，一定要先写"$0<B<\pi$"，阅卷会扣这一步'
+    say: 最后看易错点。第一，由余弦值求角时，一定要先写出角的范围，零到派，很多同学因为漏写这一步被扣分。
+  - show: '$\sin 75^\circ$ 要拆成 $45^\circ+30^\circ$ 来算；$c^2=8$ 时 $c$ 只取正值'
+    say: 第二，七十五度要拆成四十五度加三十度来算；第三，c 方等于八时，边长只取正的二根号二。
+  - kind: 总结
+    show: '见 $a^2+b^2-c^2$ 想余弦定理；求边或面积，用正弦定理把边统一成一个字母'
+    say: 一句话总结：看到 a 方加 b 方减 c 方，想余弦定理；求边或者求面积，用正弦定理把所有边统一成同一个字母。
+    color: answer

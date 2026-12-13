@@ -1,0 +1,87 @@
+id: 2018-g1li-18
+year: 2018
+paper: 2018 全国 I 卷理
+number: 18
+score: 12
+difficulty: 3
+knowledge: [立体几何-翻折问题, 立体几何-面面垂直判定, 立体几何-线面角]
+textbook:
+  - 人教A版 必修第二册 8.6.2 直线与平面垂直、8.6.3 平面与平面垂直
+  - 人教A版 必修第二册 8.6.2 直线与平面所成的角
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2018_g1_li.tex（CC BY 4.0）
+
+question: '如图，四边形 $ABCD$ 为正方形，$E,F$ 分别为 $AD,BC$ 的中点，以 $DF$ 为折痕把 $\triangle DFC$ 折起，使点 $C$ 到达点 $P$ 的位置，且 $PF\perp BF$。'
+parts:
+  - label: (1)
+    ask: '证明：平面 $PEF\perp$ 平面 $ABFD$；'
+    result: '证毕'
+  - label: (2)
+    ask: '求 $DP$ 与平面 $ABFD$ 所成角的正弦值。'
+    result: '$\dfrac{\sqrt{3}}{4}$'
+
+figure:
+  view: {xlim: [-0.5, 3.0], ylim: [-0.4, 2.0]}
+  pts3: {A: [0, 0, 0], B: [2, 0, 0], F: [2, 1, 0], D: [0, 2, 0], E: [0, 1, 0], P: [1.5, 1, 0.866]}
+  label_off: {A: [-0.12, -0.12], B: [0.1, -0.12], F: [0.15, 0], D: [-0.15, 0.08], E: [-0.15, 0], P: [0, 0.14]}
+  elements:
+    - {type: edges, list: ['A-B', 'B-F', 'F-D', 'D-A', 'P-D', 'P-F'], lw: 2.5, color: gray}
+    - {type: edges, list: ['E-F:dashed', 'P-E:dashed'], lw: 2, color: gray}
+    - {type: right, vertex: F, a: B, b: P, size: 0.15, color: red}
+    - {type: poly3, pts: [P, E, F], color: orange, alpha: 0.25, at: 1}
+    - {type: seg, pts: [B, F], color: red, lw: 3.5, at: 1}
+    - {type: right, vertex: F, a: B, b: E, size: 0.15, color: green, at: 1}
+    - {type: point3, name: H, xyz: [1.5, 1, 0], at: 2}
+    - {type: edges, list: ['P-H:dashed'], lw: 2.5, color: purple, at: 2}
+    - {type: seg, pts: [P, D], color: blue, lw: 3.5, at: 2}
+    - {type: right, vertex: P, a: E, b: F, size: 0.15, color: green, at: 3}
+
+read:
+  - show: '翻折问题：折痕 $DF$ 两侧的长度、角度都不变：$PF=CF=1$，$PD=CD=2$'
+    say: 先读题，这是翻折问题。抓住一点：折的时候，折痕一边的三角形形状不变。所以 P F 等于原来的 C F，P D 等于原来的 C D。设正方形边长为二。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '面面垂直判定：一个平面经过另一个平面的一条垂线 ⟹ 两平面垂直'
+      say: 第一问。课本上面面垂直的判定定理：一个平面里有一条直线垂直于另一个平面，两个平面就垂直。
+      note: 必修第二册 8.6.3
+    - kind: 分步
+      show: '第1步：$E,F$ 是中点 ⟹ $EF\parallel AB$，$BF\perp EF$；又已知 $BF\perp PF$'
+      say: 第一步，E、F 是对边中点，E F 平行于 A B，所以 B F 垂直 E F。题目又给了 B F 垂直 P F。
+      figure: {stage: 1}
+    - show: '第2步：$EF\cap PF=F$ ⟹ $BF\perp$ 平面 $PEF$'
+      say: 第二步，B F 垂直于平面 P E F 里两条相交直线，所以 B F 垂直于平面 P E F。
+    - show: '第3步：$BF\subset$ 平面 $ABFD$ ⟹ 平面 $PEF\perp$ 平面 $ABFD$'
+      say: 第三步，B F 在平面 A B F D 里，由判定定理，两个平面垂直。
+      color: answer
+  (2):
+    - kind: 课本
+      show: '线面角：$\sin\theta=\dfrac{d}{l}$（$d$ 为点到平面的距离，$l$ 为斜线段长）'
+      say: 第二问。课本上，斜线和平面所成的角，正弦等于斜线上一点到平面的距离，除以斜线段的长度。
+      note: 必修第二册 8.6.2
+    - kind: 分步
+      show: '第1步：作 $PH\perp EF$ 于 $H$；由 (1) 面面垂直 ⟹ $PH\perp$ 平面 $ABFD$'
+      say: 第一步，在平面 P E F 里作 P H 垂直于交线 E F。由第一问两个平面垂直，P H 就垂直于底面，P H 就是距离。
+      figure: {stage: 2}
+    - show: '第2步：$DE\parallel BF$ ⟹ $DE\perp$ 平面 $PEF$ ⟹ $DE\perp PE$，$PE=\sqrt{PD^2-DE^2}=\sqrt{3}$'
+      say: 第二步，D E 平行 B F，所以 D E 也垂直平面 P E F，D E 垂直 P E。直角三角形里，P E 等于根号下四减一，等于根号三。
+    - show: '第3步：$PE^2+PF^2=3+1=4=EF^2$ ⟹ $PE\perp PF$'
+      say: 第三步，三角形 P E F 三边是根号三、一、二，满足勾股定理，P 处是直角。
+      figure: {stage: 3}
+    - show: '第4步：$PH=\dfrac{PE\cdot PF}{EF}=\dfrac{\sqrt{3}\times 1}{2}=\dfrac{\sqrt{3}}{2}$'
+      say: 第四步，直角三角形斜边上的高，等于两直角边相乘除以斜边，P H 等于二分之根号三。
+    - show: '第5步：$\sin\theta=\dfrac{PH}{DP}=\dfrac{\sqrt{3}/2}{2}=\dfrac{\sqrt{3}}{4}$'
+      say: 第五步，线面角的正弦等于 P H 除以 D P，等于四分之根号三。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '翻折后变的是位置，不变的是折痕一侧的边长和角；$PF\perp BF$ 是新条件'
+    say: 易错点。第一，翻折以后，折痕同一侧的长度和角度不变，但两侧点之间的关系会变。
+  - show: '面面垂直 ⟹ 在一个面内作交线的垂线，它就垂直另一个面'
+    say: 第二，有了面面垂直，作交线的垂线，就能得到面的垂线，这是求距离的常用办法。
+  - kind: 总结
+    show: '线面角 = 先找垂线（距离），再用 $\sin\theta=\dfrac{d}{l}$'
+    say: 一句话总结：求线面角，先找出点到平面的垂线段，再用距离除以斜线长得到正弦。
+    color: answer

@@ -1,0 +1,69 @@
+id: 2016-g1li-17
+year: 2016
+paper: 2016 全国 I 卷理
+number: 17
+score: 12
+difficulty: 2
+knowledge: [解三角形-正弦定理, 两角和的正弦, 解三角形-余弦定理, 三角形面积]
+textbook:
+  - 人教A版 必修第二册 6.4.3 正弦定理、余弦定理
+  - 人教A版 必修第一册 5.5.1 两角和与差的正弦公式
+source: gaokao-math-latex 2016/2016_数学真题_全国1理_试题.md（CC BY 4.0）
+
+question: '$\triangle ABC$ 的内角 $A,B,C$ 的对边分别为 $a,b,c$，已知 $2\cos C(a\cos B+b\cos A)=c$。'
+parts:
+  - label: (1)
+    ask: '求 $C$；'
+    result: '$C=\dfrac{\pi}{3}$'
+  - label: (2)
+    ask: '若 $c=\sqrt{7}$，$\triangle ABC$ 的面积为 $\dfrac{3\sqrt{3}}{2}$，求 $\triangle ABC$ 的周长。'
+    result: '$5+\sqrt{7}$'
+
+read:
+  - show: '等式两边都是"一次"的边：$a,b,c$ ⟹ 用正弦定理把边全部换成正弦'
+    say: 先读题。等式里 a、b、c 都是一次的，可以用正弦定理把边全部换成角的正弦。
+    color: accent
+
+steps:
+  (1):
+    - kind: 课本
+      show: '正弦定理：$a=2R\sin A$，$b=2R\sin B$，$c=2R\sin C$'
+      say: 第一问。用课本上的正弦定理，把边换成二 R 乘正弦。
+      note: 必修第二册 6.4.3
+    - kind: 分步
+      show: '第1步：$2\cos C(\sin A\cos B+\sin B\cos A)=\sin C$'
+      say: 第一步，边化角，二 R 两边约掉。
+    - kind: 课本
+      show: '两角和的正弦：$\sin A\cos B+\cos A\sin B=\sin(A+B)$'
+      say: 括号里正好是课本上两角和的正弦公式。
+      note: 必修第一册 5.5.1
+    - kind: 分步
+      show: '第2步：$\sin(A+B)=\sin(\pi-C)=\sin C$ ⟹ $2\cos C\sin C=\sin C$'
+      say: 第二步，A 加 B 等于派减 C，sin A 加 B 就等于 sin C。
+    - show: '第3步：$\sin C>0$ ⟹ $\cos C=\dfrac{1}{2}$，$C=\dfrac{\pi}{3}$'
+      say: 第三步，sin C 大于零可以约掉，cos C 等于二分之一，C 等于三分之派。
+      color: answer
+  (2):
+    - kind: 课本
+      show: '面积 $S=\dfrac{1}{2}ab\sin C$；余弦定理 $c^2=a^2+b^2-2ab\cos C$'
+      say: 第二问。已知角 C，用含 sin C 的面积公式和含 cos C 的余弦定理。
+      note: 必修第二册 6.4.3
+    - kind: 分步
+      show: '第1步：$\dfrac{1}{2}ab\cdot\dfrac{\sqrt{3}}{2}=\dfrac{3\sqrt{3}}{2}$ ⟹ $ab=6$'
+      say: 第一步，代入面积公式，a b 等于六。
+    - show: '第2步：$7=a^2+b^2-ab=(a+b)^2-3ab=(a+b)^2-18$ ⟹ $a+b=5$'
+      say: 第二步，余弦定理，a 方加 b 方写成 a 加 b 的平方减二 a b，整理得 a 加 b 的平方减三 a b，解出 a 加 b 等于五。
+    - show: '周长 $=5+\sqrt{7}$'
+      say: 所以周长是五加根号七。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '约掉 $\sin C$ 前要说明 $\sin C\neq 0$'
+    say: 易错点。第一，两边约掉 sin C 之前，要说明它不等于零。
+  - show: '求周长只要 $a+b$，用 $(a+b)^2=a^2+b^2+2ab$ 整体求'
+    say: 第二，求周长只要 a 加 b，不必分别求出 a 和 b。
+  - kind: 总结
+    show: '$a\cos B+b\cos A=c$ 是常用结论（射影定理），边化角后就是 $\sin(A+B)=\sin C$'
+    say: 一句话总结：a cos B 加 b cos A 等于 c，边化角以后就是 sin A 加 B 等于 sin C，遇到要马上认出来。
+    color: answer

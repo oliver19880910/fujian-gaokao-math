@@ -1,0 +1,95 @@
+id: 2022-xgk1-21
+year: 2022
+paper: 2022 新高考 I 卷
+number: 21
+score: 12
+difficulty: 4
+knowledge: [双曲线-标准方程, 直线与双曲线-韦达定理, 两直线夹角, 三角形面积公式]
+textbook:
+  - 人教A版 选择性必修第一册 3.2 双曲线
+  - 人教A版 选择性必修第一册 2.1 直线的斜率
+  - 人教A版 必修第二册 6.4.3 三角形面积公式 $S=\dfrac{1}{2}ab\sin C$
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2022_xgk1.tex（CC BY 4.0）
+
+question: '已知点 $A(2,1)$ 在双曲线 $C:\dfrac{x^2}{a^2}-\dfrac{y^2}{a^2-1}=1\ (a>1)$ 上，直线 $l$ 交 $C$ 于 $P,Q$ 两点，直线 $AP,AQ$ 的斜率之和为 $0$。'
+parts:
+  - label: (1)
+    ask: '求 $l$ 的斜率；'
+    result: '$-1$'
+  - label: (2)
+    ask: '若 $\tan\angle PAQ=2\sqrt{2}$，求 $\triangle PAQ$ 的面积。'
+    result: '$\dfrac{16\sqrt{2}}{9}$'
+
+figure:
+  view: {xlim: [-3.2, 6.4], ylim: [-4.4, 3.2]}
+  elements:
+    - {type: axes}
+    - {type: param, x: 'sqrt(2)*(exp(t)+exp(-t))/2', y: '(exp(t)-exp(-t))/2', t: [-2.15, 1.6], color: blue, at: 1}
+    - {type: param, x: '-sqrt(2)*(exp(t)+exp(-t))/2', y: '(exp(t)-exp(-t))/2', t: [-1.2, 1.2], color: blue, at: 1}
+    - {type: text, xy: [2.6, 2.7], s: '$\dfrac{x^2}{2}-y^2=1$', color: blue, size: 20, at: 1}
+    - {type: point, xy: [2, 1], label: '$A(2,1)$', off: [0.2, 0.35], color: red}
+    - {type: line, through: [[1.448, 0.219], [5.219, -3.552]], color: purple, lw: 2.5, at: 2}
+    - {type: seg, pts: [[2, 1], [1.448, 0.219]], color: orange, lw: 3, at: 2}
+    - {type: seg, pts: [[2, 1], [5.219, -3.552]], color: green, lw: 3, at: 2}
+    - {type: point, xy: [1.448, 0.219], label: '$P$', off: [-0.6, -0.1], color: ink, at: 2}
+    - {type: point, xy: [5.219, -3.552], label: '$Q$', off: [0.2, 0.1], color: ink, at: 2}
+    - {type: text, xy: [3.7, -0.9], s: '$l$ 斜率 $-1$', color: purple, size: 18, at: 2}
+    - {type: poly, pts: [[2, 1], [1.448, 0.219], [5.219, -3.552]], color: orange, alpha: 0.2, at: 3}
+
+read:
+  - show: '点在曲线上 ⟹ 坐标代入方程，先求出 $a$'
+    say: 先读题。点 A 在双曲线上，第一件事就是把坐标代进去，求出 a，把曲线定下来。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 分步
+      show: '第1步：$\dfrac{4}{a^2}-\dfrac{1}{a^2-1}=1$ ⟹ $(a^2-2)^2=0$ ⟹ $a^2=2$，$C:\dfrac{x^2}{2}-y^2=1$'
+      say: 第一问。第一步，代入 A，去分母整理，得 a 方减二的平方等于零，a 方等于二。双曲线是二分之 x 方减 y 方等于一。
+      figure: {stage: 1}
+    - kind: 课本
+      show: '直线与曲线联立：设直线 → 代入消元 → 韦达定理 $x_1+x_2$、$x_1x_2$'
+      say: 接下来用课本上直线和圆锥曲线的通法：设直线，代入，消元，用韦达定理。
+      note: 选择性必修第一册 3.2
+    - kind: 分步
+      show: '第2步：设 $l:y=kx+m$，代入 $x^2-2y^2=2$：$(1-2k^2)x^2-4kmx-2m^2-2=0$'
+      say: 第二步，设直线 y 等于 k x 加 m，代入双曲线，整理成关于 x 的一元二次方程。
+    - show: '第3步：$x_1+x_2=\dfrac{4km}{1-2k^2}$，$x_1x_2=\dfrac{-2m^2-2}{1-2k^2}$'
+      say: 第三步，写出韦达定理。
+    - show: '第4步：$k_{AP}+k_{AQ}=0$ ⟹ $(kx_1+m-1)(x_2-2)+(kx_2+m-1)(x_1-2)=0$'
+      say: 第四步，两条斜率之和为零，通分后分子等于零，再把 y 换成 k x 加 m。
+    - show: '第5步：展开代入韦达定理，化简得 $2k^2+k+km+m-1=0$，即 $(k+1)(2k-1+m)=0$'
+      say: 第五步，展开，代入韦达定理，两边乘一减二 k 方，整理后可以因式分解，得 k 加一乘二 k 减一加 m 等于零。
+    - show: '第6步：若 $m=1-2k$，则 $l:y=k(x-2)+1$ 过点 $A$，不合题意；所以 $k=-1$'
+      say: 第六步，如果 m 等于一减二 k，直线就经过 A 点本身，A P 的斜率没有意义，舍去。所以 k 等于负一。
+      color: answer
+  (2):
+    - kind: 分步
+      show: '第1步：设 $k_{AP}=t$，$k_{AQ}=-t$，$\tan\angle PAQ=\left|\dfrac{2t}{1-t^2}\right|=2\sqrt{2}$ ⟹ 取 $t=\sqrt{2}$'
+      say: 第二问。第一步，两条斜率互为相反数，设成 t 和负 t。用夹角公式列方程，解出 t 可以取根号二，另一个解只是 P、Q 交换，三角形一样。
+      figure: {stage: 2}
+    - kind: 课本
+      show: '已知一个交点求另一个：韦达定理 $x_A\cdot x_P=\dfrac{c}{a}$'
+      say: 直线 A P 和双曲线的两个交点，一个是已知的 A，另一个是 P。课本上的韦达定理，两根之积，已知一个根就能求另一个根，不用解方程。
+    - kind: 分步
+      show: '第2步：$AP:y=\sqrt{2}x+1-2\sqrt{2}$，代入得 $3x^2+\cdots=0$，$2x_P=\dfrac{2s^2+2}{3}$（$s=1-2\sqrt{2}$）⟹ $x_P=\dfrac{10-4\sqrt{2}}{3}$'
+      say: 第二步，直线 A P 的截距记作 s。代入双曲线，用两根之积，二乘 x P 等于常数项除以二次项系数，解出 x P。
+    - show: '第3步：$|AP|=|x_P-2|\sqrt{1+2}=\dfrac{4\sqrt{3}(\sqrt{2}-1)}{3}$；同理 $|AQ|=\dfrac{4\sqrt{3}(\sqrt{2}+1)}{3}$'
+      say: 第三步，用弦长公式，横坐标差乘根号下一加斜率平方。A Q 同理，只是根号二前面的符号相反。
+    - show: '第4步：$|AP|\cdot|AQ|=\dfrac{48(\sqrt{2}-1)(\sqrt{2}+1)}{9}=\dfrac{16}{3}$；$\tan=2\sqrt{2}$ ⟹ $\sin\angle PAQ=\dfrac{2\sqrt{2}}{3}$'
+      say: 第四步，两长度相乘，正好是平方差，得三分之十六。正切二根号二，画一个对边二根号二、邻边一、斜边三的直角三角形，正弦是三分之二根号二。
+      figure: {stage: 3}
+    - show: '第5步：$S=\dfrac{1}{2}\times\dfrac{16}{3}\times\dfrac{2\sqrt{2}}{3}=\dfrac{16\sqrt{2}}{9}$'
+      say: 第五步，用二分之一乘两边乘夹角正弦，面积等于九分之十六根号二。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '因式分解后两种情况都要检验：$m=1-2k$ 使直线过 $A$，要舍去'
+    say: 易错点。第一，因式分解得到两种情况，要逐个检验，直线过 A 点的那种要舍去。
+  - show: '已知一个交点，用"两根之积"求另一个，比解方程快得多'
+    say: 第二，直线和曲线的一个交点已知时，用两根之积求另一个交点，比解方程快很多。
+  - kind: 总结
+    show: '斜率和为 $0$ 的问题：设直线、联立、韦达，把条件化成 $k$、$m$ 的方程并因式分解'
+    say: 一句话总结：两条斜率之和为零，设直线联立，用韦达定理把条件化成 k 和 m 的方程，因式分解求解。
+    color: answer

@@ -1,0 +1,89 @@
+id: 2014-fjli-19
+year: 2014
+paper: 2014 福建卷理
+number: 19
+score: 13
+difficulty: 4
+knowledge: [双曲线-渐近线, 离心率, 直线与双曲线相切, 判别式, 三角形面积]
+textbook:
+  - 人教A版 选择性必修第一册 3.2 双曲线（渐近线、离心率）
+source: gaokao-math-latex 2012/2014_数学真题_福建理_试题.md（CC BY 4.0，原仓库误放在 2012 目录）；gaokaomath 2014福建理.pdf
+
+question: '已知双曲线 $E:\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\ (a>0,b>0)$ 的两条渐近线分别为 $l_1:y=2x$，$l_2:y=-2x$。'
+parts:
+  - label: (1)
+    ask: '求双曲线 $E$ 的离心率；'
+    result: '$\sqrt{5}$'
+  - label: (2)
+    ask: '如图，$O$ 为坐标原点，动直线 $l$ 分别交直线 $l_1,l_2$ 于 $A,B$ 两点（$A,B$ 分别在第一、四象限），且 $\triangle OAB$ 的面积为 $8$，试探究：是否存在总与直线 $l$ 有且只有一个公共点的双曲线 $E$？若存在，求出双曲线 $E$ 的方程；若不存在，说明理由。'
+    result: '存在，$\dfrac{x^2}{4}-\dfrac{y^2}{16}=1$'
+
+figure:
+  view: {xlim: [-1.0, 5.0], ylim: [-4.6, 7.0], aspect: auto}
+  elements:
+    - {type: axes}
+    - {type: func, expr: '2*x', range: [-0.5, 3.5], color: gray, lw: 2}
+    - {type: func, expr: '-2*x', range: [-0.5, 2.3], color: gray, lw: 2}
+    - {type: text, xy: [0.9, 6.3], s: '$l_1:y=2x$', color: gray, size: 16}
+    - {type: text, xy: [3.3, -4.2], s: '$l_2:y=-2x$', color: gray, size: 16}
+    - {type: param, x: '(exp(t)+exp(-t))', y: '2*(exp(t)-exp(-t))', t: [-1.4, 1.4], color: blue, at: 1}
+    - {type: text, xy: [3.4, 2.0], s: '$\dfrac{x^2}{4}-\dfrac{y^2}{16}=1$', color: blue, size: 16, at: 1}
+    - {type: poly, pts: [[0, 0], [3.055, 6.11], [1.309, -2.619]], color: green, alpha: 0.18, at: 2}
+    - {type: line, through: [[1.309, -2.619], [3.055, 6.11]], color: orange, lw: 2.5, at: 2}
+    - {type: point, xy: [3.055, 6.11], label: '$A$', off: [0.15, -0.2], color: ink, at: 2}
+    - {type: point, xy: [1.309, -2.619], label: '$B$', off: [-0.4, -0.2], color: ink, at: 2}
+    - {type: point, xy: [2.182, 1.746], label: '切点', off: [-0.9, 0.2], color: red, size: 15, at: 2}
+    - {type: point, xy: [1.833, 0], label: '$C(t,0)$', off: [-0.95, -0.55], color: orange, size: 15, at: 2}
+
+read:
+  - show: '渐近线 $y=\pm\dfrac{b}{a}x$ ⟹ $\dfrac{b}{a}=2$'
+    say: 先读题。双曲线的渐近线是 y 等于正负 a 分之 b 乘 x，这里斜率是二，所以 a 分之 b 等于二。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '$e=\dfrac{c}{a}=\sqrt{1+\dfrac{b^2}{a^2}}$'
+      say: 第一问。用课本上的离心率，c 方等于 a 方加 b 方，所以 e 等于根号下一加 a 分之 b 的平方。
+      note: 选择性必修第一册 3.2.2
+    - kind: 分步
+      show: '$e=\sqrt{1+4}=\sqrt{5}$'
+      say: 代入，等于根号五。
+      color: answer
+  (2):
+    - kind: 读题
+      show: '$b=2a$，设 $E:4x^2-y^2=4a^2$；设 $l:x=my+t$，它与 $x$ 轴交于 $C(t,0)$'
+      say: 第二问。b 等于二 a，双曲线写成四 x 方减 y 方等于四 a 方，只剩一个未知数。直线设成 x 等于 m y 加 t，和 x 轴交于 t、零。
+      color: accent
+      figure: {stage: 1}
+    - kind: 分步
+      show: '第1步：与 $y=2x$ 联立：$y_A=\dfrac{2t}{1-2m}$；与 $y=-2x$ 联立：$y_B=\dfrac{-2t}{1+2m}$（$-\dfrac{1}{2}<m<\dfrac{1}{2}$，$t>0$）'
+      say: 第一步，和两条渐近线分别联立，求出 A、B 的纵坐标。A 在第一象限、B 在第四象限，要求 m 在负二分之一到二分之一之间，t 大于零。
+      figure: {stage: 2}
+    - show: '第2步：$S=\dfrac{1}{2}t\,(y_A-y_B)=\dfrac{2t^2}{1-4m^2}=8$ ⟹ $t^2=4(1-4m^2)$'
+      say: 第二步，三角形 O A B 被 x 轴分成两块，面积等于二分之一乘 O C 乘纵坐标之差。化简等于八，得到 t 方等于四倍的一减四 m 方。
+    - kind: 课本
+      show: '直线与双曲线只有一个公共点（不平行渐近线时）⟺ 联立后判别式 $\Delta=0$'
+      say: 课本上，直线和双曲线只有一个公共点，在直线不平行渐近线的情况下，就是联立后判别式等于零。
+      note: 选择性必修第一册 3.2
+    - kind: 分步
+      show: '第3步：代入 $E$：$(4m^2-1)y^2+8mty+4(t^2-a^2)=0$，$4m^2-1\neq 0$'
+      say: 第三步，把直线代入双曲线，得到 y 的二次方程，二次项系数不为零。
+    - show: '第4步：$\Delta=0$ ⟹ $t^2=a^2(1-4m^2)$'
+      say: 第四步，判别式等于零，化简得 t 方等于 a 方乘一减四 m 方。
+    - show: '第5步：与 $t^2=4(1-4m^2)$ 对比，对所有 $m$ 成立 ⟹ $a^2=4$'
+      say: 第五步，和面积条件得到的式子对比，要对所有直线都成立，a 方必须等于四。
+    - show: '存在，$E:\dfrac{x^2}{4}-\dfrac{y^2}{16}=1$'
+      say: 所以存在这样的双曲线，方程是四分之 x 方减十六分之 y 方等于一。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '设 $x=my+t$ 可以包含竖直的直线（$m=0$），不用单独讨论'
+    say: 易错点。第一，直线设成 x 等于 m y 加 t，竖直的直线也包含在内，不用另外讨论。
+  - show: '"只有一个公共点"用 $\Delta=0$ 前，要说明二次项系数不为 $0$'
+    say: 第二，用判别式之前，要说明二次项系数不为零，否则直线平行渐近线，也只有一个公共点。
+  - kind: 总结
+    show: '"总与 $l$ 相切"⟹ 两个条件得到的关系式对所有参数恒等，比较系数'
+    say: 一句话总结：要求总是成立，就把两个条件得到的关系式对比，让它对所有参数都成立。
+    color: answer

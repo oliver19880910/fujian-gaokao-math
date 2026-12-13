@@ -1,0 +1,76 @@
+id: 2014-fjli-16
+year: 2014
+paper: 2014 福建卷理
+number: 16
+score: 13
+difficulty: 2
+knowledge: [二倍角公式, 辅助角公式, 正弦型函数的周期与单调性]
+textbook:
+  - 人教A版 必修第一册 5.5 三角恒等变换
+  - 人教A版 必修第一册 5.6 函数 y=Asin(ωx+φ)
+source: gaokao-math-latex 2012/2014_数学真题_福建理_试题.md（CC BY 4.0，原仓库误放在 2012 目录）；gaokaomath 2014福建理.pdf
+
+question: '已知函数 $f(x)=\cos x(\sin x+\cos x)-\dfrac{1}{2}$。'
+parts:
+  - label: (1)
+    ask: '若 $0<\alpha<\dfrac{\pi}{2}$，且 $\sin\alpha=\dfrac{\sqrt{2}}{2}$，求 $f(\alpha)$ 的值；'
+    result: '$\dfrac{1}{2}$'
+  - label: (2)
+    ask: '求函数 $f(x)$ 的最小正周期及单调递增区间。'
+    result: '$T=\pi$；$\left[k\pi-\dfrac{3\pi}{8},\ k\pi+\dfrac{\pi}{8}\right]$'
+
+figure:
+  view: {xlim: [-1.4, 3.4], ylim: [-1.05, 1.0], aspect: auto}
+  elements:
+    - {type: axes}
+    - {type: func, expr: 'sqrt(2)/2*sin(2*x+pi/4)', range: [-1.4, 3.4], color: blue}
+    - {type: text, xy: [1.3, 0.82], s: '$f(x)=\dfrac{\sqrt{2}}{2}\sin\left(2x+\dfrac{\pi}{4}\right)$', color: blue, size: 16}
+    - {type: poly, pts: [[-1.1781, -0.05], [0.3927, -0.05], [0.3927, 0.05], [-1.1781, 0.05]], color: red, alpha: 0.5, at: 1}
+    - {type: poly, pts: [[1.9635, -0.05], [3.5343, -0.05], [3.5343, 0.05], [1.9635, 0.05]], color: red, alpha: 0.5, at: 1}
+    - {type: text, xy: [-0.9, -1.0], s: '红色：递增区间，每隔 $\pi$ 重复一次', color: red, size: 15, at: 1}
+
+read:
+  - show: '先把 $f(x)$ 化成"一个正弦"的形式 $A\sin(\omega x+\varphi)$，再研究性质'
+    say: 先读题。f x 是乘积加常数的形式，第一步要把它化简成一个正弦，周期和单调性就都好求了。
+
+steps:
+  (1):
+    - kind: 分步
+      show: '第1步：$0<\alpha<\dfrac{\pi}{2}$，$\sin\alpha=\dfrac{\sqrt{2}}{2}$ ⟹ $\alpha=\dfrac{\pi}{4}$，$\cos\alpha=\dfrac{\sqrt{2}}{2}$'
+      say: 第一问。第一步，alpha 是锐角，正弦是二分之根号二，所以 alpha 等于四分之派，余弦也是二分之根号二。
+    - show: '第2步：$f(\alpha)=\dfrac{\sqrt{2}}{2}\left(\dfrac{\sqrt{2}}{2}+\dfrac{\sqrt{2}}{2}\right)-\dfrac{1}{2}=1-\dfrac{1}{2}=\dfrac{1}{2}$'
+      say: 第二步，直接代入，二分之根号二乘根号二等于一，减二分之一，得二分之一。
+      color: answer
+  (2):
+    - kind: 课本
+      show: '$\sin x\cos x=\dfrac{1}{2}\sin 2x$，$\cos^2x=\dfrac{1+\cos 2x}{2}$'
+      say: 第二问。先用课本上的二倍角公式降次：正弦乘余弦等于二分之一 sin 二 x；余弦平方等于二分之一加 cos 二 x。
+      note: 必修第一册 5.5.1
+    - kind: 分步
+      show: '第1步：$f(x)=\dfrac{1}{2}\sin 2x+\dfrac{1+\cos 2x}{2}-\dfrac{1}{2}=\dfrac{1}{2}\sin 2x+\dfrac{1}{2}\cos 2x$'
+      say: 第一步，展开再降次，二分之一正好抵消，剩下二分之一 sin 二 x 加二分之一 cos 二 x。
+    - kind: 课本
+      show: '辅助角公式：$a\sin x+b\cos x=\sqrt{a^2+b^2}\sin(x+\varphi)$'
+      say: 再用辅助角公式合成。
+      note: 必修第一册 5.5.2
+    - kind: 分步
+      show: '第2步：$f(x)=\dfrac{\sqrt{2}}{2}\sin\left(2x+\dfrac{\pi}{4}\right)$，$T=\dfrac{2\pi}{2}=\pi$'
+      say: 第二步，振幅是二分之根号二，角是二 x 加四分之派。周期等于二派除以二，等于派。
+      figure: {stage: 0}
+    - show: '第3步：$-\dfrac{\pi}{2}+2k\pi\leq 2x+\dfrac{\pi}{4}\leq\dfrac{\pi}{2}+2k\pi$ ⟹ $k\pi-\dfrac{3\pi}{8}\leq x\leq k\pi+\dfrac{\pi}{8}$'
+      say: 第三步，把二 x 加四分之派整体放进正弦的递增区间，负二分之派加二 k 派到二分之派加二 k 派，解出 x。
+      figure: {stage: 1}
+    - show: '递增区间：$\left[k\pi-\dfrac{3\pi}{8},\ k\pi+\dfrac{\pi}{8}\right]\ (k\in\mathbb{Z})$'
+      say: 所以递增区间是 k 派减八分之三派，到 k 派加八分之派，k 取整数。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '解不等式时两边同除以 $2$，$2k\pi$ 也要变成 $k\pi$'
+    say: 易错点。第一，解不等式除以二时，二 k 派也要除，变成 k 派。
+  - show: '区间后面别漏写 $k\in\mathbb{Z}$'
+    say: 第二，答案后面要写 k 属于整数。
+  - kind: 总结
+    show: '三角函数大题：先"降次 + 合一"化成 $A\sin(\omega x+\varphi)$，再整体代换'
+    say: 一句话总结：三角函数大题，先降次、再合一，化成一个正弦，然后把括号里当成整体去套正弦的性质。
+    color: answer

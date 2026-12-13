@@ -1,0 +1,97 @@
+id: 2022-xgk1-22
+year: 2022
+paper: 2022 新高考 I 卷
+number: 22
+score: 12
+difficulty: 5
+knowledge: [导数-最值, 导数-构造函数证唯一性, 函数零点存在定理, 数列-等差中项]
+textbook:
+  - 人教A版 选择性必修第二册 5.3 导数在研究函数中的应用
+  - 人教A版 必修第一册 4.5.1 函数的零点与方程的解（零点存在定理）
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2022_xgk1.tex（CC BY 4.0）
+
+question: '已知函数 $f(x)=\mathrm{e}^x-ax$ 和 $g(x)=ax-\ln x$ 有相同的最小值。'
+parts:
+  - label: (1)
+    ask: '求 $a$；'
+    result: '$a=1$'
+  - label: (2)
+    ask: '证明：存在直线 $y=b$，其与两条曲线 $y=f(x)$ 和 $y=g(x)$ 共有三个不同的交点，并且从左到右的三个交点的横坐标成等差数列。'
+    result: '证毕'
+
+figure:
+  view: {xlim: [-1.6, 2.6], ylim: [0, 3.2], aspect: auto}
+  elements:
+    - {type: axes}
+    - {type: func, expr: 'exp(x) - x', range: [-1.6, 1.4], color: blue}
+    - {type: func, expr: 'x - ln(x)', range: [0.05, 2.6], color: orange}
+    - {type: text, xy: [-1.5, 2.9], s: '$f(x)=\mathrm{e}^x-x$', color: blue, size: 18}
+    - {type: text, xy: [1.25, 2.9], s: '$g(x)=x-\ln x$', color: orange, size: 18}
+    - {type: point, xy: [0, 1], label: '$f$ 最低 $(0,1)$', off: [-0.95, -0.25], color: blue, size: 16, at: 1}
+    - {type: point, xy: [1, 1], label: '$g$ 最低 $(1,1)$', off: [0.1, -0.25], color: orange, size: 16, at: 1}
+    - {type: line, through: [[-1.5, 1.167], [2.5, 1.167]], color: red, dashed: true, lw: 2, at: 2}
+    - {type: point, xy: [-0.64, 1.167], label: '$x_1$', off: [-0.1, 0.25], color: red, at: 2}
+    - {type: point, xy: [0.527, 1.167], label: '$x_2$', off: [-0.1, 0.25], color: red, at: 2}
+    - {type: point, xy: [1.695, 1.167], label: '$x_3$', off: [-0.1, 0.25], color: red, at: 2}
+
+read:
+  - show: '"相同的最小值"：分别求出两个函数的最小值，令它们相等'
+    say: 先读题。两个函数有相同的最小值，那就分别求出最小值，让它们相等。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '求最小值：求导 → 找 $f^{\prime}(x)=0$ 的点 → 左减右增处是最小值'
+      say: 第一问，用课本上导数求最值的方法：求导，找导数为零的点，左边减右边增，就是最小值。
+      note: 选择性必修第二册 5.3.2
+    - kind: 分步
+      show: '第1步：$f^{\prime}(x)=\mathrm{e}^x-a$，要有最小值需 $a>0$，最小值 $f(\ln a)=a-a\ln a$'
+      say: 第一步，f 的导数是 e 的 x 次方减 a。a 小于等于零时函数一直递增，没有最小值，所以 a 大于零。导数为零在 x 等于 ln a，最小值是 a 减 a ln a。
+    - show: '第2步：$g^{\prime}(x)=a-\dfrac{1}{x}$，最小值 $g\left(\dfrac{1}{a}\right)=1-\ln\dfrac{1}{a}=1+\ln a$'
+      say: 第二步，g 的导数是 a 减 x 分之一，在 x 等于 a 分之一处取最小值，等于一加 ln a。
+    - show: '第3步：$a-a\ln a=1+\ln a$，观察 $a=1$ 时两边都是 $1$'
+      say: 第三步，令两者相等。试一下 a 等于一，左边一，右边一，正好相等。
+    - show: '第4步：$h(a)=a-a\ln a-1-\ln a$，$h^{\prime}(a)=-\left(\ln a+\dfrac{1}{a}\right)<0$，$h$ 递减，只有一个零点'
+      say: 第四步，还要说明只有这一个解。设 h a 等于左边减右边，求导得负的 ln a 加 a 分之一。ln a 加 a 分之一的最小值是一，大于零，所以 h 一直递减，最多一个零点。
+    - show: '所以 $a=1$'
+      say: 所以 a 等于一。
+      color: answer
+      figure: {stage: 1}
+  (2):
+    - kind: 读题
+      show: '第(2)问是压轴：先抓住一个关键发现 $g(x)=f(\ln x)$'
+      say: 第二问是全卷最难的一问。基础薄弱的同学，先把第一问拿满分。想挑战的同学，先抓住一个关键发现。
+      color: accent
+    - kind: 分步
+      show: '第1步：$a=1$ 时，$g(\mathrm{e}^u)=\mathrm{e}^u-u=f(u)$，即 $g(x)=f(\ln x)$'
+      say: 第一步，把 x 换成 e 的 u 次方代进 g，得到 e 的 u 次方减 u，正好就是 f u。所以 g 的交点横坐标，就是 f 的交点横坐标取 e 的次方。
+    - show: '第2步：取 $b>1$，$f(x)=b$ 有两根 $u_1<0<u_2$，$g(x)=b$ 两根为 $\mathrm{e}^{u_1}$、$\mathrm{e}^{u_2}$'
+      say: 第二步，b 大于一时，f x 等于 b 有两个根，一负一正。g x 等于 b 的两个根，就是它们的 e 次方。
+      figure: {stage: 2}
+    - show: '第3步：四个横坐标要只剩三个，唯一可能重合的是 $u_2=\mathrm{e}^{u_1}$'
+      say: 第三步，一共四个横坐标，要变成三个交点，必须有两个重合。u 一是负的，不会和别的重合；e 的 u 一次方小于一，e 的 u 二次方大于一，也不相等。只能是 u 二等于 e 的 u 一次方。
+    - show: '第4步：$f(u_1)=f(u_2)$：$\mathrm{e}^{u_1}-u_1=\mathrm{e}^{u_2}-u_2$，代入 $\mathrm{e}^{u_1}=u_2$ ⟹ $u_1+\mathrm{e}^{u_2}=2u_2$'
+      say: 第四步，u 一和 u 二的函数值相等，把 e 的 u 一次方换成 u 二，整理得 u 一加 e 的 u 二次方等于二倍的 u 二。这正好就是三个横坐标成等差数列！
+      color: accent
+    - kind: 课本
+      show: '零点存在定理：连续函数在区间两端异号，区间内必有零点'
+      say: 最后还要说明这样的 b 确实存在。用课本上的零点存在定理：连续函数在两个端点的值一正一负，中间一定有零点。
+      note: 必修第一册 4.5.1
+    - kind: 分步
+      show: '第5步：令 $\psi(t)=\mathrm{e}^{\mathrm{e}^t}-2\mathrm{e}^t+t$，$\psi(0)=\mathrm{e}-2>0$，$\psi(-1)\approx -0.29<0$，存在零点 $t_0$'
+      say: 第五步，要找 u 一等于 t，使 e 的 t 次方也是根，化成 普赛 t 等于零。算出 普赛 零大于零，普赛 负一小于零，所以中间存在零点。
+    - show: '取 $b=\mathrm{e}^{t_0}-t_0$，三个交点横坐标成等差数列，证毕'
+      say: 取 b 等于 e 的 t 零次方减 t 零，直线 y 等于 b 和两条曲线有三个交点，横坐标成等差数列，证明完毕。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '求参数时"观察出一个解"还不够，要用单调性证明只有这一个'
+    say: 易错点。第一，观察出 a 等于一以后，还要证明只有这一个解，不然会扣分。
+  - show: '存在性证明不用求出 $t_0$ 的值，零点存在定理就够了'
+    say: 第二，存在性的证明，不需要算出具体的值，用零点存在定理说明有就行。
+  - kind: 总结
+    show: '两个函数"长得像"时，找它们之间的换元关系，比如 $g(x)=f(\ln x)$'
+    say: 一句话总结：两个函数长得很像时，找它们之间的换元关系，问题往往一下就简化了。
+    color: answer

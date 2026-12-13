@@ -1,0 +1,89 @@
+id: 2017-g1li-18
+year: 2017
+paper: 2017 全国 I 卷理
+number: 18
+score: 12
+difficulty: 3
+knowledge: [立体几何-面面垂直判定, 空间向量-法向量, 二面角-判断锐钝]
+textbook:
+  - 人教A版 必修第二册 8.6.3 平面与平面垂直
+  - 人教A版 选择性必修第一册 1.4.2 用空间向量研究距离、夹角问题
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2017_g1_li.tex（CC BY 4.0）
+
+question: '如图，在四棱锥 $P$-$ABCD$ 中，$AB\parallel CD$，且 $\angle BAP=\angle CDP=90^\circ$。'
+parts:
+  - label: (1)
+    ask: '证明：平面 $PAB\perp$ 平面 $PAD$；'
+    result: '证毕'
+  - label: (2)
+    ask: '若 $PA=PD=AB=DC$，$\angle APD=90^\circ$，求二面角 $A$-$PB$-$C$ 的余弦值。'
+    result: '$-\dfrac{\sqrt{3}}{3}$'
+
+figure:
+  view: {xlim: [-2.2, 2.6], ylim: [-0.6, 2.4]}
+  pts3: {A: [1.414, 0, 0], D: [-1.414, 0, 0], B: [1.414, 2, 0], C: [-1.414, 2, 0], P: [0, 0, 1.414]}
+  label_off: {A: [0.12, -0.15], D: [-0.15, -0.15], B: [0.15, 0], C: [-0.15, 0.08], P: [0, 0.15]}
+  elements:
+    - {type: edges, list: ['P-A', 'P-B', 'P-C', 'P-D', 'A-B', 'B-C', 'D-A', 'C-D:dashed'], lw: 2.5, color: gray}
+    - {type: right, vertex: A, a: B, b: P, size: 0.18, color: red}
+    - {type: right, vertex: D, a: C, b: P, size: 0.18, color: red}
+    - {type: poly3, pts: [P, A, B], color: orange, alpha: 0.25, at: 1, until: 1}
+    - {type: poly3, pts: [P, A, D], color: blue, alpha: 0.2, at: 1, until: 1}
+    - {type: point3, name: O, xyz: [0, 0, 0], at: 2}
+    - {type: edges, list: ['P-O:dashed'], lw: 2.5, color: purple, at: 2}
+    - {type: poly3, pts: [P, A, B], color: orange, alpha: 0.25, at: 3}
+    - {type: poly3, pts: [P, B, C], color: green, alpha: 0.25, at: 3}
+
+read:
+  - show: '$\angle BAP=90^\circ$ ⟹ $AB\perp PA$；$\angle CDP=90^\circ$ 且 $AB\parallel CD$ ⟹ $AB\perp PD$'
+    say: 先读题。角 B A P 是直角，A B 垂直 P A；角 C D P 是直角，C D 垂直 P D，而 A B 平行 C D，所以 A B 也垂直 P D。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '线面垂直判定：垂直于平面内两条相交直线 ⟹ 垂直于平面；面面垂直判定'
+      say: 第一问。用课本上的线面垂直判定，再用面面垂直判定。
+      note: 必修第二册 8.6.2、8.6.3
+    - kind: 分步
+      show: '第1步：$AB\perp PA$，$AB\perp PD$，$PA\cap PD=P$ ⟹ $AB\perp$ 平面 $PAD$'
+      say: 第一步，A B 垂直于平面 P A D 里两条相交直线 P A 和 P D，所以 A B 垂直平面 P A D。
+      figure: {stage: 1}
+    - show: '第2步：$AB\subset$ 平面 $PAB$ ⟹ 平面 $PAB\perp$ 平面 $PAD$'
+      say: 第二步，A B 在平面 P A B 里，所以两个平面垂直。
+      color: answer
+  (2):
+    - kind: 读题
+      show: '设 $PA=2$：$AD=2\sqrt{2}$；取 $AD$ 中点 $O$，$PO\perp AD$，又 $PO\perp AB$ ⟹ $PO\perp$ 底面，$PO=\sqrt{2}$'
+      say: 第二问。设棱长为二，P A D 是等腰直角三角形，A D 等于二根号二。取 A D 中点 O，P O 垂直 A D；又 A B 垂直平面 P A D，所以 P O 也垂直 A B，P O 垂直底面。底面 A B C D 是矩形。
+      color: accent
+      figure: {stage: 2}
+    - kind: 分步
+      show: '第1步：以 $O$ 为原点：$A(\sqrt{2},0,0)$，$B(\sqrt{2},2,0)$，$C(-\sqrt{2},2,0)$，$P(0,0,\sqrt{2})$'
+      say: 第一步，以 O 为原点建系，O A 方向为 x 轴，平行 A B 为 y 轴，O P 为 z 轴，写出坐标。
+    - kind: 课本
+      show: '二面角：$\cos\langle\vec{n}_1,\vec{n}_2\rangle=\dfrac{\vec{n}_1\cdot\vec{n}_2}{|\vec{n}_1||\vec{n}_2|}$，正负由图判断'
+      say: 用课本上的法向量求二面角，最后要看图判断是锐角还是钝角。
+      note: 选择性必修第一册 1.4.2
+    - kind: 分步
+      show: '第2步：平面 $PAB$：$\overrightarrow{AB}=(0,2,0)$，$\overrightarrow{PA}=(\sqrt{2},0,-\sqrt{2})$，取 $\vec{n}_1=(1,0,1)$'
+      say: 第二步，平面 P A B 的法向量，和 A B、P A 都垂直，取一、零、一。
+      figure: {stage: 3}
+    - show: '第3步：平面 $PBC$：$\overrightarrow{BC}=(-2\sqrt{2},0,0)$，$\overrightarrow{PB}=(\sqrt{2},2,-\sqrt{2})$，取 $\vec{n}_2=(0,1,\sqrt{2})$'
+      say: 第三步，平面 P B C 的法向量，和 B C 垂直说明 x 分量是零，再和 P B 垂直，取零、一、根号二。
+    - show: '第4步：$\cos\langle\vec{n}_1,\vec{n}_2\rangle=\dfrac{\sqrt{2}}{\sqrt{2}\times\sqrt{3}}=\dfrac{\sqrt{3}}{3}$'
+      say: 第四步，两个法向量的夹角余弦是三分之根号三。
+    - show: '第5步：由图，二面角 $A$-$PB$-$C$ 是钝角，余弦值为 $-\dfrac{\sqrt{3}}{3}$'
+      say: 第五步，看图，A 和 C 在棱 P B 两侧张得很开，二面角是钝角，所以余弦值取负，等于负三分之根号三。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '法向量夹角和二面角可能相等也可能互补，最后一定看图定正负'
+    say: 易错点。第一，法向量的夹角和二面角可能相等也可能互补，最后要看图判断正负。
+  - show: '$AB\parallel CD$ 把 $CD\perp PD$ 转移成 $AB\perp PD$'
+    say: 第二，平行线可以把垂直关系转移过来，这是第一问的关键。
+  - kind: 总结
+    show: '建系前先证出一条"垂直底面的线"，它就是 $z$ 轴'
+    say: 一句话总结：建系之前，先证明一条直线垂直底面，用它做 z 轴，坐标就好写了。
+    color: answer

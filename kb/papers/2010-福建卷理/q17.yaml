@@ -1,0 +1,85 @@
+id: 2010-fjli-17
+year: 2010
+paper: 2010 福建卷理
+number: 17
+score: 13
+difficulty: 3
+knowledge: [椭圆-标准方程, 平行线间距离, 直线与椭圆的位置关系, 判别式]
+textbook:
+  - 人教A版 选择性必修第一册 3.1 椭圆
+  - 人教A版 选择性必修第一册 2.3 直线的交点坐标与距离公式
+source: gaokao-math-latex 2010/2010_数学真题_福建理_试题.md（CC BY 4.0）；gaokaomath 2010福建理.pdf
+
+question: '已知中心在坐标原点 $O$ 的椭圆 $C$ 经过点 $A(2,3)$，且点 $F(2,0)$ 为其右焦点。'
+parts:
+  - label: (1)
+    ask: '求椭圆 $C$ 的方程；'
+    result: '$\dfrac{x^2}{16}+\dfrac{y^2}{12}=1$'
+  - label: (2)
+    ask: '是否存在平行于 $OA$ 的直线 $l$，使得直线 $l$ 与椭圆 $C$ 有公共点，且直线 $OA$ 与 $l$ 的距离等于 $4$？若存在，求出直线 $l$ 的方程；若不存在，请说明理由。'
+    result: '不存在'
+
+figure:
+  view: {xlim: [-6.5, 6.5], ylim: [-6.0, 5.0]}
+  elements:
+    - {type: axes}
+    - {type: ellipse, a: 4, b: 3.4641, color: blue}
+    - {type: text, xy: [2.4, 4.3], s: '$\dfrac{x^2}{16}+\dfrac{y^2}{12}=1$', color: blue, size: 15}
+    - {type: point, xy: [2, 3], label: '$A(2,3)$', off: [0.2, 0.0], color: ink}
+    - {type: point, xy: [2, 0], label: '$F(2,0)$', off: [0.1, -0.6], color: ink}
+    - {type: point, xy: [-2, 0], label: '$F^{\prime}$', off: [-0.2, -0.6], color: gray}
+    - {type: seg, pts: [[2, 3], [-2, 0]], color: green, dashed: true, lw: 1.5}
+    - {type: seg, pts: [[2, 3], [2, 0]], color: green, dashed: true, lw: 1.5}
+    - {type: func, expr: '1.5*x', range: [-3.3, 3.3], color: gray, lw: 2, at: 1}
+    - {type: func, expr: '1.5*x+6.928', range: [-6.5, -0.2], color: orange, at: 1}
+    - {type: func, expr: '1.5*x-6.928', range: [0.2, 6.5], color: orange, at: 1}
+    - {type: func, expr: '1.5*x+7.211', range: [-6.5, -0.5], color: red, dashed: true, at: 2}
+    - {type: func, expr: '1.5*x-7.211', range: [0.5, 6.5], color: red, dashed: true, at: 2}
+    - {type: text, xy: [-6.3, -5.0], s: '橙：切线　红虚：距离 $4$', color: red, size: 13, at: 2}
+
+read:
+  - show: '右焦点 $F(2,0)$ ⟹ $c=2$；还有一个左焦点 $F^{\prime}(-2,0)$'
+    say: 先读题。右焦点是二、零，c 等于二，左焦点是负二、零。
+    figure: {stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '椭圆定义：$|AF|+|AF^{\prime}|=2a$'
+      say: 第一问。可以用课本上椭圆的定义，比解方程组更快。
+      note: 选择性必修第一册 3.1.1
+    - kind: 分步
+      show: '第1步：$|AF|=3$，$|AF^{\prime}|=\sqrt{4^2+3^2}=5$ ⟹ $2a=8$，$a=4$'
+      say: 第一步，A 到右焦点距离是三，到左焦点距离是根号下十六加九，等于五。加起来八，a 等于四。
+    - show: '第2步：$b^2=a^2-c^2=16-4=12$，$C:\dfrac{x^2}{16}+\dfrac{y^2}{12}=1$'
+      say: 第二步，b 方等于十六减四等于十二，写出椭圆方程。
+      color: answer
+  (2):
+    - kind: 分步
+      show: '第1步：$k_{OA}=\dfrac{3}{2}$，设 $l:y=\dfrac{3}{2}x+t\ (t\neq 0)$'
+      say: 第二问。第一步，O A 的斜率是二分之三，平行的直线设成 y 等于二分之三 x 加 t。
+      figure: {stage: 1}
+    - show: '第2步：与椭圆联立：$3x^2+3tx+t^2-12=0$，有公共点 ⟺ $\Delta=144-3t^2\geq 0$ ⟺ $t^2\leq 48$'
+      say: 第二步，代入椭圆整理，有公共点就是判别式大于等于零，得 t 方小于等于四十八。
+    - kind: 课本
+      show: '点到直线距离：$d=\dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$'
+      say: 两条平行线的距离，就是 O 点到直线 l 的距离。
+      note: 选择性必修第一册 2.3.3
+    - kind: 分步
+      show: '第3步：$l:3x-2y+2t=0$，$d=\dfrac{|2t|}{\sqrt{13}}=4$ ⟹ $t^2=52$'
+      say: 第三步，l 化成一般式，原点到它的距离是根号十三分之二倍 t 的绝对值，等于四，得 t 方等于五十二。
+      figure: {stage: 2}
+    - show: '第4步：$52>48$，矛盾 ⟹ 不存在这样的直线 $l$'
+      say: 第四步，五十二大于四十八，距离为四的直线已经离开椭圆了，矛盾，所以不存在。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '"有公共点"是 $\Delta\geq 0$，包括相切的情况'
+    say: 易错点。第一，有公共点包括相切，判别式是大于等于零。
+  - show: '平行线间距离可转化为原点到 $l$ 的距离'
+    say: 第二，O A 过原点，两条平行线的距离就是原点到 l 的距离。
+  - kind: 总结
+    show: '"是否存在"：把每个条件都写成关于参数的式子，看能否同时满足'
+    say: 一句话总结：是否存在的问题，把每个条件都化成参数满足的式子，看它们能不能同时成立。
+    color: answer

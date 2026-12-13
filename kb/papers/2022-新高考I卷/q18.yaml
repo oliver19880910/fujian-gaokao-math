@@ -1,0 +1,77 @@
+id: 2022-xgk1-18
+year: 2022
+paper: 2022 新高考 I 卷
+number: 18
+score: 12
+difficulty: 4
+knowledge: [三角恒等变换-二倍角公式, 解三角形-正弦定理, 基本不等式]
+textbook:
+  - 人教A版 必修第一册 5.5.1 二倍角的正弦、余弦、正切公式
+  - 人教A版 必修第二册 6.4.3 正弦定理
+  - 人教A版 必修第一册 2.2 基本不等式
+source: gaokao-math-latex math-gaokao-2017-2026/papers/2022_xgk1.tex（CC BY 4.0）
+
+question: '记 $\triangle ABC$ 的内角 $A,B,C$ 的对边分别为 $a,b,c$，已知 $\dfrac{\cos A}{1+\sin A}=\dfrac{\sin 2B}{1+\cos 2B}$。'
+parts:
+  - label: (1)
+    ask: '若 $C=\dfrac{2\pi}{3}$，求 $B$；'
+    result: '$B=\dfrac{\pi}{6}$'
+  - label: (2)
+    ask: '求 $\dfrac{a^2+b^2}{c^2}$ 的最小值。'
+    result: '$4\sqrt{2}-5$'
+
+read:
+  - show: '先化简条件：右边用二倍角 $\sin 2B=2\sin B\cos B$，$1+\cos 2B=2\cos^2 B$'
+    say: 先读题。条件式子看起来复杂，先化简。右边有二倍角，课本上 sin 二 B 等于二 sin B cos B，一加 cos 二 B 等于二倍 cos 方 B。
+  - show: '右边 $=\dfrac{2\sin B\cos B}{2\cos^2 B}=\dfrac{\sin B}{\cos B}$'
+    say: 右边约分，等于 cos B 分之 sin B。
+  - show: '交叉相乘：$\cos A\cos B=\sin B+\sin A\sin B$ ⟹ $\cos A\cos B-\sin A\sin B=\sin B$'
+    say: 再和左边交叉相乘，整理一下，左边正好是两角和的余弦公式的样子。
+  - show: '即 $\cos(A+B)=\sin B$，而 $\cos(A+B)=-\cos C$ ⟹ $\sin B=-\cos C$'
+    say: 所以 cos 括号 A 加 B 等于 sin B。而 A 加 B 等于派减 C，cos A 加 B 等于负 cos C。得到核心关系：sin B 等于负 cos C。
+    color: accent
+
+steps:
+  (1):
+    - kind: 分步
+      show: '第1步：$C=\dfrac{2\pi}{3}$，$\sin B=-\cos\dfrac{2\pi}{3}=\dfrac{1}{2}$'
+      say: 第一问，C 等于三分之二派，负 cos C 等于二分之一，所以 sin B 等于二分之一。
+    - show: '第2步：$A+B=\dfrac{\pi}{3}$，所以 $0<B<\dfrac{\pi}{3}$ ⟹ $B=\dfrac{\pi}{6}$'
+      say: 第二步，C 已经是钝角，A 加 B 只有三分之派，所以 B 只能等于六分之派。
+      color: answer
+  (2):
+    - kind: 分步
+      show: '第1步：$\sin B=-\cos C>0$ ⟹ $C$ 是钝角，$\sin B=\sin\left(C-\dfrac{\pi}{2}\right)$ ⟹ $C=\dfrac{\pi}{2}+B$'
+      say: 第二问。第一步，sin B 是正的，所以 cos C 是负的，C 是钝角。负 cos C 可以写成 sin 括号 C 减二分之派，两个角都在零到二分之派之间，所以 C 等于二分之派加 B。
+    - show: '第2步：$A=\pi-B-C=\dfrac{\pi}{2}-2B$，且 $0<B<\dfrac{\pi}{4}$'
+      say: 第二步，A 等于派减 B 减 C，等于二分之派减二 B。A 要大于零，所以 B 小于四分之派。
+    - kind: 课本
+      show: '正弦定理：$a:b:c=\sin A:\sin B:\sin C$，边的比 → 角的正弦比'
+      say: 接下来，课本上的正弦定理告诉我们，边的比等于对角正弦的比，所以可以把边化成角。
+      note: 必修第二册 6.4.3
+    - kind: 分步
+      show: '第3步：$\dfrac{a^2+b^2}{c^2}=\dfrac{\cos^2 2B+\sin^2 B}{\cos^2 B}$'
+      say: 第三步，sin A 等于 cos 二 B，sin C 等于 cos B，代进去。
+    - show: '第4步：$\cos 2B=2\cos^2 B-1$，$\sin^2 B=1-\cos^2 B$，设 $x=\cos^2 B$：原式 $=\dfrac{(2x-1)^2+1-x}{x}=4x+\dfrac{2}{x}-5$'
+      say: 第四步，全部换成 cos 方 B，设它等于 x。展开整理，得到四 x 加 x 分之二减五。
+    - kind: 课本
+      show: '基本不等式：$4x+\dfrac{2}{x}\geq 2\sqrt{4x\cdot\dfrac{2}{x}}=4\sqrt{2}$'
+      say: 一正一倒数，正好用课本上的基本不等式，四 x 加 x 分之二，大于等于二倍根号下八，就是四根号二。
+      note: 必修第一册 2.2
+    - kind: 分步
+      show: '第5步：等号在 $x^2=\dfrac{1}{2}$，$x=\dfrac{\sqrt{2}}{2}$ 时成立；$B\in\left(0,\dfrac{\pi}{4}\right)$ ⟹ $x\in\left(\dfrac{1}{2},1\right)$，可取到 ✓'
+      say: 第五步，检验等号：x 等于二分之根号二时成立。B 在零到四分之派之间，cos 方 B 在二分之一到一之间，二分之根号二约零点七零七，在范围内，能取到。
+    - show: '所以最小值为 $4\sqrt{2}-5$'
+      say: 所以最小值是四根号二减五。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '由 $\sin B=\dfrac{1}{2}$ 求 $B$，要结合 $A+B=\dfrac{\pi}{3}$ 排除 $\dfrac{5\pi}{6}$'
+    say: 易错点。第一，由正弦值求角会有两个答案，要用角的范围排除一个。
+  - show: '基本不等式求最值，必须检验等号在角的范围内能取到'
+    say: 第二，用基本不等式求最值，一定要检验等号能取到。
+  - kind: 总结
+    show: '三角求最值：先用条件把角统一成一个 $B$，正弦定理边化角，换元后用基本不等式'
+    say: 一句话总结：先把所有角都用一个角表示，正弦定理把边化成角，换元以后用基本不等式。
+    color: answer

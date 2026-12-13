@@ -1,0 +1,116 @@
+id: 2015-fjli-19
+year: 2015
+paper: 2015 福建卷理
+number: 19
+score: 13
+difficulty: 4
+knowledge: [三角函数图象变换, 辅助角公式, 三角函数对称性, 二倍角公式]
+textbook:
+  - 人教A版 必修第一册 5.6 函数 y=Asin(ωx+φ)（图象变换）
+  - 人教A版 必修第一册 5.5.2 简单的三角恒等变换（辅助角公式）
+source: gaokao-math-latex 2015/2015_数学真题_福建理_试题.md（CC BY 4.0）；gaokaomath 2015福建理.pdf
+
+question: '已知函数 $f(x)$ 的图象是由函数 $g(x)=\cos x$ 的图象经如下变换得到：先将 $g(x)$ 图象上所有点的纵坐标伸长到原来的 $2$ 倍（横坐标不变），再将所得到的图象向右平移 $\dfrac{\pi}{2}$ 个单位长度。'
+parts:
+  - label: (1)
+    ask: '求函数 $f(x)$ 的解析式，并求其图象的对称轴方程；'
+    result: '$f(x)=2\sin x$，$x=k\pi+\dfrac{\pi}{2}$'
+  - label: (2)
+    ask: '已知关于 $x$ 的方程 $f(x)+g(x)=m$ 在 $[0,2\pi)$ 内有两个不同的解 $\alpha,\beta$。'
+  - label: ①
+    ask: '求实数 $m$ 的取值范围；'
+    result: '$-\sqrt{5}<m<\sqrt{5}$'
+  - label: ②
+    ask: '证明：$\cos(\alpha-\beta)=\dfrac{2m^2}{5}-1$。'
+    result: '证毕'
+
+figures:
+  f:
+    view: {xlim: [-0.3, 6.6], ylim: [-2.6, 2.6], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: 'cos(x)', range: [0, 6.283], color: gray, lw: 2}
+      - {type: text, xy: [5.0, 1.2], s: '$g(x)=\cos x$', color: gray, size: 16}
+      - {type: func, expr: '2*sin(x)', range: [0, 6.283], color: blue, at: 1}
+      - {type: text, xy: [2.2, 2.25], s: '$f(x)=2\sin x$', color: blue, size: 17, at: 1}
+      - {type: seg, pts: [[1.5708, -2.6], [1.5708, 2.6]], color: red, dashed: true, lw: 1.5, at: 2}
+      - {type: seg, pts: [[4.7124, -2.6], [4.7124, 2.6]], color: red, dashed: true, lw: 1.5, at: 2}
+      - {type: text, xy: [3.2, -2.45], s: '对称轴 $x=k\pi+\dfrac{\pi}{2}$', color: red, size: 15, at: 2}
+  h:
+    view: {xlim: [-0.3, 6.6], ylim: [-2.8, 2.8], aspect: auto}
+    elements:
+      - {type: axes}
+      - {type: func, expr: '2*sin(x)+cos(x)', range: [0, 6.283], color: purple}
+      - {type: text, xy: [0.5, 2.45], s: '$y=2\sin x+\cos x=\sqrt{5}\sin(x+\varphi)$', color: purple, size: 15}
+      - {type: seg, pts: [[-0.3, 2.236], [6.6, 2.236]], color: gray, dashed: true, lw: 1.2}
+      - {type: seg, pts: [[-0.3, -2.236], [6.6, -2.236]], color: gray, dashed: true, lw: 1.2}
+      - {type: text, xy: [5.6, -2.6], s: '$-\sqrt{5}$', color: gray, size: 15}
+      - {type: seg, pts: [[-0.3, 1.5], [6.6, 1.5]], color: orange, lw: 2, at: 1}
+      - {type: text, xy: [5.2, 1.65], s: '$y=m$', color: orange, size: 17, at: 1}
+      - {type: point, xy: [0.2717, 1.5], label: '$\alpha$', off: [-0.25, 0.35], color: red, at: 1}
+      - {type: point, xy: [1.9426, 1.5], label: '$\beta$', off: [0.1, 0.3], color: red, at: 1}
+      - {type: seg, pts: [[1.1071, -2.8], [1.1071, 2.8]], color: green, dashed: true, lw: 1.5, at: 2}
+      - {type: text, xy: [-0.2, -2.0], s: '$\alpha,\beta$ 关于这条线对称', color: green, size: 15, at: 2}
+
+read:
+  - show: '图象变换：纵坐标伸长 $2$ 倍 ⟹ $2\cos x$；向右平移 $\dfrac{\pi}{2}$ ⟹ $x$ 换成 $x-\dfrac{\pi}{2}$'
+    say: 先读题。纵坐标伸长两倍，函数值乘二，变成二 cos x；向右平移二分之派，把 x 换成 x 减二分之派。
+    figure: {use: f, stage: 0}
+
+steps:
+  (1):
+    - kind: 课本
+      show: '诱导公式：$\cos\left(x-\dfrac{\pi}{2}\right)=\sin x$'
+      say: 第一问。用课本上的诱导公式化简。
+      note: 必修第一册 5.3
+    - kind: 分步
+      show: '第1步：$f(x)=2\cos\left(x-\dfrac{\pi}{2}\right)=2\sin x$'
+      say: 第一步，f x 等于二 cos 括号 x 减二分之派，等于二 sin x。
+      figure: {use: f, stage: 1}
+    - show: '第2步：$\sin x$ 在最高点、最低点处取对称轴：$x=k\pi+\dfrac{\pi}{2}\ (k\in\mathbb{Z})$'
+      say: 第二步，正弦曲线的对称轴经过最高点和最低点，是 x 等于 k 派加二分之派。
+      color: answer
+      figure: {use: f, stage: 2}
+  ①:
+    - kind: 课本
+      show: '辅助角公式：$a\sin x+b\cos x=\sqrt{a^2+b^2}\sin(x+\varphi)$'
+      say: 第二问第一小问。f 加 g 是二 sin x 加 cos x，用辅助角公式合成一个正弦。
+      note: 必修第一册 5.5.2
+    - kind: 分步
+      show: '第1步：$2\sin x+\cos x=\sqrt{5}\sin(x+\varphi)$，其中 $\cos\varphi=\dfrac{2}{\sqrt{5}}$，$\sin\varphi=\dfrac{1}{\sqrt{5}}$'
+      say: 第一步，振幅是根号下四加一，等于根号五。
+      figure: {use: h, stage: 0}
+    - show: '第2步：$x\in[0,2\pi)$ 时 $y=\sqrt{5}\sin(x+\varphi)$ 恰好走一个周期；直线 $y=m$ 与它有两个交点 ⟺ $-\sqrt{5}<m<\sqrt{5}$'
+      say: 第二步，x 在零到二派之间，正好是一个完整周期。横线 y 等于 m 和它有两个交点，m 要严格在负根号五和根号五之间；等于最大值或最小值时只有一个交点。
+      color: answer
+      figure: {use: h, stage: 1}
+  ②:
+    - kind: 读题
+      show: '两个解 $\alpha,\beta$ 关于对称轴对称：$(\alpha+\varphi)+(\beta+\varphi)=\pi$ 或 $3\pi$'
+      say: 第二小问。两个交点关于正弦曲线的对称轴对称，所以 alpha 加斐 和 beta 加斐 加起来等于派或三派。
+      color: accent
+      figure: {use: h, stage: 2}
+    - kind: 分步
+      show: '第1步：$\alpha-\beta=\pi-2(\beta+\varphi)$ 或 $3\pi-2(\beta+\varphi)$'
+      say: 第一步，移项，alpha 减 beta 等于派或三派，减去二倍的 beta 加斐。
+    - show: '第2步：$\cos(\alpha-\beta)=-\cos 2(\beta+\varphi)$'
+      say: 第二步，两种情况取余弦都一样，等于负 cos 二倍的 beta 加斐。
+    - kind: 课本
+      show: '二倍角公式：$\cos 2\theta=1-2\sin^2\theta$'
+      say: 用课本上的二倍角公式，把余弦化成正弦。
+      note: 必修第一册 5.5.1
+    - kind: 分步
+      show: '第3步：$\sin(\beta+\varphi)=\dfrac{m}{\sqrt{5}}$ ⟹ $\cos(\alpha-\beta)=-\left(1-\dfrac{2m^2}{5}\right)=\dfrac{2m^2}{5}-1$'
+      say: 第三步，beta 是方程的解，sin 括号 beta 加斐 等于根号五分之 m。代进去，得五分之二 m 方减一。证明完毕。
+      color: answer
+
+wrap:
+  - kind: 易错点
+    show: '平移是对 $x$ 本身：向右平移 $\dfrac{\pi}{2}$ 是 $x\to x-\dfrac{\pi}{2}$'
+    say: 易错点。第一，向右平移是把 x 换成 x 减二分之派，左加右减。
+  - show: '$m=\pm\sqrt{5}$ 时只有一个解，区间端点取不到'
+    say: 第二，m 等于正负根号五时只有一个交点，范围是开区间。
+  - kind: 总结
+    show: '方程两个解 → 看成图象交点 → 利用对称轴得到 $\alpha+\beta$ 的关系'
+    say: 一句话总结：三角方程有两个解，看成横线和正弦曲线的交点，利用对称性得到两个解之间的关系。
+    color: answer
